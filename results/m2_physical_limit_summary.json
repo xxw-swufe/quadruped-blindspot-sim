@@ -1,0 +1,2571 @@
+{
+  "elapsed_s": 42.23,
+  "standing_base_height_m": 0.5003,
+  "sensor_model": "DYP-A21BYY4W-V1.0 (min_range=0.03m, rotated90 horizontal-wide)",
+  "layout_summary": {
+    "Legacy_Upright_6x_V70xH50": {
+      "num_sensors": 6,
+      "effective_fov_hv_deg": [
+        48.9,
+        68.8
+      ],
+      "pitch_up_deg": 5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 74.86,
+        "rlr_0_1m_combined_pct": 77.7,
+        "rlr_0_1m_blind_fill_pct": 19.37
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 483,
+            "remaining_blind_cells": 25,
+            "combined_coverage_pct": 95.08
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 456,
+            "remaining_blind_cells": 25,
+            "combined_coverage_pct": 94.8
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 150,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 86.71
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 189,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 98.95
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1907,
+            "remaining_blind_cells": 101,
+            "combined_coverage_pct": 94.97
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1788,
+            "remaining_blind_cells": 101,
+            "combined_coverage_pct": 94.65
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 604,
+            "remaining_blind_cells": 91,
+            "combined_coverage_pct": 86.91
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 761,
+            "remaining_blind_cells": 8,
+            "combined_coverage_pct": 98.96
+          }
+        },
+        "all_0_1m_combined_pct": 89.44,
+        "rear_0_1m_combined_pct": 85.26,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 65.96,
+          "rear_2pillar_fill_pct": 37.07,
+          "all_4pillar_fill_pct": 50.0
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 65.05,
+        "h050_all_0_3m_glass25_rad_pct": 65.05,
+        "h050_all_0_3m_glass15_rad_pct": 64.83,
+        "h050_all_0_3m_glass25_axis_pct": 41.88,
+        "h050_front_0_3m_glass25_rad_pct": 31.62,
+        "h050_rear_0_3m_glass25_rad_pct": 86.86,
+        "h095_all_0_3m_pure_us_eff_pct": 68.31,
+        "h095_all_0_3m_glass25_rad_pct": 68.25,
+        "h095_all_0_3m_glass15_rad_pct": 68.11,
+        "h095_front_0_3m_glass25_rad_pct": 34.22,
+        "h095_rear_0_3m_glass25_rad_pct": 91.79,
+        "h095_5515_plus_us_all_0_3m_pct": 99.16,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 85.11,
+          "rear_2pillar_fill_pct": 56.14,
+          "all_4pillar_fill_pct": 69.23
+        }
+      }
+    },
+    "SchemeA_8x_H70xV50_Smooth": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 74.28,
+        "rlr_0_1m_combined_pct": 77.05,
+        "rlr_0_1m_blind_fill_pct": 17.03
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 485,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 95.47
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 458,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 95.22
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 150,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 86.71
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1926,
+            "remaining_blind_cells": 82,
+            "combined_coverage_pct": 95.92
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1807,
+            "remaining_blind_cells": 82,
+            "combined_coverage_pct": 95.66
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 615,
+            "remaining_blind_cells": 80,
+            "combined_coverage_pct": 88.49
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 89.78,
+        "rear_0_1m_combined_pct": 85.26,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.42,
+        "h050_all_0_3m_glass25_rad_pct": 99.22,
+        "h050_all_0_3m_glass15_rad_pct": 98.16,
+        "h050_all_0_3m_glass25_axis_pct": 61.32,
+        "h050_front_0_3m_glass25_rad_pct": 100.0,
+        "h050_rear_0_3m_glass25_rad_pct": 99.01,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.36,
+        "h095_all_0_3m_glass15_rad_pct": 98.75,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB_9x_H70xV50_Smooth": {
+      "num_sensors": 9,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 78.88,
+        "rlr_0_1m_combined_pct": 82.13,
+        "rlr_0_1m_blind_fill_pct": 35.39
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 93.19,
+        "rear_0_1m_combined_pct": 95.79,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.44,
+        "h050_all_0_3m_glass25_rad_pct": 99.25,
+        "h050_all_0_3m_glass15_rad_pct": 98.27,
+        "h050_all_0_3m_glass25_axis_pct": 61.46,
+        "h050_front_0_3m_glass25_rad_pct": 100.0,
+        "h050_rear_0_3m_glass25_rad_pct": 99.08,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.36,
+        "h095_all_0_3m_glass15_rad_pct": 98.75,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB2_9sym_H70xV50_Smooth": {
+      "num_sensors": 9,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 4,
+      "worst_case_grouped_latency_ms": 235.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.79,
+        "rlr_0_1m_combined_pct": 80.93,
+        "rlr_0_1m_blind_fill_pct": 31.05
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 92.67,
+        "rear_0_1m_combined_pct": 94.21,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.42,
+        "h050_all_0_3m_glass25_rad_pct": 99.16,
+        "h050_all_0_3m_glass15_rad_pct": 98.16,
+        "h050_all_0_3m_glass25_axis_pct": 61.65,
+        "h050_front_0_3m_glass25_rad_pct": 99.74,
+        "h050_rear_0_3m_glass25_rad_pct": 99.15,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.3,
+        "h095_all_0_3m_glass15_rad_pct": 98.69,
+        "h095_front_0_3m_glass25_rad_pct": 99.87,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeC_10x_H70xV50_Smooth": {
+      "num_sensors": 10,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 4,
+      "worst_case_grouped_latency_ms": 235.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.79,
+        "rlr_0_1m_combined_pct": 80.93,
+        "rlr_0_1m_blind_fill_pct": 31.05
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 92.67,
+        "rear_0_1m_combined_pct": 94.21,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.47,
+        "h050_all_0_3m_glass25_rad_pct": 99.28,
+        "h050_all_0_3m_glass15_rad_pct": 98.27,
+        "h050_all_0_3m_glass25_axis_pct": 61.71,
+        "h050_front_0_3m_glass25_rad_pct": 100.0,
+        "h050_rear_0_3m_glass25_rad_pct": 99.15,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.36,
+        "h095_all_0_3m_glass15_rad_pct": 98.75,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeC_10x_H65xV40_Smooth": {
+      "num_sensors": 10,
+      "effective_fov_hv_deg": [
+        63.6,
+        39.2
+      ],
+      "pitch_up_deg": -10.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 4,
+      "worst_case_grouped_latency_ms": 235.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.96,
+        "rlr_0_1m_combined_pct": 81.12,
+        "rlr_0_1m_blind_fill_pct": 31.72
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1984,
+            "remaining_blind_cells": 24,
+            "combined_coverage_pct": 98.8
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1865,
+            "remaining_blind_cells": 24,
+            "combined_coverage_pct": 98.73
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 673,
+            "remaining_blind_cells": 22,
+            "combined_coverage_pct": 96.83
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 92.67,
+        "rear_0_1m_combined_pct": 94.21,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 98.94,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 94.76
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.19,
+        "h050_all_0_3m_glass25_rad_pct": 98.97,
+        "h050_all_0_3m_glass15_rad_pct": 97.99,
+        "h050_all_0_3m_glass25_axis_pct": 57.87,
+        "h050_front_0_3m_glass25_rad_pct": 100.0,
+        "h050_rear_0_3m_glass25_rad_pct": 98.49,
+        "h095_all_0_3m_pure_us_eff_pct": 99.22,
+        "h095_all_0_3m_glass25_rad_pct": 99.03,
+        "h095_all_0_3m_glass15_rad_pct": 98.41,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 98.62,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB_9x_H70xV50_Rough75": {
+      "num_sensors": 9,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": 15.0,
+      "ground_max_inc_deg": 75.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 70.01,
+        "rlr_0_1m_combined_pct": 72.35,
+        "rlr_0_1m_blind_fill_pct": 0.0
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 436,
+            "remaining_blind_cells": 72,
+            "combined_coverage_pct": 85.83
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 409,
+            "remaining_blind_cells": 72,
+            "combined_coverage_pct": 85.03
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 101,
+            "remaining_blind_cells": 72,
+            "combined_coverage_pct": 58.38
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1737,
+            "remaining_blind_cells": 271,
+            "combined_coverage_pct": 86.5
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1618,
+            "remaining_blind_cells": 271,
+            "combined_coverage_pct": 85.65
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 426,
+            "remaining_blind_cells": 269,
+            "combined_coverage_pct": 61.29
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 81.43,
+        "rear_0_1m_combined_pct": 59.47,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 35.34,
+          "all_4pillar_fill_pct": 64.29
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 93.37,
+        "h050_all_0_3m_glass25_rad_pct": 93.21,
+        "h050_all_0_3m_glass15_rad_pct": 92.82,
+        "h050_all_0_3m_glass25_axis_pct": 57.89,
+        "h050_front_0_3m_glass25_rad_pct": 100.0,
+        "h050_rear_0_3m_glass25_rad_pct": 85.02,
+        "h095_all_0_3m_pure_us_eff_pct": 99.69,
+        "h095_all_0_3m_glass25_rad_pct": 99.5,
+        "h095_all_0_3m_glass15_rad_pct": 98.86,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.47,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 93.86,
+          "all_4pillar_fill_pct": 96.63
+        }
+      }
+    },
+    "SchemeB_9x_H65xV40_Rough75": {
+      "num_sensors": 9,
+      "effective_fov_hv_deg": [
+        63.6,
+        39.2
+      ],
+      "pitch_up_deg": 10.0,
+      "ground_max_inc_deg": 75.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 70.01,
+        "rlr_0_1m_combined_pct": 72.35,
+        "rlr_0_1m_blind_fill_pct": 0.0
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 438,
+            "remaining_blind_cells": 70,
+            "combined_coverage_pct": 86.22
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 411,
+            "remaining_blind_cells": 70,
+            "combined_coverage_pct": 85.45
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 103,
+            "remaining_blind_cells": 70,
+            "combined_coverage_pct": 59.54
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1743,
+            "remaining_blind_cells": 265,
+            "combined_coverage_pct": 86.8
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1624,
+            "remaining_blind_cells": 265,
+            "combined_coverage_pct": 85.97
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 432,
+            "remaining_blind_cells": 263,
+            "combined_coverage_pct": 62.16
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 81.77,
+        "rear_0_1m_combined_pct": 60.53,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 43.1,
+          "all_4pillar_fill_pct": 68.57
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 94.07,
+        "h050_all_0_3m_glass25_rad_pct": 93.9,
+        "h050_all_0_3m_glass15_rad_pct": 93.46,
+        "h050_all_0_3m_glass25_axis_pct": 58.45,
+        "h050_front_0_3m_glass25_rad_pct": 99.93,
+        "h050_rear_0_3m_glass25_rad_pct": 86.73,
+        "h095_all_0_3m_pure_us_eff_pct": 99.22,
+        "h095_all_0_3m_glass25_rad_pct": 99.0,
+        "h095_all_0_3m_glass15_rad_pct": 98.47,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 98.55,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 94.74,
+          "all_4pillar_fill_pct": 97.12
+        }
+      }
+    },
+    "SchemeB8_F1_8x_H70xV50_Allp-5": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 78.88,
+        "rlr_0_1m_combined_pct": 82.13,
+        "rlr_0_1m_blind_fill_pct": 35.39
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 93.19,
+        "rear_0_1m_combined_pct": 95.79,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.39,
+        "h050_all_0_3m_glass25_rad_pct": 99.14,
+        "h050_all_0_3m_glass15_rad_pct": 98.16,
+        "h050_all_0_3m_glass25_axis_pct": 61.4,
+        "h050_front_0_3m_glass25_rad_pct": 99.74,
+        "h050_rear_0_3m_glass25_rad_pct": 99.08,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.3,
+        "h095_all_0_3m_glass15_rad_pct": 98.69,
+        "h095_front_0_3m_glass25_rad_pct": 99.87,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB8_F1_8x_H70xV50_Fc0Rc0": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.33,
+        "rlr_0_1m_combined_pct": 80.42,
+        "rlr_0_1m_blind_fill_pct": 29.22
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 93.19,
+        "rear_0_1m_combined_pct": 95.79,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.42,
+        "h050_all_0_3m_glass25_rad_pct": 99.16,
+        "h050_all_0_3m_glass15_rad_pct": 98.19,
+        "h050_all_0_3m_glass25_axis_pct": 61.65,
+        "h050_front_0_3m_glass25_rad_pct": 99.8,
+        "h050_rear_0_3m_glass25_rad_pct": 99.08,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.3,
+        "h095_all_0_3m_glass15_rad_pct": 98.69,
+        "h095_front_0_3m_glass25_rad_pct": 99.87,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB8_F1_8x_H70xV50_Fc5Rc0": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.33,
+        "rlr_0_1m_combined_pct": 80.42,
+        "rlr_0_1m_blind_fill_pct": 29.22
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 93.19,
+        "rear_0_1m_combined_pct": 95.79,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.36,
+        "h050_all_0_3m_glass25_rad_pct": 99.11,
+        "h050_all_0_3m_glass15_rad_pct": 98.13,
+        "h050_all_0_3m_glass25_axis_pct": 61.6,
+        "h050_front_0_3m_glass25_rad_pct": 99.67,
+        "h050_rear_0_3m_glass25_rad_pct": 99.08,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.3,
+        "h095_all_0_3m_glass15_rad_pct": 98.69,
+        "h095_front_0_3m_glass25_rad_pct": 99.87,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB8_F1_8x_H70xV50_Fc10Rc0": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.33,
+        "rlr_0_1m_combined_pct": 80.42,
+        "rlr_0_1m_blind_fill_pct": 29.22
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1985,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.85
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1866,
+            "remaining_blind_cells": 23,
+            "combined_coverage_pct": 98.78
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 93.19,
+        "rear_0_1m_combined_pct": 95.79,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 91.38,
+          "all_4pillar_fill_pct": 95.24
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 99.42,
+        "h050_all_0_3m_glass25_rad_pct": 99.16,
+        "h050_all_0_3m_glass15_rad_pct": 98.19,
+        "h050_all_0_3m_glass25_axis_pct": 61.65,
+        "h050_front_0_3m_glass25_rad_pct": 99.8,
+        "h050_rear_0_3m_glass25_rad_pct": 99.08,
+        "h095_all_0_3m_pure_us_eff_pct": 99.53,
+        "h095_all_0_3m_glass25_rad_pct": 99.3,
+        "h095_all_0_3m_glass15_rad_pct": 98.69,
+        "h095_front_0_3m_glass25_rad_pct": 99.87,
+        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 100.0,
+          "all_4pillar_fill_pct": 100.0
+        }
+      }
+    },
+    "SchemeB8_F1_8x_H65xV40_Fc5Rc0": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        63.6,
+        39.2
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 55.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 0.0,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 73.02,
+        "rlr_0_1m_combined_pct": 75.67,
+        "rlr_0_1m_blind_fill_pct": 12.02
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 494,
+            "remaining_blind_cells": 14,
+            "combined_coverage_pct": 97.24
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 467,
+            "remaining_blind_cells": 14,
+            "combined_coverage_pct": 97.09
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 159,
+            "remaining_blind_cells": 14,
+            "combined_coverage_pct": 91.91
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1961,
+            "remaining_blind_cells": 47,
+            "combined_coverage_pct": 97.66
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1842,
+            "remaining_blind_cells": 47,
+            "combined_coverage_pct": 97.51
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 650,
+            "remaining_blind_cells": 45,
+            "combined_coverage_pct": 93.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 769,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          }
+        },
+        "all_0_1m_combined_pct": 91.31,
+        "rear_0_1m_combined_pct": 90.0,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 89.66,
+          "all_4pillar_fill_pct": 94.29
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 98.94,
+        "h050_all_0_3m_glass25_rad_pct": 98.72,
+        "h050_all_0_3m_glass15_rad_pct": 97.88,
+        "h050_all_0_3m_glass25_axis_pct": 57.87,
+        "h050_front_0_3m_glass25_rad_pct": 99.87,
+        "h050_rear_0_3m_glass25_rad_pct": 98.03,
+        "h095_all_0_3m_pure_us_eff_pct": 99.16,
+        "h095_all_0_3m_glass25_rad_pct": 98.91,
+        "h095_all_0_3m_glass15_rad_pct": 98.33,
+        "h095_front_0_3m_glass25_rad_pct": 99.87,
+        "h095_rear_0_3m_glass25_rad_pct": 98.49,
+        "h095_5515_plus_us_all_0_3m_pct": 100.0,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 100.0,
+          "rear_2pillar_fill_pct": 98.25,
+          "all_4pillar_fill_pct": 99.04
+        }
+      }
+    },
+    "SchemeB8_F1_8x_H70xV50_Fc5Rc0_Rough75": {
+      "num_sensors": 8,
+      "effective_fov_hv_deg": [
+        68.6,
+        49.0
+      ],
+      "pitch_up_deg": -5.0,
+      "ground_max_inc_deg": 75.0,
+      "min_trigger_groups": 3,
+      "worst_case_grouped_latency_ms": 180.0,
+      "mean_self_hit_ratio_pct": 0.0,
+      "mean_ground_eff_ratio_pct": 19.82,
+      "L1_h015_ref_005m": {
+        "all_0_1m_combined_pct": 77.16,
+        "rlr_0_1m_combined_pct": 80.24,
+        "rlr_0_1m_blind_fill_pct": 28.55
+      },
+      "L2_h030_core": {
+        "outside_cropbox_10cm_010m_grid": {
+          "all_0_1m": {
+            "total_cells": 508,
+            "lidar_only_pct": 84.45,
+            "combined_detected_cells": 500,
+            "remaining_blind_cells": 8,
+            "combined_coverage_pct": 98.43
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 481,
+            "lidar_only_pct": 83.58,
+            "combined_detected_cells": 473,
+            "remaining_blind_cells": 8,
+            "combined_coverage_pct": 98.34
+          },
+          "rear_0_1m": {
+            "total_cells": 173,
+            "lidar_only_pct": 55.49,
+            "combined_detected_cells": 167,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 96.53
+          },
+          "left_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "right_flank_0_1m": {
+            "total_cells": 72,
+            "lidar_only_pct": 100.0,
+            "combined_detected_cells": 72,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
+          },
+          "front_0_1m": {
+            "total_cells": 191,
+            "lidar_only_pct": 98.95,
+            "combined_detected_cells": 189,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 98.95
+          }
+        },
+        "outside_cropbox_10cm_005m_grid": {
+          "all_0_1m": {
+            "total_cells": 2008,
+            "lidar_only_pct": 85.06,
+            "combined_detected_cells": 1981,
+            "remaining_blind_cells": 27,
+            "combined_coverage_pct": 98.66
+          },
+          "rear_left_right_0_1m": {
+            "total_cells": 1889,
+            "lidar_only_pct": 84.12,
+            "combined_detected_cells": 1862,
+            "remaining_blind_cells": 27,
+            "combined_coverage_pct": 98.57
+          },
+          "rear_0_1m": {
+            "total_cells": 695,
+            "lidar_only_pct": 58.27,
+            "combined_detected_cells": 674,
+            "remaining_blind_cells": 21,
+            "combined_coverage_pct": 96.98
+          },
+          "left_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "right_flank_0_1m": {
+            "total_cells": 304,
+            "lidar_only_pct": 99.34,
+            "combined_detected_cells": 302,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.34
+          },
+          "front_0_1m": {
+            "total_cells": 769,
+            "lidar_only_pct": 98.96,
+            "combined_detected_cells": 765,
+            "remaining_blind_cells": 4,
+            "combined_coverage_pct": 99.48
+          }
+        },
+        "all_0_1m_combined_pct": 92.84,
+        "rear_0_1m_combined_pct": 95.79,
+        "pillar_fill_h030": {
+          "front_2pillar_fill_pct": 0.0,
+          "rear_2pillar_fill_pct": 18.1,
+          "all_4pillar_fill_pct": 10.0
+        }
+      },
+      "L3_glass_pure_us": {
+        "h050_all_0_3m_pure_us_eff_pct": 16.57,
+        "h050_all_0_3m_glass25_rad_pct": 16.32,
+        "h050_all_0_3m_glass15_rad_pct": 15.12,
+        "h050_all_0_3m_glass25_axis_pct": 10.78,
+        "h050_front_0_3m_glass25_rad_pct": 15.29,
+        "h050_rear_0_3m_glass25_rad_pct": 14.06,
+        "h095_all_0_3m_pure_us_eff_pct": 16.9,
+        "h095_all_0_3m_glass25_rad_pct": 16.68,
+        "h095_all_0_3m_glass15_rad_pct": 15.85,
+        "h095_front_0_3m_glass25_rad_pct": 15.35,
+        "h095_rear_0_3m_glass25_rad_pct": 14.85,
+        "h095_5515_plus_us_all_0_3m_pct": 91.87,
+        "pillar_fill_h050": {
+          "front_2pillar_fill_pct": 2.13,
+          "rear_2pillar_fill_pct": 26.32,
+          "all_4pillar_fill_pct": 15.38
+        }
+      }
+    }
+  },
+  "ten_motion_leg_audit": {
+    "SchemeA_8x_LayeredSafe_p-5": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F1_L_front": [
+          0.435,
+          0.045,
+          -0.06,
+          15.0
+        ],
+        "F2_R_front": [
+          0.435,
+          -0.045,
+          -0.06,
+          -15.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ]
+      }
+    },
+    "SchemeB_9x_LayeredSafe_p-5": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F1_L_front": [
+          0.435,
+          0.045,
+          -0.06,
+          15.0
+        ],
+        "F2_R_front": [
+          0.435,
+          -0.045,
+          -0.06,
+          -15.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB_C_rear": [
+          -0.435,
+          0.0,
+          -0.06,
+          180.0
+        ]
+      }
+    },
+    "SchemeB8_F1_H70xV50_Fc5Rc0": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F_C_front": [
+          0.435,
+          0.0,
+          -0.06,
+          0.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB_C_rear": [
+          -0.435,
+          0.0,
+          -0.06,
+          180.0
+        ]
+      }
+    },
+    "SchemeB8_F1_H70xV50_Fc10Rc0": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F_C_front": [
+          0.435,
+          0.0,
+          -0.06,
+          0.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB_C_rear": [
+          -0.435,
+          0.0,
+          -0.06,
+          180.0
+        ]
+      }
+    },
+    "SchemeB8_F1_H70xV50_Allp-5": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F_C_front": [
+          0.435,
+          0.0,
+          -0.06,
+          0.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB_C_rear": [
+          -0.435,
+          0.0,
+          -0.06,
+          180.0
+        ]
+      }
+    },
+    "SchemeB8_F1_H65xV40_Fc5Rc0": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 92.59,
+      "worst_lie_sensor": "W2_R_mid",
+      "sensor_coords": {
+        "F_C_front": [
+          0.435,
+          0.0,
+          -0.06,
+          0.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB_C_rear": [
+          -0.435,
+          0.0,
+          -0.06,
+          180.0
+        ]
+      }
+    },
+    "SchemeB2_9sym_LayeredSafe_p-5": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F_C_front": [
+          0.435,
+          0.0,
+          -0.06,
+          0.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB1_L_rear": [
+          -0.435,
+          0.025,
+          0.0,
+          180.0
+        ],
+        "RB2_R_rear": [
+          -0.435,
+          -0.025,
+          0.0,
+          180.0
+        ]
+      }
+    },
+    "SchemeC_10x_LayeredSafe_p-5": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F1_L_front": [
+          0.435,
+          0.045,
+          -0.06,
+          15.0
+        ],
+        "F2_R_front": [
+          0.435,
+          -0.045,
+          -0.06,
+          -15.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB1_L_rear": [
+          -0.435,
+          0.025,
+          0.0,
+          180.0
+        ],
+        "RB2_R_rear": [
+          -0.435,
+          -0.025,
+          0.0,
+          180.0
+        ]
+      }
+    },
+    "SchemeC_10x_H65xV40_Layered_p-10": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 97.53,
+      "worst_lie_sensor": "W2_R_mid",
+      "sensor_coords": {
+        "F1_L_front": [
+          0.435,
+          0.045,
+          -0.06,
+          15.0
+        ],
+        "F2_R_front": [
+          0.435,
+          -0.045,
+          -0.06,
+          -15.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.088,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.088,
+          -148.0
+        ],
+        "RB1_L_rear": [
+          -0.435,
+          0.025,
+          0.0,
+          180.0
+        ],
+        "RB2_R_rear": [
+          -0.435,
+          -0.025,
+          0.0,
+          180.0
+        ]
+      }
+    },
+    "SchemeA_8x_UNIFORM_z-0.06_p-5_UNSAFE": {
+      "walk_forward_max_pct": 34.57,
+      "roll_pitch_sway_max_pct": 37.04,
+      "all_9_locomotion_max_pct": 37.04,
+      "worst_locomotion_sensor": "turn_arc_left_right:RC2_R_pillar",
+      "lie_down_max_pct": 88.89,
+      "worst_lie_sensor": "W1_L_mid",
+      "sensor_coords": {
+        "F1_L_front": [
+          0.435,
+          0.045,
+          -0.06,
+          15.0
+        ],
+        "F2_R_front": [
+          0.435,
+          -0.045,
+          -0.06,
+          -15.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          -0.06,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          -0.06,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          -0.06,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          -0.06,
+          -148.0
+        ]
+      }
+    },
+    "SchemeC_10x_LieSafe_p-5": {
+      "walk_forward_max_pct": 0.0,
+      "roll_pitch_sway_max_pct": 0.0,
+      "all_9_locomotion_max_pct": 0.0,
+      "worst_locomotion_sensor": "",
+      "lie_down_max_pct": 4.94,
+      "worst_lie_sensor": "RC1_L_pillar",
+      "sensor_coords": {
+        "F1_L_front": [
+          0.435,
+          0.045,
+          -0.06,
+          15.0
+        ],
+        "F2_R_front": [
+          0.435,
+          -0.045,
+          -0.06,
+          -15.0
+        ],
+        "FC1_L_pillar": [
+          0.42,
+          0.14,
+          -0.06,
+          58.0
+        ],
+        "FC2_R_pillar": [
+          0.42,
+          -0.14,
+          -0.06,
+          -58.0
+        ],
+        "W1_L_mid": [
+          -0.03,
+          0.16,
+          0.0,
+          90.0
+        ],
+        "W2_R_mid": [
+          -0.03,
+          -0.16,
+          0.0,
+          -90.0
+        ],
+        "RC1_L_pillar": [
+          -0.435,
+          0.055,
+          0.095,
+          148.0
+        ],
+        "RC2_R_pillar": [
+          -0.435,
+          -0.055,
+          0.095,
+          -148.0
+        ],
+        "RB1_L_rear": [
+          -0.435,
+          0.025,
+          0.02,
+          180.0
+        ],
+        "RB2_R_rear": [
+          -0.435,
+          -0.025,
+          0.02,
+          180.0
+        ]
+      }
+    }
+  }
+}

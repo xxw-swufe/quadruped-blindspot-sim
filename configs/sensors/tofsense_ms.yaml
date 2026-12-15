@@ -1,0 +1,87 @@
+# 空循环 TOFSense-M S (IP66 防水固态面阵 ToF) 扩展预研参数配置
+# 参数来源:
+#   - 桌面《补盲硬件选型参数对比.docx》实测参数记录
+#   - M5 任务书物理约束（940 nm 红外必须穿透玻璃、三档光照量程截断）
+
+sensor:
+  model: "Nooploop TOFSense-M S (IP66)"
+  sensor_type: "solid_state_matrix_dtof"
+  wavelength_nm: 940
+  dimensions_m: [0.0358, 0.0133, 0.0083]  # 35.8 x 13.3 x 8.3 mm
+  weight_g: 2.8  # M 裸版 2.8g；M S 防水外壳版略重
+  ip_rating: "IP66"
+  fov_h_deg: 45.0
+  fov_v_deg: 45.0
+  fov_diag_deg: 65.0
+  min_range_m: 0.015
+  accuracy_typical_m: 0.015  # 典型 ±1.5 cm
+  noise_sigma_m: 0.0075      # 2*sigma = 1.5 cm 高斯噪声建模
+  default_mode: "8x8"
+  modes:
+    8x8:
+      rows: 8
+      cols: 8
+      rate_hz: 15.0
+      frame_period_s: 0.0667
+    4x4:
+      rows: 4
+      cols: 4
+      rate_hz: 60.0
+      frame_period_s: 0.0167
+  illuminance_max_range_m:
+    600: 4.00    # 室内 600 lx
+    60000: 2.00  # 阴天 60 klx
+    100000: 1.20 # 室外强光 100 klx
+  glass_policy: "INFRARED_940NM_PENETRATES_GLASS"
+  notes: "940nm 红外光建模为穿透透明玻璃至后方实体；禁止用于擦除超声波层的玻璃占据。"
+
+experiment1_grid:
+  mount_heights_base_z_m:
+    - label: "low_shell_z-0.06"
+      mount_x_m: 0.435
+      mount_z_m: -0.060
+      world_z_m: 0.4403
+    - label: "high_shell_z+0.08"
+      mount_x_m: 0.438
+      mount_z_m: 0.080
+      world_z_m: 0.5803
+    - label: "upper_brow_z+0.18"
+      mount_x_m: 0.420
+      mount_z_m: 0.180
+      world_z_m: 0.6803
+  pitch_deg_candidates: [-20.0, -25.0, -30.0, -35.0, -40.0]  # 负值代表向下俯角
+  illuminance_lux_levels: [600, 60000, 100000]
+
+experiment1_rear_splay_grid:
+  notes: "T5_S1_2xTOF_Rsplay 后外八 2 颗物理避干涉(避开 RC1/RC2 @ [-0.435, +-0.055, +0.088])与 9 动作避腿网格"
+  mount_candidates_base_link_m:
+    - label: "outward_y100_z088"
+      mount_xyz_m: [-0.435, 0.100, 0.088]
+      notes: "同高外移 4.5cm（机身外壳 +-0.1489m 内）"
+    - label: "lower_y055_z060"
+      mount_xyz_m: [-0.435, 0.055, 0.060]
+      notes: "垂直错层下置（RC1/RC2 下方 2.8cm）"
+    - label: "upper_y055_z112"
+      mount_xyz_m: [-0.435, 0.055, 0.112]
+      notes: "垂直错层上置（RC1/RC2 上方 2.4cm，同步检查 Helios 后向遮挡）"
+    - label: "cross_y055_z065"
+      mount_xyz_m: [-0.435, -0.055, 0.065]
+      is_cross_splay: true
+      notes: "紧邻 RC1/RC2 下方错层 -23mm 交叉斜装（避开 RC +0.088m 与 Helios -10° 射线 +0.075m）：右尾 y=-0.055 (RC2 正下方) 瞄左后 (180-splay)，左尾 y=+0.055 (RC1 正下方) 瞄右后 (180+splay)，0% 主雷达/超声互挡且避腿最优"
+  splay_deg_candidates: [15.0, 18.0, 20.0, 22.0]
+  pitch_deg_candidates: [-30.0, -35.0, -40.0]
+  frozen_t5_cross_splay:
+    right_mount_rl_cross_xyz_m: [-0.435, -0.055, 0.065]   # 右尾 (RC2 下方 23mm)，斜瞄左后方
+    rl_cross_yaw_deg: 162.0
+    left_mount_rr_cross_xyz_m: [-0.435, 0.055, 0.065]     # 左尾 (RC1 下方 23mm)，斜瞄右后方
+    rr_cross_yaw_deg: 198.0
+    pitch_up_deg: -40.0
+    stagger_vs_rc_m: -0.023
+    tolerance_bands:
+      z_pass_with_14mm_bracket_m: [0.055, 0.065]   # RC 下错 [-33mm, -23mm]；+0.067..+0.073 撞进 Helios -10° 线 (0.28% 遮挡)，+0.103 强光 CritB 跌至 1/8
+      pitch_pass_deg: [-42.0, -39.0]               # -40 +1/-2 deg；-38° 出现 1 帧低姿误障，-37° CritB 跌至 1/8
+      splay_pass_deg: [17.0, 20.0]                 # 18 +2/-1 deg；16° 漏覆后立柱外沿 (141.4°/218.8°)
+  frozen_tr1_rear_single:
+    sensor_xyz_m: [-0.435, 0.0, 0.080]
+    yaw_deg: 180.0
+    pitch_up_deg: -35.0

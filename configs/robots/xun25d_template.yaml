@@ -1,0 +1,56 @@
+# 巡25-D 简化几何与包络迁移配置模板 (PLACEHOLDER - 待整机厂家提供STEP模型及硬件架构图后填写)
+# 说明: 本项目所有核心仿真、盲区分析与布局脚本均通过统一机器人配置文件驱动，
+#       获得巡25-D模型后，按此模板填入实测尺寸与外参即可一键复跑全部研究任务。
+
+robot:
+  name: "Xun25-D"
+  status: "PLACEHOLDER_AWAITING_MANUFACTURER_STEP"
+  coordinate_convention: "X_forward_Y_left_Z_up"
+
+geometry_source:
+  urdf_path: "TBD_from_manufacturer_STEP_conversion"
+  mjcf_path: "TBD_from_manufacturer_STEP_conversion"
+  nominal_standing_base_height_m: null  # 待STEP或实测确认
+
+body_dimensions_m:
+  # 仅在收到STEP或实测后填写，严禁自行编造
+  length_x: null
+  width_y: null
+  height_z: null
+
+primary_lidar_extrinsics_base_link:
+  model: "RoboSense Helios 5515"
+  calibration_source: "TBD_MEASURED_ON_XUN25D"
+  mount_xyz_m: [null, null, null]
+  mount_rpy_deg: [null, null, null]
+  optical_origin_offset_m: [0.0, 0.0, 0.0635]
+
+# 导航简化固定长方体包络（均定义在 base_link 坐标系下，单位: m）
+envelopes_base_link:
+  self_filter_box_body_only:
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  self_filter_box_conservative_legs:
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  planning_collision_footprint:
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  safety_margin_m: 0.15
+
+hardware_platform:
+  compute: "ASUS NUC 15 Pro (CPU/RAM/internal NIC architecture TBD)"
+  estop_api_available: true
+  notes: "若NUC网口或RS485接口不足，由整机厂家负责工业交换机/串口服务器及供电适配"

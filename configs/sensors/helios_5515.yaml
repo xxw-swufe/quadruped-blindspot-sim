@@ -1,0 +1,71 @@
+# RoboSense Helios 5515 (H32F70) 主激光雷达配置
+# 资料依据:
+#   - 本地官方手册: /home/w/桌面/调研盲区与防跌落/Helios32.pdf (V1.1, 2023-11-06)
+#   - 表2 (p.10): 32线, 水平360°, 垂直 -55° ~ +15° (70° FOV), 盲区 0.2m, 5/10/20Hz
+#   - 4.1 (p.25): 坐标原点定义在激光雷达结构中心，高度距离底座 63.5 mm (0.0635 m)
+#   - 附录E 表34 (p.57): 70° FOV 各通道垂直角度
+
+sensor:
+  model: "RoboSense Helios 5515 (H32F70)"
+  role: "primary_slam_and_perception"
+  num_channels: 32
+  horizontal_fov_deg: 360.0
+  vertical_fov_deg: [-55.0, 15.0]
+  min_range_m: 0.20
+  max_range_m: 150.0
+  scan_frequencies_hz: [5, 10, 20]
+  default_scan_freq_hz: 10
+  points_per_sec_single_return: 576000
+  points_per_sec_dual_return: 1152000
+  horizontal_resolution_deg_at_10hz: 0.2  # 576000 / 32 / 10 = 1800 steps/rev
+  beam_divergence_mrad:
+    horizontal: 5.9
+    vertical: 6.9
+  dimensions_m:
+    diameter: 0.100
+    height: 0.100
+  optical_origin_from_base_m: [0.0, 0.0, 0.0635]
+  # 官方 rs_driver (decoder_RSHELIOS.hpp#L139) 与手册 p.11 平面发射半径 R = 0.03498 m (约35mm)
+  radial_emission_offset_m: 0.03498
+
+  # 表34 (p.57) 通道 1..32 标称垂直角度 (deg) - 严禁使用均匀插值替代!
+  vertical_angles_deg:
+    [
+      15.0, 13.0, 11.0, 9.0, 7.0, 5.5, 4.0, 2.67,
+      1.33, 0.0, -1.33, -2.67, -4.0, -5.33, -6.67, -8.0,
+      -10.0, -16.0, -13.0, -19.0, -22.0, -28.0, -25.0, -31.0,
+      -34.0, -37.0, -40.0, -43.0, -46.0, -49.0, -52.0, -55.0
+    ]
+
+# 6-DoF 外参配置（相对于 base_link，X前 Y左 Z上）
+# 警告: 以下均为基于 Unitree B2 公开模型几何审计建立的候选假设外参，非真实装机实测值！
+extrinsics:
+  # 候选1 (主基准): 安装于 B2 前部自带雷达防护龙门架顶面 (z=0.2425m) 之上，底座贴顶面，
+  # 光心高度 z_base = 0.2425 + 0.0635 = 0.3060m (站立离地约0.887m)，水平360°无龙门架立柱遮挡。
+  assumed_b2_top_of_front_mount:
+    calibration_source: "ASSUMED_CANDIDATE"
+    note: "假设Helios 5515底座安装于B2前护架顶面(z=0.2425m)，光心距base_link原点z=0.3060m，仅作候选外参"
+    mount_xyz_m: [0.34218, 0.0, 0.2425]
+    mount_rpy_deg: [0.0, 0.0, 0.0]
+    optical_origin_offset_m: [0.0, 0.0, 0.0635]
+
+  # 候选2 (虚拟光心对照): 仅作为虚拟光心高度/护架立柱敏感性对照。
+  # 注意: 审计实测 B2 原厂前护架内部净空仅 0.067m (z=0.1421~0.2091m)，而 Helios 5515 本体高 0.100m，
+  #       按标称外形放置于该位置会与 B2 官方外壳顶盖网格发生物理干涉，不能作为真实可装机方案！
+  assumed_b2_inside_front_cage:
+    calibration_source: "VIRTUAL_OPTICAL_CENTER_ONLY"
+    is_virtual_optical_center_only: true
+    note: "虚拟光心对照：按标称尺寸(高100mm)与B2原厂开源护架(净空67mm)发生几何相交，不可真实装机，仅用于量化护架立柱与低光心遮挡敏感性"
+    mount_xyz_m: [0.34218, 0.0, 0.1420]
+    mount_rpy_deg: [0.0, 0.0, 0.0]
+    optical_origin_offset_m: [0.0, 0.0, 0.0635]
+
+  # 候选3 (实测实车基准): 2026-12-04 用户实拍 B2 实车带 Helios 5515 + 加高4柱护架 + 顶部RTK支架（实测 620mm~815mm）
+  # base_z=0.5003m 时，下托盘 620mm，Helios底座 z_base=0.1420m (642.3mm)，光心 z_base=0.2055m (705.8mm)，加高护架上盖底面 744.3mm，RTK支架顶 815.3mm
+  measured_b2_real_cage:
+    calibration_source: "USER_MEASURED_HARDWARE"
+    is_virtual_optical_center_only: false
+    note: "实测实车硬件装机：100mm高 Helios 5515 装于加高4柱护架内(642~742mm)，光心离地705.8mm，+15°视场不撞顶盖(744.3mm)"
+    mount_xyz_m: [0.34218, 0.0, 0.1420]
+    mount_rpy_deg: [0.0, 0.0, 0.0]
+    optical_origin_offset_m: [0.0, 0.0, 0.0635]

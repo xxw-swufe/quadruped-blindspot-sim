@@ -1,0 +1,90 @@
+# 候选工业超声波传感器参数配置
+# 参考资料:
+#   - DYP A21 官方资料: https://www.dypcn.com/uploads/A21-Datasheet-231128.pdf
+#   - DYP A22 官方资料: https://www.dypcn.com/dyp-a22-ultrasonic-sensor-avoids-obstacles-product/
+# 声明: 以下多组波束角与声学反射参数仅为射线锥几何近似与敏感性分析假设，
+#       不代表厂家对真实障碍物（尤其透明玻璃）的检测保证！
+
+sensors:
+  dyp_a02:
+    model: "DYP-A02"
+    beam_type: "conical_approx"
+    min_range_m: 0.03
+    max_range_m: 4.50
+    nominal_fov_deg: [60.0, 60.0]
+    sensitivity_angles_deg:
+      - [60.0, 60.0]
+    sample_period_s: 0.060
+    output_delay_s: 0.015
+    range_noise_std_m: 0.005
+    interface: "RS485"
+    ip_rating: "IP67"
+
+  dyp_a22:
+    model: "DYP-A22"
+    beam_type: "conical_approx"
+    min_range_m: 0.02
+    max_range_m: 3.00
+    nominal_fov_deg: [45.0, 45.0]
+    # 第7节指定敏感性对比角度
+    sensitivity_angles_deg:
+      - [30.0, 30.0]
+      - [40.0, 40.0]
+      - [50.0, 50.0]
+      - [60.0, 60.0]
+    sample_period_s: 0.050  # 典型50ms档位（可配置）
+    output_delay_s: 0.012
+    range_noise_std_m: 0.004
+    interface: "RS485"
+    ip_rating: "IP67"
+
+  dyp_a21_dual_angle:
+    model: "DYP-A21BYY4W-V1.0 Dual-Angle"
+    beam_type: "elliptical_cone_approx"
+    min_range_m: 0.03
+    max_range_m: 5.00
+    # 默认规格: 水平 40°~65° × 垂直 60°~80°; 实机采用物理旋转 90° 横装姿态 -> 水平宽 × 垂直窄
+    nominal_fov_deg: [70.0, 50.0]
+    horizontal_mount_specs:
+      nominal_rotated90_h70_v50:
+        native_fov_deg: [50.0, 70.0]
+        roll_deg: 90.0
+        effective_h_fov_deg: 70.0
+        effective_v_fov_deg: 50.0
+      narrow_kit_rotated90_h65_v40:
+        native_fov_deg: [40.0, 65.0]
+        roll_deg: 90.0
+        effective_h_fov_deg: 65.0
+        effective_v_fov_deg: 40.0
+        notes: "模拟 E08/E09 窄角套件上限 (水平 65° × 垂直 40°)"
+    # 第7节及M2修订任务书敏感性对比角度
+    sensitivity_angles_deg:
+      - [60.0, 40.0]
+      - [65.0, 40.0]
+      - [70.0, 50.0]
+      - [80.0, 60.0]
+    roll_rotations_deg: [0.0, 90.0]
+    sample_period_s: 0.055
+    output_delay_s: 0.015
+    range_noise_std_m: 0.005
+    interface: "RS485"
+    ip_rating: "IP67"
+
+# 近似回波与地面有效反射模型默认参数（用于研究任务二/三/四敏感性对照）
+echo_model_defaults:
+  num_cone_rays: 169  # 分层椭圆盘等密度采样射线数
+  ground_echo_model: "SPECULAR_ANGLE_GATED"  # IDEAL_GEOMETRIC | SPECULAR_ANGLE_GATED
+  # 平滑工业地面仅在入射角不太掠射时易形成有效回波 (例如 <= 55~60 deg 相对地面法线)
+  ground_specular_max_incidence_deg: 55.0
+  strongest_echo_min_strength: 0.08
+  material_reflectivity:
+    OBSTACLE: 1.0
+    ROBOT_TRUNK: 0.85
+    ROBOT_LEG: 0.75
+    GROUND: 0.45
+    GLASS_FRAME: 0.90
+    GLASS: 0.80  # 仅在玻璃开启声学反射测试时按入射角衰减生效
+  conservative_fault:
+    self_occlusion_drop_ratio: 0.35
+    multipath_incidence_deg: 55.0
+    dropout_prob_when_risky: 0.35

@@ -1,0 +1,55 @@
+# 外部成本配置文件 (单位: 人民币 RMB)
+# 仅作调研参数占位与对比计算基准，后续应根据实际淘宝/供应商报价更新，严禁在代码中硬编码价格。
+
+currency: "RMB"
+pricing_source: "MIXED_ACTUAL_AND_PLACEHOLDER"
+
+sensors:
+  dyp_a02:
+    unit_price_rmb: 45.0
+    notes: "估算占位价，待实际采购报价更新"
+  dyp_a22:
+    unit_price_rmb: 65.0
+    notes: "估算占位价，待实际采购报价更新"
+  dyp_a21_dual_angle:
+    unit_price_rmb: 93.0
+    calibration_source: "USER_PURCHASED_HARDWARE"
+    notes: "实购含税单价 ¥93/颗（DYP-A21BYY4W-V1.0 双角度，3cm盲区）"
+  coin_d6:
+    unit_price_rmb: 350.0
+    budget_limit_rmb: 500.0
+    notes: "预算上限500元/颗，估算占位价"
+  ld_stl19p:
+    unit_price_rmb: 450.0
+    budget_limit_rmb: 500.0
+    notes: "预算上限500元/颗，估算占位价"
+  tofsense_m_bare_ref:
+    unit_price_rmb: 126.0
+    calibration_source: "TAOBAO_SCREENSHOT_M_VERSION"
+    notes: "空循环 TOFSense-M 裸版含连接线淘宝截图参考价 ¥126（无 IP66 防水壳）"
+  tofsense_m_s_ip66:
+    unit_price_rmb: 168.0
+    calibration_source: "PLACEHOLDER_ESTIMATE"
+    notes: "空循环 TOFSense-M S (IP66 防水壳版) 估算占位价，待供应商实报更新"
+
+accessories:
+  rs485_to_eth_module:
+    unit_price_rmb: 180.0
+    notes: "工业串口服务器占位价"
+  industrial_eth_switch:
+    unit_price_rmb: 250.0
+    notes: "工业交换机占位价"
+  uart_to_industrial_bus_adapter:
+    unit_price_rmb: 120.0
+    notes: "2D雷达UART转工业有线接口占位价"
+  dc_5v_buck_module:
+    unit_price_rmb: 25.0
+    calibration_source: "PLACEHOLDER_ESTIMATE"
+    notes: "整机电池转 5V (4.2-5.2V CAN供电) 稳压模块估算占位价"
+  usb_to_can_industrial_adapter:
+    unit_price_rmb: 120.0
+    calibration_source: "PLACEHOLDER_ESTIMATE"
+    notes: "工业隔离 USB-to-CAN 适配器占位价（单路 CAN 可挂接多颗 TOFSense-M S）"
+  waterproof_harness_and_bracket_per_sensor:
+    unit_price_rmb: 40.0
+    notes: "防水航插/锁紧线束与安装支架估算占位价"

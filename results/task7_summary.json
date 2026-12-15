@@ -1,0 +1,166 @@
+{
+  "elapsed_s": 41.75,
+  "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x scheme_b_8_f1_omni",
+  "total_trials": 1080,
+  "total_forward_array_trials": 720,
+  "summary_by_sensor_model": {
+    "StandardLiDAR_GLASS_MISS_PENETRATE": {
+      "overall_glass_or_frame_det_pct": 2.8,
+      "frameless_door_det_pct": 0.0,
+      "framed_partition_det_pct": 8.3,
+      "rear_wall_penetration_pct": 100.0
+    },
+    "StandardLiDAR_GLASS_NO_RETURN": {
+      "overall_glass_or_frame_det_pct": 2.8,
+      "frameless_door_det_pct": 0.0,
+      "framed_partition_det_pct": 8.3,
+      "rear_wall_penetration_pct": 0.0
+    },
+    "StandardLiDAR_GLASS_SPARSE_PARTIAL": {
+      "overall_glass_or_frame_det_pct": 77.8,
+      "frameless_door_det_pct": 75.0,
+      "framed_partition_det_pct": 77.8,
+      "rear_wall_penetration_pct": 100.0
+    },
+    "STL19P_STL19P_NORMAL_5DEG": {
+      "overall_glass_or_frame_det_pct": 50.0,
+      "frameless_door_det_pct": 50.0,
+      "framed_partition_det_pct": 50.0,
+      "rear_wall_penetration_pct": 100.0
+    },
+    "STL19P_STL19P_DEGRADED_5DEG": {
+      "overall_glass_or_frame_det_pct": 50.0,
+      "frameless_door_det_pct": 50.0,
+      "framed_partition_det_pct": 50.0,
+      "rear_wall_penetration_pct": 100.0
+    },
+    "US_ideal_glass": {
+      "overall_glass_or_frame_det_pct": 100.0,
+      "frameless_door_det_pct": 100.0,
+      "framed_partition_det_pct": 100.0,
+      "rear_wall_penetration_pct": 0.0
+    },
+    "US_angle_attenuated_25deg": {
+      "overall_glass_or_frame_det_pct": 88.0,
+      "frameless_door_det_pct": 80.6,
+      "framed_partition_det_pct": 100.0,
+      "rear_wall_penetration_pct": 12.0
+    },
+    "US_frame_edge_only_20deg": {
+      "overall_glass_or_frame_det_pct": 88.0,
+      "frameless_door_det_pct": 80.6,
+      "framed_partition_det_pct": 100.0,
+      "rear_wall_penetration_pct": 12.0
+    },
+    "US_leg_occluding_glass": {
+      "overall_glass_or_frame_det_pct": 97.2,
+      "frameless_door_det_pct": 94.4,
+      "framed_partition_det_pct": 100.0,
+      "rear_wall_penetration_pct": 2.8
+    },
+    "US_crosstalk_anomaly": {
+      "overall_glass_or_frame_det_pct": 97.2,
+      "frameless_door_det_pct": 94.4,
+      "framed_partition_det_pct": 100.0,
+      "rear_wall_penetration_pct": 2.8
+    }
+  },
+  "summary_forward_b8_array": {
+    "B8_F1_H70xV50_Fc5_Spec25": {
+      "overall_fwd_glass_det_pct": 95.1,
+      "fwd_glass_wall_det_pct": 98.6,
+      "fwd_frameless_door_det_pct": 91.7,
+      "frameless_door_by_angle_pct": {
+        "0deg": 100.0,
+        "5deg": 100.0,
+        "10deg": 100.0,
+        "15deg": 100.0,
+        "20deg": 100.0,
+        "25deg": 100.0,
+        "30deg": 100.0,
+        "35deg": 100.0,
+        "40deg": 100.0,
+        "45deg": 100.0,
+        "50deg": 83.3,
+        "60deg": 16.7
+      }
+    },
+    "B8_F1_H70xV50_Fc0_Spec25": {
+      "overall_fwd_glass_det_pct": 95.1,
+      "fwd_glass_wall_det_pct": 98.6,
+      "fwd_frameless_door_det_pct": 91.7,
+      "frameless_door_by_angle_pct": {
+        "0deg": 100.0,
+        "5deg": 100.0,
+        "10deg": 100.0,
+        "15deg": 100.0,
+        "20deg": 100.0,
+        "25deg": 100.0,
+        "30deg": 100.0,
+        "35deg": 100.0,
+        "40deg": 100.0,
+        "45deg": 100.0,
+        "50deg": 83.3,
+        "60deg": 16.7
+      }
+    },
+    "B8_F1_H70xV50_Fc5_Spec15": {
+      "overall_fwd_glass_det_pct": 90.3,
+      "fwd_glass_wall_det_pct": 97.2,
+      "fwd_frameless_door_det_pct": 83.3,
+      "frameless_door_by_angle_pct": {
+        "0deg": 100.0,
+        "5deg": 100.0,
+        "10deg": 100.0,
+        "15deg": 100.0,
+        "20deg": 100.0,
+        "25deg": 100.0,
+        "30deg": 100.0,
+        "35deg": 100.0,
+        "40deg": 83.3,
+        "45deg": 66.7,
+        "50deg": 33.3,
+        "60deg": 16.7
+      }
+    },
+    "B8_F1_H65xV40_Fc5_Spec25": {
+      "overall_fwd_glass_det_pct": 95.1,
+      "fwd_glass_wall_det_pct": 98.6,
+      "fwd_frameless_door_det_pct": 91.7,
+      "frameless_door_by_angle_pct": {
+        "0deg": 100.0,
+        "5deg": 100.0,
+        "10deg": 100.0,
+        "15deg": 100.0,
+        "20deg": 100.0,
+        "25deg": 100.0,
+        "30deg": 100.0,
+        "35deg": 100.0,
+        "40deg": 100.0,
+        "45deg": 100.0,
+        "50deg": 83.3,
+        "60deg": 16.7
+      }
+    },
+    "F_C_SingleOnly_Fc5_Spec25": {
+      "overall_fwd_glass_det_pct": 91.0,
+      "fwd_glass_wall_det_pct": 91.7,
+      "fwd_frameless_door_det_pct": 90.3,
+      "frameless_door_by_angle_pct": {
+        "0deg": 100.0,
+        "5deg": 100.0,
+        "10deg": 100.0,
+        "15deg": 100.0,
+        "20deg": 100.0,
+        "25deg": 100.0,
+        "30deg": 100.0,
+        "35deg": 100.0,
+        "40deg": 100.0,
+        "45deg": 100.0,
+        "50deg": 83.3,
+        "60deg": 0.0
+      }
+    }
+  },
+  "disclaimer": "Algorithm stress-test models only (Section 17). Does NOT predict physical hardware glass detection rate; real bench tests required."
+}

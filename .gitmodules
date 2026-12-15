@@ -1,0 +1,6 @@
+[submodule "assets/unitree_mujoco"]
+	path = assets/unitree_mujoco
+	url = https://github.com/unitreerobotics/unitree_mujoco.git
+[submodule "assets/unitree_ros"]
+	path = assets/unitree_ros
+	url = https://github.com/unitreerobotics/unitree_ros.git

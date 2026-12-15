@@ -1,0 +1,128 @@
+# 通用四足机器人盲区补盲与防跌落仿真配置模板 (M1–M5 全量版)
+# 用法: 更换新机器狗时复制为 configs/robots/<robot_name>.yaml，仅填实测/CAD审计值，严禁凭空编造。
+# 完整迁移步骤见: docs/reusable_sop.md
+
+robot:
+  name: "<ROBOT_MODEL_NAME>"
+  status: "TEMPLATE_TO_FILL_FROM_CAD_AND_TAPE_MEASURE"
+  coordinate_convention: "X_forward_Y_left_Z_up"  # 严格遵守 ROS REP-103: +X前 / +Y左 / -Y右 / +Z上
+
+assets:
+  mjcf_path: "assets/<robot>/mjcf/<robot>.xml"
+  urdf_path: "assets/<robot>/urdf/<robot>.urdf"
+  source_commit_or_version: "TBD"
+
+# 由 geometry/model_audit.py 从 MJCF/URDF 直接审计提取的几何与连杆运动学参数
+audited_geometry_m:
+  trunk_visual_aabb:
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  mid_rear_flat_deck_zmax: null
+  standing_leg_outer_y: null
+
+  # 对应 controllers/motion_library.py 的运动学参数与关节限位
+  kinematics_and_joint_limits:
+    hip_x_m: null
+    hip_y_base_m: null
+    hip_offset_y_m: null
+    l_thigh_m: null
+    l_calf_m: null
+    foot_radius_m: null
+    hip_joint_limits_rad: [null, null]
+    thigh_joint_limits_rad: [null, null]
+    calf_joint_limits_rad: [null, null]
+
+  # 实车卷尺校准后的默认站姿与顶部工装护架高度（严禁用开源假定高度替代实车测量）
+  measured_real_pose:
+    calibration_source: "TBD_TAPE_MEASURE_ON_REAL_ROBOT"
+    q_leg_rad: [0.0, null, null]   # [hip, thigh, calf]
+    base_z_above_ground_m: null
+    pedestal_or_cage_bottom_world_z_m: null
+    primary_lidar_base_world_z_m: null
+    primary_lidar_optical_origin_world_z_m: null
+    top_guard_lid_world_z_m: null
+    topmost_structure_world_z_m: null
+
+# 主激光雷达外参（base_link 坐标系下）
+primary_lidar_extrinsics_base_link:
+  model: "RoboSense Helios 5515"
+  calibration_source: "TBD_CAD_OR_MEASURED"
+  mount_xyz_m: [null, null, null]
+  mount_rpy_deg: [0.0, 0.0, 0.0]
+  optical_origin_from_base_m: [0.0, 0.0, 0.0635]
+  radial_emission_offset_m: 0.03498
+
+# 真实外壳可安装面与严禁安装红线（base_link 坐标系）
+mountable_zones_base_link_m:
+  front_panel:
+    x_surface: null
+    y_range: [null, null]
+    z_range: [null, null]
+  left_side_panel:
+    x_range: [null, null]
+    y_surface: null
+    z_range: [null, null]
+  right_side_panel:
+    x_range: [null, null]
+    y_surface: null
+    z_range: [null, null]
+  rear_panel:
+    x_surface: null
+    y_range: [null, null]
+    z_range: [null, null]
+  forbidden_belly:
+    zmax: null
+    notes: "严禁在机腹底部或趴下触地范围内安装任何光学/超声探头"
+
+# 四套用途严格分离的导航包围盒 + M5 ToF 扫掠腿自滤波盒（base_link 坐标系, m）
+envelopes_base_link:
+  self_filter_box_body_only:
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  self_filter_box_conservative_legs:
+    # 须由 M2 全部动态步态（含趴下/转向/横移）包络扫描后填写
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  planning_collision_footprint:
+    xmin: null
+    xmax: null
+    ymin: null
+    ymax: null
+    zmin: null
+    zmax: null
+  tof_swept_leg_self_filter_box:
+    # 对应 safety/dropoff_detector.py -> _is_self_leg_or_body_point
+    # 关键检验: ToF 最近接地排 x 必须落在 xmin 外侧且保留 >= 4cm 安全裕度，否则误删真实悬崖
+    xmin: null
+    xmax: null
+    abs_ymax: null
+    zmax: 0.16
+    nearest_tof_ground_hit_x_m: null
+  safety_margin_m: 0.15
+
+# 实机紧急制动动力学参数（待实车 IMU/里程计阶跃急停标定）
+braking_dynamics:
+  model_tag: "ASSUMED_BRAKING_MODEL_PENDING_REAL_TEST"
+  nominal_decel_mps2: 2.0
+  wet_floor_limit_decel_mps2: 1.5
+  actuator_deadtime_s: 0.04
+  patrol_speed_mps: 0.80
+  nearfield_avoidance_speed_mps: 0.40
+  inplace_yaw_rate_radps: 0.60
+
+hardware_platform:
+  compute: "ASUS NUC 15 Pro"
+  estop_api_available: true
+  notes: "正式装机须采用工业级串口服务器/隔离CAN/带锁防水线束，禁用普通USB直连。"

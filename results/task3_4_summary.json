@@ -1,0 +1,27 @@
+{
+  "elapsed_s": 11.53,
+  "standing_base_height_m": 0.5003,
+  "cage_variant": "measured_620_815",
+  "task3_num_rows": 300,
+  "task4_num_rows": 140,
+  "leg_swept_envelope": {
+    "source_tag": "GEOMETRIC_APPROX",
+    "locomotion_gaits_leg_swept_aabb_base_link_m": {
+      "xmin": -0.6939,
+      "xmax": 0.4836,
+      "ymin": -0.3029,
+      "ymax": 0.3033,
+      "zmin": -0.5331,
+      "zmax": 0.0908
+    },
+    "all_10_motions_incl_lie_down_aabb_base_link_m": {
+      "xmin": -0.7235,
+      "xmax": 0.4836,
+      "ymin": -0.3029,
+      "ymax": 0.3033,
+      "zmin": -0.5331,
+      "zmax": 0.0908
+    },
+    "notes": "Extracted from B2 visual leg meshes across all 10 motions; use to calibrate conservative CropBox & planning footprint."
+  }
+}

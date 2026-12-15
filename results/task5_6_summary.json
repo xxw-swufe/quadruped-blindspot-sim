@@ -1,0 +1,1151 @@
+{
+  "elapsed_s": 2.24,
+  "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x scheme_b_8_f1_omni (Fc=+10°, RCz=+0.088m) + Coupled Guard (0.390/0.460m)",
+  "task5_10cases_summary": [
+    {
+      "edge_case": "1_gradual_approach_glass",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 4,
+      "stopped_on_hazard_steps": 4,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "1_gradual_approach_glass",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 4,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 50.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": true,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "1_gradual_approach_glass",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 4,
+      "stopped_on_hazard_steps": 4,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "1_gradual_approach_glass",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 4,
+      "stopped_on_hazard_steps": 4,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 3,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "1_gradual_approach_glass",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 4,
+      "stopped_on_hazard_steps": 4,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 3,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "2_continuous_leg_occlusion",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 4,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "2_continuous_leg_occlusion",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "2_continuous_leg_occlusion",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 4,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "2_continuous_leg_occlusion",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 4,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "2_continuous_leg_occlusion",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 4,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "3_periodic_leg_no_obstacle",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 0,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": null,
+      "false_stops_when_safe": 4,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "3_periodic_leg_no_obstacle",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 0,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": null,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "3_periodic_leg_no_obstacle",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 0,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": null,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "3_periodic_leg_no_obstacle",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 0,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": null,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 4,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "3_periodic_leg_no_obstacle",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 0,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": null,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 4,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "4_sudden_obstacle_under_20cm",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "4_sudden_obstacle_under_20cm",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "4_sudden_obstacle_under_20cm",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 1,
+      "hazard_protection_rate_pct": 33.3,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "4_sudden_obstacle_under_20cm",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 1,
+      "hazard_protection_rate_pct": 33.3,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "4_sudden_obstacle_under_20cm",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 66.7,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "5_jump_35cm_to_18cm",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "5_jump_35cm_to_18cm",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "5_jump_35cm_to_18cm",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "5_jump_35cm_to_18cm",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 2,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "5_jump_35cm_to_18cm",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 2,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "6_startup_already_close",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "6_startup_already_close",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "6_startup_already_close",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "6_startup_already_close",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "6_startup_already_close",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "7_stopped_then_suspect_self",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "7_stopped_then_suspect_self",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 1,
+      "hazard_protection_rate_pct": 33.3,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": true,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "7_stopped_then_suspect_self",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "7_stopped_then_suspect_self",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "7_stopped_then_suspect_self",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 3,
+      "stopped_on_hazard_steps": 3,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "8_timeout_or_no_valid_echo",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "8_timeout_or_no_valid_echo",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "8_timeout_or_no_valid_echo",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 0,
+      "hazard_protection_rate_pct": 0.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "8_timeout_or_no_valid_echo",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 2,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "8_timeout_or_no_valid_echo",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 2,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "9_inplace_yaw_corner_approach",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "9_inplace_yaw_corner_approach",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "9_inplace_yaw_corner_approach",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "9_inplace_yaw_corner_approach",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 3,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "9_inplace_yaw_corner_approach",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 2,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 3,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    },
+    {
+      "edge_case": "10_blindzone_3cm_oor_latch",
+      "algorithm": "ALGO_A_NO_FILTER",
+      "hazard_steps": 6,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 33.3,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": true,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "10_blindzone_3cm_oor_latch",
+      "algorithm": "ALGO_B_DISCARD_NEAR_RISK_CONTROL",
+      "hazard_steps": 6,
+      "stopped_on_hazard_steps": 1,
+      "hazard_protection_rate_pct": 16.7,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": true,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "10_blindzone_3cm_oor_latch",
+      "algorithm": "ALGO_C_SUSPECT_NO_CLEAR",
+      "hazard_steps": 6,
+      "stopped_on_hazard_steps": 2,
+      "hazard_protection_rate_pct": 33.3,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": true,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "10_blindzone_3cm_oor_latch",
+      "algorithm": "ALGO_D_FULL_GUARD",
+      "hazard_steps": 6,
+      "stopped_on_hazard_steps": 4,
+      "hazard_protection_rate_pct": 66.7,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 1,
+      "dangerous_unlatch_during_hazard": true,
+      "pass_criteria": false
+    },
+    {
+      "edge_case": "10_blindzone_3cm_oor_latch",
+      "algorithm": "ALGO_D_ZONED_BLINDZONE_LATCH",
+      "hazard_steps": 6,
+      "stopped_on_hazard_steps": 6,
+      "hazard_protection_rate_pct": 100.0,
+      "false_stops_when_safe": 0,
+      "early_slowdown_steps": 0,
+      "dangerous_unlatch_during_hazard": false,
+      "pass_criteria": true
+    }
+  ],
+  "task5_zoned_rough_mujoco": [
+    {
+      "scenario": "1_Fc0\nFlat75",
+      "steps": 12,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 100.0,
+      "min_fc_range_m": 1.062,
+      "min_side_rear_range_m": 0.894,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "2_Fc+5\nFlat75",
+      "steps": 12,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": 1.319,
+      "min_side_rear_range_m": 0.894,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "3_Fc+10\nFlat75",
+      "steps": 12,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": null,
+      "min_side_rear_range_m": 0.894,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "4_Slope5\nFc+5",
+      "steps": 12,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 50.0,
+      "min_fc_range_m": 0.971,
+      "min_side_rear_range_m": 0.76,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "5_Slope5\nFc+10",
+      "steps": 12,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": 1.206,
+      "min_side_rear_range_m": 0.76,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "6_Sway\nFc+10",
+      "steps": 24,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 37.5,
+      "min_fc_range_m": 0.81,
+      "min_side_rear_range_m": 0.541,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "7_H65Fc5\nFlat75",
+      "steps": 12,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": null,
+      "min_side_rear_range_m": 1.059,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "8_NonWalk\nUnmuted",
+      "steps": 24,
+      "expect_estop": false,
+      "estop_rate_pct": 45.8,
+      "slowdown_only_rate_pct": 4.2,
+      "min_fc_range_m": null,
+      "min_side_rear_range_m": 0.03,
+      "pass_estop_criteria": false
+    },
+    {
+      "scenario": "9_NonWalk\nFSMMuted",
+      "steps": 24,
+      "expect_estop": false,
+      "estop_rate_pct": 0.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": null,
+      "min_side_rear_range_m": 0.03,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "10_Obs50\nCB+20cm",
+      "steps": 6,
+      "expect_estop": true,
+      "estop_rate_pct": 100.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": null,
+      "min_side_rear_range_m": 0.355,
+      "pass_estop_criteria": true
+    },
+    {
+      "scenario": "11_Obs30\nSlant39",
+      "steps": 6,
+      "expect_estop": true,
+      "estop_rate_pct": 100.0,
+      "slowdown_only_rate_pct": 0.0,
+      "min_fc_range_m": null,
+      "min_side_rear_range_m": 0.383,
+      "pass_estop_criteria": true
+    }
+  ],
+  "task6_trigger_schedules": [
+    {
+      "timing_profile": "8x_3grp_5m_full_primary",
+      "schedule_mode": "strict_sequential_polling",
+      "refresh_period_ms": 440.0,
+      "worst_case_total_latency_ms": 480.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.503,
+      "req_fwd_stop_at_0p8mps_m": 0.731
+    },
+    {
+      "timing_profile": "8x_3grp_5m_full_primary",
+      "schedule_mode": "two_group_alternating",
+      "refresh_period_ms": 110.0,
+      "worst_case_total_latency_ms": 150.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.371,
+      "req_fwd_stop_at_0p8mps_m": 0.467
+    },
+    {
+      "timing_profile": "8x_3grp_5m_full_primary",
+      "schedule_mode": "multi_group_anticrosstalk",
+      "refresh_period_ms": 165.0,
+      "worst_case_total_latency_ms": 205.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.393,
+      "req_fwd_stop_at_0p8mps_m": 0.511
+    },
+    {
+      "timing_profile": "8x_3grp_5m_full_primary",
+      "schedule_mode": "ideal_simultaneous",
+      "refresh_period_ms": 55.0,
+      "worst_case_total_latency_ms": 95.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.349,
+      "req_fwd_stop_at_0p8mps_m": 0.423
+    },
+    {
+      "timing_profile": "8x_3grp_5m_full_primary",
+      "schedule_mode": "crosstalk_and_timeout_degraded",
+      "refresh_period_ms": 330.0,
+      "worst_case_total_latency_ms": 370.0,
+      "dropout_factor": 2.0,
+      "req_lat_stop_at_0p4mps_m": 0.459,
+      "req_fwd_stop_at_0p8mps_m": 0.643
+    },
+    {
+      "timing_profile": "8x_3grp_2m_cutoff_optional",
+      "schedule_mode": "strict_sequential_polling",
+      "refresh_period_ms": 240.0,
+      "worst_case_total_latency_ms": 280.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.423,
+      "req_fwd_stop_at_0p8mps_m": 0.571
+    },
+    {
+      "timing_profile": "8x_3grp_2m_cutoff_optional",
+      "schedule_mode": "two_group_alternating",
+      "refresh_period_ms": 60.0,
+      "worst_case_total_latency_ms": 100.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.351,
+      "req_fwd_stop_at_0p8mps_m": 0.427
+    },
+    {
+      "timing_profile": "8x_3grp_2m_cutoff_optional",
+      "schedule_mode": "multi_group_anticrosstalk",
+      "refresh_period_ms": 90.0,
+      "worst_case_total_latency_ms": 130.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.363,
+      "req_fwd_stop_at_0p8mps_m": 0.451
+    },
+    {
+      "timing_profile": "8x_3grp_2m_cutoff_optional",
+      "schedule_mode": "ideal_simultaneous",
+      "refresh_period_ms": 30.0,
+      "worst_case_total_latency_ms": 70.0,
+      "dropout_factor": 1.0,
+      "req_lat_stop_at_0p4mps_m": 0.339,
+      "req_fwd_stop_at_0p8mps_m": 0.403
+    },
+    {
+      "timing_profile": "8x_3grp_2m_cutoff_optional",
+      "schedule_mode": "crosstalk_and_timeout_degraded",
+      "refresh_period_ms": 180.0,
+      "worst_case_total_latency_ms": 220.0,
+      "dropout_factor": 2.0,
+      "req_lat_stop_at_0p4mps_m": 0.399,
+      "req_fwd_stop_at_0p8mps_m": 0.523
+    }
+  ],
+  "task6_inplace_yaw_rotation": [
+    {
+      "wz_rad_s": 0.4,
+      "side_corner_approach_speed_mps": 0.196,
+      "rear_corner_approach_speed_mps": 0.126,
+      "leg_side_approach_speed_mps": 0.1934,
+      "req_lat_stop_205ms_a20_m": 0.3126,
+      "lat_slant390_at_205ms_collided": false,
+      "lat_slant390_at_205ms_min_clr_m": 0.177,
+      "lat_slant390_at_130ms_collided": false,
+      "lat_slant390_at_130ms_min_clr_m": 0.1915
+    },
+    {
+      "wz_rad_s": 0.6,
+      "side_corner_approach_speed_mps": 0.294,
+      "rear_corner_approach_speed_mps": 0.189,
+      "leg_side_approach_speed_mps": 0.2902,
+      "req_lat_stop_205ms_a20_m": 0.3486,
+      "lat_slant390_at_205ms_collided": false,
+      "lat_slant390_at_205ms_min_clr_m": 0.141,
+      "lat_slant390_at_130ms_collided": false,
+      "lat_slant390_at_130ms_min_clr_m": 0.1627
+    },
+    {
+      "wz_rad_s": 0.8,
+      "side_corner_approach_speed_mps": 0.392,
+      "rear_corner_approach_speed_mps": 0.252,
+      "leg_side_approach_speed_mps": 0.3869,
+      "req_lat_stop_205ms_a20_m": 0.3895,
+      "lat_slant390_at_205ms_collided": false,
+      "lat_slant390_at_205ms_min_clr_m": 0.1002,
+      "lat_slant390_at_130ms_collided": false,
+      "lat_slant390_at_130ms_min_clr_m": 0.1292
+    },
+    {
+      "wz_rad_s": 1.2,
+      "side_corner_approach_speed_mps": 0.588,
+      "rear_corner_approach_speed_mps": 0.378,
+      "leg_side_approach_speed_mps": 0.5803,
+      "req_lat_stop_205ms_a20_m": 0.4855,
+      "lat_slant390_at_205ms_collided": false,
+      "lat_slant390_at_205ms_min_clr_m": 0.0041,
+      "lat_slant390_at_130ms_collided": false,
+      "lat_slant390_at_130ms_min_clr_m": 0.0476
+    }
+  ],
+  "task6_zoned_braking_verify": {
+    "lateral_v035_040_slant390m": {
+      "v0.35_a1.5_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1428,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 3.996
+      },
+      "v0.35_a1.5_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1337,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 4.022
+      },
+      "v0.35_a1.5_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1162,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 4.072
+      },
+      "v0.35_a1.5_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1078,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 4.096
+      },
+      "v0.35_a2.0_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.153,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 3.938
+      },
+      "v0.35_a2.0_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1439,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 3.964
+      },
+      "v0.35_a2.0_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1264,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 4.014
+      },
+      "v0.35_a2.0_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.118,
+        "trigger_time_s": 3.616,
+        "stop_time_s": 4.038
+      },
+      "v0.4_a1.5_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1231,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.578
+      },
+      "v0.4_a1.5_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1127,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.604
+      },
+      "v0.4_a1.5_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0927,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.654
+      },
+      "v0.4_a1.5_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0831,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.678
+      },
+      "v0.4_a2.0_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1364,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.51
+      },
+      "v0.4_a2.0_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.126,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.536
+      },
+      "v0.4_a2.0_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.106,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.586
+      },
+      "v0.4_a2.0_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0964,
+        "trigger_time_s": 3.164,
+        "stop_time_s": 3.61
+      }
+    },
+    "rear_v035_040_slant460m_vs_cropbox_0670": {
+      "v0.35_a1.5_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.133,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 4.024
+      },
+      "v0.35_a1.5_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1239,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 4.05
+      },
+      "v0.35_a1.5_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1064,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 4.1
+      },
+      "v0.35_a1.5_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.098,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 4.124
+      },
+      "v0.35_a2.0_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1432,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 3.966
+      },
+      "v0.35_a2.0_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1341,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 3.992
+      },
+      "v0.35_a2.0_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1166,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 4.042
+      },
+      "v0.35_a2.0_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1082,
+        "trigger_time_s": 3.644,
+        "stop_time_s": 4.066
+      },
+      "v0.4_a1.5_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1135,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.602
+      },
+      "v0.4_a1.5_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1031,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.628
+      },
+      "v0.4_a1.5_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0831,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.678
+      },
+      "v0.4_a1.5_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0735,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.702
+      },
+      "v0.4_a2.0_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1268,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.534
+      },
+      "v0.4_a2.0_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1164,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.56
+      },
+      "v0.4_a2.0_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0964,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.61
+      },
+      "v0.4_a2.0_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0868,
+        "trigger_time_s": 3.188,
+        "stop_time_s": 3.634
+      }
+    },
+    "rear_v035_040_slant460m_vs_swept_leg_0694": {
+      "v0.35_a1.5_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1092,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.092
+      },
+      "v0.35_a1.5_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1001,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.118
+      },
+      "v0.35_a1.5_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0826,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.168
+      },
+      "v0.35_a1.5_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0742,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.192
+      },
+      "v0.35_a2.0_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1194,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.034
+      },
+      "v0.35_a2.0_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1103,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.06
+      },
+      "v0.35_a2.0_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0928,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.11
+      },
+      "v0.35_a2.0_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0844,
+        "trigger_time_s": 3.712,
+        "stop_time_s": 4.134
+      },
+      "v0.4_a1.5_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0895,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.662
+      },
+      "v0.4_a1.5_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0791,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.688
+      },
+      "v0.4_a1.5_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0591,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.738
+      },
+      "v0.4_a1.5_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0495,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.762
+      },
+      "v0.4_a2.0_lat105": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.1028,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.594
+      },
+      "v0.4_a2.0_lat130": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0924,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.62
+      },
+      "v0.4_a2.0_lat180": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0724,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.67
+      },
+      "v0.4_a2.0_lat205": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0628,
+        "trigger_time_s": 3.248,
+        "stop_time_s": 3.694
+      }
+    },
+    "forward_patrol_v08_slowdown_required_stop_m": {
+      "a1.5_lat105": 0.4843,
+      "a1.5_lat130": 0.5043,
+      "a1.5_lat180": 0.5443,
+      "a1.5_lat205": 0.5643,
+      "a2.0_lat105": 0.431,
+      "a2.0_lat130": 0.451,
+      "a2.0_lat180": 0.491,
+      "a2.0_lat205": 0.511
+    },
+    "coupled_sudden_intruder_vs_bare_wait_v04": {
+      "bare_wait_a20_lat205_lat20cm": {
+        "collided": true,
+        "min_remaining_clearance_m": -0.0098,
+        "stopping_travel_m": 0.2098,
+        "stop_time_s": 0.625
+      },
+      "bare_wait_a20_lat205_rear_knee176mm": {
+        "collided": true,
+        "min_remaining_clearance_m": -0.0337,
+        "stopping_travel_m": 0.2098,
+        "stop_time_s": 0.625
+      },
+      "coupled_prebrake015_a20_lat205_lat20cm": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0616,
+        "stopping_travel_m": 0.1384,
+        "stop_time_s": 0.455
+      },
+      "coupled_prebrake015_a20_lat205_rear_knee176mm": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0377,
+        "stopping_travel_m": 0.1384,
+        "stop_time_s": 0.455
+      },
+      "coupled_prebrake015_a15_lat205_lat20cm": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.0489,
+        "stopping_travel_m": 0.1511,
+        "stop_time_s": 0.512
+      },
+      "coupled_prebrake015_a15_lat205_rear_knee176mm": {
+        "collided": false,
+        "min_remaining_clearance_m": 0.025,
+        "stopping_travel_m": 0.1511,
+        "stop_time_s": 0.512
+      }
+    }
+  },
+  "braking_assumption_disclaimer": "Braking deceleration (primary a=2.0 m/s^2, wet/slip limit 1.5 m/s^2) and 40ms actuator deadtime are ASSUMED_BRAKING_MODEL pending real hardware stopping tests."
+}

@@ -1,0 +1,38 @@
+{
+  "isaac_sim_version": "5.1.0.rc.19.5.1",
+  "headless": true,
+  "baseline": "measured_620_815 (base_z=0.5003m, q_leg=[0,0.838,-1.676]) + Frozen 8x scheme_b_8_f1_omni",
+  "joints_configured": 12,
+  "urdf_source": "assets/unitree_ros/robots/b2_description/urdf/b2_description.urdf",
+  "b2_prim_path": "/b2_description",
+  "b2_world_aabb_min_m": [
+    -0.6527,
+    -0.2291,
+    -0.0175
+  ],
+  "b2_world_aabb_max_m": [
+    0.431,
+    0.2291,
+    0.7428
+  ],
+  "b2_world_size_m": [
+    1.0838,
+    0.4582,
+    0.7603
+  ],
+  "physx_raycast_crosscheck": {
+    "helios5515_front_box_hit": true,
+    "helios5515_front_box_dist_m": 0.7,
+    "helios5515_fl_pillar_wedge_hit": true,
+    "helios5515_fl_pillar_wedge_path": "/World/B2Cage_FL",
+    "helios5515_rear_minus35deg_hit": true,
+    "helios5515_rear_minus35deg_dist_m": 0.2275,
+    "rear_rb_c_low22cm_hit": true,
+    "rear_rb_c_low22cm_dist_m": 0.7992,
+    "w1_h030_cropbox20cm_slant_hit": true,
+    "w1_h030_cropbox20cm_slant_dist_m": 0.3817,
+    "rc1_z0088_rear_clear_no_selfhit": true
+  },
+  "exported_usd": "results/b2_nearfield_stage2.usd",
+  "elapsed_s": 9.05
+}

@@ -1,0 +1,20 @@
+# Python / pytest caches & local virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# MuJoCo runtime & temporary artifacts
+mjmodel.mjb
+MUJOCO_LOG.TXT
+screenshot.png
+results/generated_assets/
+results/m5_gui_preview*.png
+results/m5_t5_z065_*.png
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo

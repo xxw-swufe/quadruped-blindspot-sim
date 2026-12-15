@@ -1,0 +1,47 @@
+# 新增低成本 2D 单线激光雷达候选配置 (单颗预算 <= ¥500, 最多新增2颗, 严禁机腹安装)
+# 声明: 具体参数仍须对照实际采购批次手册核验；STL-19P 的 ±5° 玻璃检测仅为对照假设条件，非检出保证。
+
+sensors:
+  coin_d6:
+    model: "COIN-D6"
+    lidar_type: "2D_single_line"
+    horizontal_fov_deg: 360.0
+    sample_rate_hz: 4000
+    scan_freq_hz: 10.0
+    angle_increment_deg: 0.90  # 4000 / 10 = 400 pts/rev
+    min_range_m: 0.055         # 标称 5~6 cm
+    max_range_m: 12.0
+    interface: "UART (正式装机须转工业稳定有线接口，避免普通USB)"
+    supports_glass_multi_echo_hypothesis: false
+    glass_normal_angle_limit_deg: 0.0
+
+  ld_stl19p:
+    model: "LDRobot STL-19P"
+    lidar_type: "2D_single_line"
+    horizontal_fov_deg: 360.0
+    sample_rate_hz: 5000
+    scan_freq_hz: 10.0
+    angle_increment_deg: 0.72  # 5000 / 10 = 500 pts/rev
+    min_range_m: 0.03          # 标称 3 cm
+    max_range_m: 12.0
+    interface: "UART (正式装机须转工业稳定有线接口，避免普通USB)"
+    # 厂家声明在入射方向相对玻璃法线 ±5° 以内具备多回波玻璃墙检测能力，仿真仅作对照假设
+    supports_glass_multi_echo_hypothesis: true
+    glass_normal_angle_limit_deg: 5.0
+
+# 合法侧后安装位姿（严禁机腹底部安装，避开腿部干涉）
+candidate_mounts_base_link:
+  # 1颗后置2D雷达：安装于机身尾部后方外延支架 (z=+0.05m，高于趴下地面，避开后腿)
+  single_rear:
+    - sensor_id: "lidar2d_rear"
+      mount_xyz_m: [-0.445, 0.0, 0.05]
+      mount_rpy_deg: [0.0, 0.0, 180.0]
+
+  # 2颗侧后/左右腰侧2D雷达：装于机身左右腰部外沿支架 (覆盖左、右及向后交叉覆盖正后方)
+  dual_side_rear:
+    - sensor_id: "lidar2d_left"
+      mount_xyz_m: [-0.18, 0.175, 0.06]
+      mount_rpy_deg: [0.0, 0.0, 90.0]
+    - sensor_id: "lidar2d_right"
+      mount_xyz_m: [-0.18, -0.175, 0.06]
+      mount_rpy_deg: [0.0, 0.0, -90.0]
