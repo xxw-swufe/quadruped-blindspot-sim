@@ -2,8 +2,8 @@
 
 Aligned with:
   - M1 Calibrated B2: `measured_620_815`, `base_z = 0.5003 m`, Helios 5515 optical center `0.7058 m`, `mj_ray`
-  - M2 Frozen 8x A21 (`scheme_b_8_f1_omni`): `H70xV50`, `F_C +10°`, `FC/W/RC -5°`, `RC z=+0.088 m`, `RB_C 0°`
-  - M3 Coupled Guard: `0.390 / 0.460 / 0.480 m` E-stop + `<0.48/0.50 m` rough-ground gate + `0.15` pre-brake + `confirm=2`
+  - M2 Frozen 8x A21 flush (`scheme_b_8_f1_omni`): `H70xV50`, `F_C +10°`, `FC [0.400,±0.081,+0.078]/±52°/-10°`, `W [-0.030,±0.158,0.0]/-10°`, `RC z=+0.088 m/-5°`, `RB_C x=-0.427 m/0°`
+  - M3 Coupled Guard: `0.430 / 0.460 / 0.480 m` E-stop + `<0.48/0.50 m` rough-ground gate + `0.15` pre-brake + `confirm=2`
   - Finite Braking Dynamics: `dt = 0.05 s`, `200 ms` sensor delay (`180/205 ms` envelope), `a = 2.0 m/s²` (`1.5 m/s²` wet limit)
 """
 
@@ -368,17 +368,17 @@ def run_single_trial(
             ingest_max = 1.25  # Keeps F_C clear of >=1.32m 5° slope rough floor while mapping all nearfield <=1.25m
         elif sid.startswith("FC"):
             tags = ("FORWARD", "LEFT", "YAW_LEFT") if "L" in sid else ("FORWARD", "RIGHT", "YAW_RIGHT")
-            stop_th = 0.390
+            stop_th = 0.430
             slow_th = 0.48
-            rec_th = 0.45
+            rec_th = 0.46
             max_guard = 0.48
             en_slow = False
             clutter_floor = 0.50
         elif sid.startswith("W"):
             tags = ("LEFT", "YAW_LEFT") if "L" in sid else ("RIGHT", "YAW_RIGHT")
-            stop_th = 0.390
+            stop_th = 0.430
             slow_th = 0.48
-            rec_th = 0.45
+            rec_th = 0.46
             max_guard = 0.48
             en_slow = False
             clutter_floor = 0.50
@@ -735,7 +735,7 @@ def main() -> None:
 
     payload = {
         "elapsed_s": round(time.perf_counter() - t0, 2),
-        "baseline": "measured_620_815 (base_z=0.5003m) + Frozen 8x scheme_b_8_f1_omni (Fc=+10°) + a=2.0 m/s^2 + 200ms polling delay",
+        "baseline": "measured_620_815 (base_z=0.5003m) + Frozen 8x flush scheme_b_8_f1_omni (Fc=+10°, FC/W=-10°, RB_C=-0.427) + a=2.0 m/s^2 + 200ms polling delay",
         "note": "Simplified standalone local planner; does NOT claim equivalence to company's production nav software.",
         "suite_summary": suite_summary,
         "wet_limit_a15_s1_results": [

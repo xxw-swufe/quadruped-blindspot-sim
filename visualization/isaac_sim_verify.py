@@ -8,7 +8,7 @@ Verifies:
   1. Official Unitree B2 URDF import + calibrated 620-815mm stance (`base_z = 0.5003 m`, `q_leg = [0, 0.838, -1.676]`).
   2. Extended 4-pillar Helios 5515 guard pillars (optical origin `z_world = 0.7058 m`) in USD stage.
   3. PhysX raycast cross-check of Helios 5515 blind shadow, front-left pillar wedge,
-     Frozen 8x `scheme_b_8_f1_omni` (`F_C +10°`, `W1` `h=0.30m @ CropBox+20cm -> <0.390m`, `RC1 z=+0.088m`, `RB_C 0°` rear 22cm).
+     Frozen 8x flush `scheme_b_8_f1_omni` (`F_C +10°`, `FC [0.400,±0.081,+0.078]/±52°/-10°`, `W [-0.030,±0.158,0.0]/-10°` `h=0.30m @ CropBox+20cm -> <0.430m`, `RC1 z=+0.088m`, `RB_C x=-0.427m/0°` rear 22cm).
   4. Saves USD (`results/b2_nearfield_stage2.usd`) & JSON (`results/m4_isaac_sim_stage2_verify.json`).
 """
 
@@ -161,14 +161,14 @@ def main() -> None:
         az_fl = np.deg2rad(61.3)
         hit_fl_pillar = sq.raycast_closest(h_origin, carb.Float3(float(np.cos(az_fl)), float(np.sin(az_fl)), 0.0), 5.0)
 
-        # 2) Frozen 8x scheme_b_8_f1_omni checks:
-        #    - RB_C (p=0 deg) from x=-0.435, z=0.4403m -> hits ObsRearLow22cm (-16 deg down ray hits h=0.22m box!)
-        rb_origin = carb.Float3(-0.435, 0.0, standing_z - 0.060)
+        # 2) Frozen 8x scheme_b_8_f1_omni checks (flush body-hugging mounts):
+        #    - RB_C (p=0 deg) from x=-0.427, z=0.4403m -> hits ObsRearLow22cm (-16 deg down ray hits h=0.22m box!)
+        rb_origin = carb.Float3(-0.427, 0.0, standing_z - 0.060)
         ang_rb = np.deg2rad(-16.0)
         hit_us_rear_low = sq.raycast_closest(rb_origin, carb.Float3(-float(np.cos(ang_rb)), 0.0, float(np.sin(ang_rb))), 5.0)
-        #    - W1 (p=-5 deg) from y=+0.160, z=0.4403m -> slant ray (-21.6 deg) to h=0.30m @ CropBox+20cm (y=0.515, z=0.30)
-        w1_origin = carb.Float3(-0.030, 0.160, standing_z - 0.060)
-        v_w1 = np.array([0.0, 0.355, -0.1403], dtype=np.float64)
+        #    - W1 (p=-10 deg) from y=+0.158, z=standing_z -> slant ray to h=0.30m @ CropBox+20cm (y=0.515, z=0.30)
+        w1_origin = carb.Float3(-0.030, 0.158, standing_z + 0.000)
+        v_w1 = np.array([0.0, 0.357, -0.2003], dtype=np.float64)
         v_w1 /= np.linalg.norm(v_w1)
         hit_w1_cb20_30 = sq.raycast_closest(w1_origin, carb.Float3(float(v_w1[0]), float(v_w1[1]), float(v_w1[2])), 5.0)
         #    - RC1 (z=+0.088 m, yaw=+148 deg, p=-5 deg) rear-cheek clearance (no body self-hit!)

@@ -190,9 +190,9 @@ def main() -> None:
                     us_cfg = UltrasonicConfig(
                         sensor_id="W1_L_mid",
                         model_name=uname,
-                        mount_xyz_m=np.array([-0.030, 0.160, -0.060]),
+                        mount_xyz_m=np.array([-0.030, 0.158, 0.000]),
                         yaw_deg=90.0,
-                        pitch_up_deg=-5.0,
+                        pitch_up_deg=-10.0,
                         roll_deg=90.0,
                         h_fov_deg=50.0,   # Effective H=70 deg, V=50 deg after roll=90 deg rotation!
                         v_fov_deg=70.0,
@@ -397,7 +397,7 @@ def main() -> None:
 
     payload = {
         "elapsed_s": round(time.perf_counter() - t0, 2),
-        "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x scheme_b_8_f1_omni",
+        "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x flush scheme_b_8_f1_omni (FC=[0.400,±0.081,+0.078]/±52°/-10°, W=[-0.030,±0.158,0.0]/-10°, RB_C=-0.427)",
         "total_trials": len(rows),
         "total_forward_array_trials": len(fwd_rows),
         "summary_by_sensor_model": summary_by_model,

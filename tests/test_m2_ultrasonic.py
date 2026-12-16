@@ -239,15 +239,20 @@ def test_frozen_scheme_b8_f1_omni_groups_and_clearance():
     sensors = build_layout_sensors(
         "scheme_b_8_f1_omni", "A21_H70xV50", 50.0, 70.0, roll_deg=90.0, mount_z_m=-0.06, pitch_up_deg=-5.0,
         min_range_m=0.03, max_range_m=5.0, num_rays=169, layered_z_mode="auto",
-        front_center_pitch_deg=5.0, rear_center_pitch_deg=0.0,
+        front_center_pitch_deg=10.0, rear_center_pitch_deg=0.0,
     )
     assert len(sensors) == 8
     assert compute_min_crosstalk_groups(sensors) == 3
 
     by_id = {s.cfg.sensor_id: s for s in sensors}
-    assert by_id["F_C_front"].cfg.pitch_up_deg == pytest.approx(5.0)
+    assert by_id["F_C_front"].cfg.pitch_up_deg == pytest.approx(10.0)
     assert by_id["RB_C_rear"].cfg.pitch_up_deg == pytest.approx(0.0)
-    assert by_id["FC1_L_pillar"].cfg.pitch_up_deg == pytest.approx(-5.0)
+    assert float(by_id["RB_C_rear"].cfg.mount_xyz_m[0]) == pytest.approx(-0.427)
+    assert list(by_id["FC1_L_pillar"].cfg.mount_xyz_m) == pytest.approx([0.400, 0.081, 0.078])
+    assert by_id["FC1_L_pillar"].cfg.yaw_deg == pytest.approx(52.0)
+    assert by_id["FC1_L_pillar"].cfg.pitch_up_deg == pytest.approx(-10.0)
+    assert list(by_id["W1_L_mid"].cfg.mount_xyz_m) == pytest.approx([-0.030, 0.158, 0.000])
+    assert by_id["W1_L_mid"].cfg.pitch_up_deg == pytest.approx(-10.0)
     assert float(by_id["RC1_L_pillar"].cfg.mount_xyz_m[2]) >= 0.088 - 1e-6
 
     builder = B2SceneBuilder(B2_MJCF)

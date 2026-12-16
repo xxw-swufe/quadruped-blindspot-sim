@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 42.23,
+  "elapsed_s": 43.72,
   "standing_base_height_m": 0.5003,
   "sensor_model": "DYP-A21BYY4W-V1.0 (min_range=0.03m, rotated90 horizontal-wide)",
   "layout_summary": {
@@ -1088,9 +1088,9 @@
       "mean_self_hit_ratio_pct": 0.0,
       "mean_ground_eff_ratio_pct": 0.0,
       "L1_h015_ref_005m": {
-        "all_0_1m_combined_pct": 78.88,
-        "rlr_0_1m_combined_pct": 82.13,
-        "rlr_0_1m_blind_fill_pct": 35.39
+        "all_0_1m_combined_pct": 79.09,
+        "rlr_0_1m_combined_pct": 82.36,
+        "rlr_0_1m_blind_fill_pct": 36.23
       },
       "L2_h030_core": {
         "outside_cropbox_10cm_010m_grid": {
@@ -1181,8 +1181,8 @@
             "combined_coverage_pct": 100.0
           }
         },
-        "all_0_1m_combined_pct": 93.19,
-        "rear_0_1m_combined_pct": 95.79,
+        "all_0_1m_combined_pct": 93.36,
+        "rear_0_1m_combined_pct": 96.32,
         "pillar_fill_h030": {
           "front_2pillar_fill_pct": 100.0,
           "rear_2pillar_fill_pct": 91.38,
@@ -1190,17 +1190,17 @@
         }
       },
       "L3_glass_pure_us": {
-        "h050_all_0_3m_pure_us_eff_pct": 99.39,
-        "h050_all_0_3m_glass25_rad_pct": 99.14,
-        "h050_all_0_3m_glass15_rad_pct": 98.16,
-        "h050_all_0_3m_glass25_axis_pct": 61.4,
-        "h050_front_0_3m_glass25_rad_pct": 99.74,
-        "h050_rear_0_3m_glass25_rad_pct": 99.08,
-        "h095_all_0_3m_pure_us_eff_pct": 99.53,
-        "h095_all_0_3m_glass25_rad_pct": 99.3,
-        "h095_all_0_3m_glass15_rad_pct": 98.69,
-        "h095_front_0_3m_glass25_rad_pct": 99.87,
-        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h050_all_0_3m_pure_us_eff_pct": 99.42,
+        "h050_all_0_3m_glass25_rad_pct": 99.19,
+        "h050_all_0_3m_glass15_rad_pct": 97.58,
+        "h050_all_0_3m_glass25_axis_pct": 60.57,
+        "h050_front_0_3m_glass25_rad_pct": 99.8,
+        "h050_rear_0_3m_glass25_rad_pct": 99.15,
+        "h095_all_0_3m_pure_us_eff_pct": 99.55,
+        "h095_all_0_3m_glass25_rad_pct": 99.39,
+        "h095_all_0_3m_glass15_rad_pct": 98.66,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.41,
         "h095_5515_plus_us_all_0_3m_pct": 100.0,
         "pillar_fill_h050": {
           "front_2pillar_fill_pct": 100.0,
@@ -1222,9 +1222,9 @@
       "mean_self_hit_ratio_pct": 0.0,
       "mean_ground_eff_ratio_pct": 0.0,
       "L1_h015_ref_005m": {
-        "all_0_1m_combined_pct": 77.33,
-        "rlr_0_1m_combined_pct": 80.42,
-        "rlr_0_1m_blind_fill_pct": 29.22
+        "all_0_1m_combined_pct": 77.37,
+        "rlr_0_1m_combined_pct": 80.47,
+        "rlr_0_1m_blind_fill_pct": 29.38
       },
       "L2_h030_core": {
         "outside_cropbox_10cm_010m_grid": {
@@ -1324,17 +1324,17 @@
         }
       },
       "L3_glass_pure_us": {
-        "h050_all_0_3m_pure_us_eff_pct": 99.42,
-        "h050_all_0_3m_glass25_rad_pct": 99.16,
-        "h050_all_0_3m_glass15_rad_pct": 98.19,
-        "h050_all_0_3m_glass25_axis_pct": 61.65,
-        "h050_front_0_3m_glass25_rad_pct": 99.8,
-        "h050_rear_0_3m_glass25_rad_pct": 99.08,
-        "h095_all_0_3m_pure_us_eff_pct": 99.53,
-        "h095_all_0_3m_glass25_rad_pct": 99.3,
-        "h095_all_0_3m_glass15_rad_pct": 98.69,
-        "h095_front_0_3m_glass25_rad_pct": 99.87,
-        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h050_all_0_3m_pure_us_eff_pct": 99.22,
+        "h050_all_0_3m_glass25_rad_pct": 99.0,
+        "h050_all_0_3m_glass15_rad_pct": 97.41,
+        "h050_all_0_3m_glass25_axis_pct": 59.37,
+        "h050_front_0_3m_glass25_rad_pct": 99.61,
+        "h050_rear_0_3m_glass25_rad_pct": 98.95,
+        "h095_all_0_3m_pure_us_eff_pct": 99.58,
+        "h095_all_0_3m_glass25_rad_pct": 99.44,
+        "h095_all_0_3m_glass15_rad_pct": 98.75,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.47,
         "h095_5515_plus_us_all_0_3m_pct": 100.0,
         "pillar_fill_h050": {
           "front_2pillar_fill_pct": 100.0,
@@ -1356,9 +1356,9 @@
       "mean_self_hit_ratio_pct": 0.0,
       "mean_ground_eff_ratio_pct": 0.0,
       "L1_h015_ref_005m": {
-        "all_0_1m_combined_pct": 77.33,
-        "rlr_0_1m_combined_pct": 80.42,
-        "rlr_0_1m_blind_fill_pct": 29.22
+        "all_0_1m_combined_pct": 77.37,
+        "rlr_0_1m_combined_pct": 80.47,
+        "rlr_0_1m_blind_fill_pct": 29.38
       },
       "L2_h030_core": {
         "outside_cropbox_10cm_010m_grid": {
@@ -1458,17 +1458,17 @@
         }
       },
       "L3_glass_pure_us": {
-        "h050_all_0_3m_pure_us_eff_pct": 99.36,
-        "h050_all_0_3m_glass25_rad_pct": 99.11,
-        "h050_all_0_3m_glass15_rad_pct": 98.13,
-        "h050_all_0_3m_glass25_axis_pct": 61.6,
-        "h050_front_0_3m_glass25_rad_pct": 99.67,
-        "h050_rear_0_3m_glass25_rad_pct": 99.08,
-        "h095_all_0_3m_pure_us_eff_pct": 99.53,
-        "h095_all_0_3m_glass25_rad_pct": 99.3,
-        "h095_all_0_3m_glass15_rad_pct": 98.69,
-        "h095_front_0_3m_glass25_rad_pct": 99.87,
-        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h050_all_0_3m_pure_us_eff_pct": 99.19,
+        "h050_all_0_3m_glass25_rad_pct": 98.97,
+        "h050_all_0_3m_glass15_rad_pct": 97.38,
+        "h050_all_0_3m_glass25_axis_pct": 59.31,
+        "h050_front_0_3m_glass25_rad_pct": 99.54,
+        "h050_rear_0_3m_glass25_rad_pct": 98.95,
+        "h095_all_0_3m_pure_us_eff_pct": 99.58,
+        "h095_all_0_3m_glass25_rad_pct": 99.44,
+        "h095_all_0_3m_glass15_rad_pct": 98.75,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.47,
         "h095_5515_plus_us_all_0_3m_pct": 100.0,
         "pillar_fill_h050": {
           "front_2pillar_fill_pct": 100.0,
@@ -1490,9 +1490,9 @@
       "mean_self_hit_ratio_pct": 0.0,
       "mean_ground_eff_ratio_pct": 0.0,
       "L1_h015_ref_005m": {
-        "all_0_1m_combined_pct": 77.33,
-        "rlr_0_1m_combined_pct": 80.42,
-        "rlr_0_1m_blind_fill_pct": 29.22
+        "all_0_1m_combined_pct": 77.37,
+        "rlr_0_1m_combined_pct": 80.47,
+        "rlr_0_1m_blind_fill_pct": 29.38
       },
       "L2_h030_core": {
         "outside_cropbox_10cm_010m_grid": {
@@ -1592,17 +1592,17 @@
         }
       },
       "L3_glass_pure_us": {
-        "h050_all_0_3m_pure_us_eff_pct": 99.42,
-        "h050_all_0_3m_glass25_rad_pct": 99.16,
-        "h050_all_0_3m_glass15_rad_pct": 98.19,
-        "h050_all_0_3m_glass25_axis_pct": 61.65,
-        "h050_front_0_3m_glass25_rad_pct": 99.8,
-        "h050_rear_0_3m_glass25_rad_pct": 99.08,
-        "h095_all_0_3m_pure_us_eff_pct": 99.53,
-        "h095_all_0_3m_glass25_rad_pct": 99.3,
-        "h095_all_0_3m_glass15_rad_pct": 98.69,
-        "h095_front_0_3m_glass25_rad_pct": 99.87,
-        "h095_rear_0_3m_glass25_rad_pct": 99.34,
+        "h050_all_0_3m_pure_us_eff_pct": 99.22,
+        "h050_all_0_3m_glass25_rad_pct": 99.0,
+        "h050_all_0_3m_glass15_rad_pct": 97.41,
+        "h050_all_0_3m_glass25_axis_pct": 59.34,
+        "h050_front_0_3m_glass25_rad_pct": 99.61,
+        "h050_rear_0_3m_glass25_rad_pct": 98.95,
+        "h095_all_0_3m_pure_us_eff_pct": 99.58,
+        "h095_all_0_3m_glass25_rad_pct": 99.44,
+        "h095_all_0_3m_glass15_rad_pct": 98.75,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 99.47,
         "h095_5515_plus_us_all_0_3m_pct": 100.0,
         "pillar_fill_h050": {
           "front_2pillar_fill_pct": 100.0,
@@ -1726,17 +1726,17 @@
         }
       },
       "L3_glass_pure_us": {
-        "h050_all_0_3m_pure_us_eff_pct": 98.94,
-        "h050_all_0_3m_glass25_rad_pct": 98.72,
-        "h050_all_0_3m_glass15_rad_pct": 97.88,
-        "h050_all_0_3m_glass25_axis_pct": 57.87,
-        "h050_front_0_3m_glass25_rad_pct": 99.87,
-        "h050_rear_0_3m_glass25_rad_pct": 98.03,
-        "h095_all_0_3m_pure_us_eff_pct": 99.16,
-        "h095_all_0_3m_glass25_rad_pct": 98.91,
-        "h095_all_0_3m_glass15_rad_pct": 98.33,
-        "h095_front_0_3m_glass25_rad_pct": 99.87,
-        "h095_rear_0_3m_glass25_rad_pct": 98.49,
+        "h050_all_0_3m_pure_us_eff_pct": 99.0,
+        "h050_all_0_3m_glass25_rad_pct": 98.83,
+        "h050_all_0_3m_glass15_rad_pct": 97.38,
+        "h050_all_0_3m_glass25_axis_pct": 58.45,
+        "h050_front_0_3m_glass25_rad_pct": 100.0,
+        "h050_rear_0_3m_glass25_rad_pct": 98.16,
+        "h095_all_0_3m_pure_us_eff_pct": 99.22,
+        "h095_all_0_3m_glass25_rad_pct": 99.05,
+        "h095_all_0_3m_glass15_rad_pct": 98.38,
+        "h095_front_0_3m_glass25_rad_pct": 100.0,
+        "h095_rear_0_3m_glass25_rad_pct": 98.62,
         "h095_5515_plus_us_all_0_3m_pct": 100.0,
         "pillar_fill_h050": {
           "front_2pillar_fill_pct": 100.0,
@@ -1756,27 +1756,27 @@
       "min_trigger_groups": 3,
       "worst_case_grouped_latency_ms": 180.0,
       "mean_self_hit_ratio_pct": 0.0,
-      "mean_ground_eff_ratio_pct": 19.82,
+      "mean_ground_eff_ratio_pct": 26.04,
       "L1_h015_ref_005m": {
-        "all_0_1m_combined_pct": 77.16,
-        "rlr_0_1m_combined_pct": 80.24,
-        "rlr_0_1m_blind_fill_pct": 28.55
+        "all_0_1m_combined_pct": 77.21,
+        "rlr_0_1m_combined_pct": 80.29,
+        "rlr_0_1m_blind_fill_pct": 28.71
       },
       "L2_h030_core": {
         "outside_cropbox_10cm_010m_grid": {
           "all_0_1m": {
             "total_cells": 508,
             "lidar_only_pct": 84.45,
-            "combined_detected_cells": 500,
-            "remaining_blind_cells": 8,
-            "combined_coverage_pct": 98.43
+            "combined_detected_cells": 502,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.82
           },
           "rear_left_right_0_1m": {
             "total_cells": 481,
             "lidar_only_pct": 83.58,
-            "combined_detected_cells": 473,
-            "remaining_blind_cells": 8,
-            "combined_coverage_pct": 98.34
+            "combined_detected_cells": 475,
+            "remaining_blind_cells": 6,
+            "combined_coverage_pct": 98.75
           },
           "rear_0_1m": {
             "total_cells": 173,
@@ -1802,25 +1802,25 @@
           "front_0_1m": {
             "total_cells": 191,
             "lidar_only_pct": 98.95,
-            "combined_detected_cells": 189,
-            "remaining_blind_cells": 2,
-            "combined_coverage_pct": 98.95
+            "combined_detected_cells": 191,
+            "remaining_blind_cells": 0,
+            "combined_coverage_pct": 100.0
           }
         },
         "outside_cropbox_10cm_005m_grid": {
           "all_0_1m": {
             "total_cells": 2008,
             "lidar_only_pct": 85.06,
-            "combined_detected_cells": 1981,
-            "remaining_blind_cells": 27,
-            "combined_coverage_pct": 98.66
+            "combined_detected_cells": 1983,
+            "remaining_blind_cells": 25,
+            "combined_coverage_pct": 98.75
           },
           "rear_left_right_0_1m": {
             "total_cells": 1889,
             "lidar_only_pct": 84.12,
-            "combined_detected_cells": 1862,
-            "remaining_blind_cells": 27,
-            "combined_coverage_pct": 98.57
+            "combined_detected_cells": 1864,
+            "remaining_blind_cells": 25,
+            "combined_coverage_pct": 98.68
           },
           "rear_0_1m": {
             "total_cells": 695,
@@ -1846,30 +1846,30 @@
           "front_0_1m": {
             "total_cells": 769,
             "lidar_only_pct": 98.96,
-            "combined_detected_cells": 765,
-            "remaining_blind_cells": 4,
-            "combined_coverage_pct": 99.48
+            "combined_detected_cells": 767,
+            "remaining_blind_cells": 2,
+            "combined_coverage_pct": 99.74
           }
         },
-        "all_0_1m_combined_pct": 92.84,
+        "all_0_1m_combined_pct": 93.19,
         "rear_0_1m_combined_pct": 95.79,
         "pillar_fill_h030": {
-          "front_2pillar_fill_pct": 0.0,
+          "front_2pillar_fill_pct": 2.13,
           "rear_2pillar_fill_pct": 18.1,
-          "all_4pillar_fill_pct": 10.0
+          "all_4pillar_fill_pct": 10.95
         }
       },
       "L3_glass_pure_us": {
-        "h050_all_0_3m_pure_us_eff_pct": 16.57,
-        "h050_all_0_3m_glass25_rad_pct": 16.32,
-        "h050_all_0_3m_glass15_rad_pct": 15.12,
-        "h050_all_0_3m_glass25_axis_pct": 10.78,
-        "h050_front_0_3m_glass25_rad_pct": 15.29,
+        "h050_all_0_3m_pure_us_eff_pct": 16.71,
+        "h050_all_0_3m_glass25_rad_pct": 16.49,
+        "h050_all_0_3m_glass15_rad_pct": 14.54,
+        "h050_all_0_3m_glass25_axis_pct": 10.36,
+        "h050_front_0_3m_glass25_rad_pct": 15.88,
         "h050_rear_0_3m_glass25_rad_pct": 14.06,
-        "h095_all_0_3m_pure_us_eff_pct": 16.9,
-        "h095_all_0_3m_glass25_rad_pct": 16.68,
-        "h095_all_0_3m_glass15_rad_pct": 15.85,
-        "h095_front_0_3m_glass25_rad_pct": 15.35,
+        "h095_all_0_3m_pure_us_eff_pct": 17.1,
+        "h095_all_0_3m_glass25_rad_pct": 16.96,
+        "h095_all_0_3m_glass15_rad_pct": 16.04,
+        "h095_front_0_3m_glass25_rad_pct": 16.2,
         "h095_rear_0_3m_glass25_rad_pct": 14.85,
         "h095_5515_plus_us_all_0_3m_pct": 91.87,
         "pillar_fill_h050": {
@@ -2008,8 +2008,8 @@
       "roll_pitch_sway_max_pct": 0.0,
       "all_9_locomotion_max_pct": 0.0,
       "worst_locomotion_sensor": "",
-      "lie_down_max_pct": 88.89,
-      "worst_lie_sensor": "W1_L_mid",
+      "lie_down_max_pct": 7.41,
+      "worst_lie_sensor": "RC2_R_pillar",
       "sensor_coords": {
         "F_C_front": [
           0.435,
@@ -2018,27 +2018,27 @@
           0.0
         ],
         "FC1_L_pillar": [
-          0.42,
-          0.14,
-          -0.06,
-          58.0
+          0.4,
+          0.081,
+          0.078,
+          52.0
         ],
         "FC2_R_pillar": [
-          0.42,
-          -0.14,
-          -0.06,
-          -58.0
+          0.4,
+          -0.081,
+          0.078,
+          -52.0
         ],
         "W1_L_mid": [
           -0.03,
-          0.16,
-          -0.06,
+          0.158,
+          0.0,
           90.0
         ],
         "W2_R_mid": [
           -0.03,
-          -0.16,
-          -0.06,
+          -0.158,
+          0.0,
           -90.0
         ],
         "RC1_L_pillar": [
@@ -2054,7 +2054,7 @@
           -148.0
         ],
         "RB_C_rear": [
-          -0.435,
+          -0.427,
           0.0,
           -0.06,
           180.0
@@ -2066,8 +2066,8 @@
       "roll_pitch_sway_max_pct": 0.0,
       "all_9_locomotion_max_pct": 0.0,
       "worst_locomotion_sensor": "",
-      "lie_down_max_pct": 88.89,
-      "worst_lie_sensor": "W1_L_mid",
+      "lie_down_max_pct": 7.41,
+      "worst_lie_sensor": "RC2_R_pillar",
       "sensor_coords": {
         "F_C_front": [
           0.435,
@@ -2076,27 +2076,27 @@
           0.0
         ],
         "FC1_L_pillar": [
-          0.42,
-          0.14,
-          -0.06,
-          58.0
+          0.4,
+          0.081,
+          0.078,
+          52.0
         ],
         "FC2_R_pillar": [
-          0.42,
-          -0.14,
-          -0.06,
-          -58.0
+          0.4,
+          -0.081,
+          0.078,
+          -52.0
         ],
         "W1_L_mid": [
           -0.03,
-          0.16,
-          -0.06,
+          0.158,
+          0.0,
           90.0
         ],
         "W2_R_mid": [
           -0.03,
-          -0.16,
-          -0.06,
+          -0.158,
+          0.0,
           -90.0
         ],
         "RC1_L_pillar": [
@@ -2112,7 +2112,7 @@
           -148.0
         ],
         "RB_C_rear": [
-          -0.435,
+          -0.427,
           0.0,
           -0.06,
           180.0
@@ -2124,8 +2124,8 @@
       "roll_pitch_sway_max_pct": 0.0,
       "all_9_locomotion_max_pct": 0.0,
       "worst_locomotion_sensor": "",
-      "lie_down_max_pct": 88.89,
-      "worst_lie_sensor": "W1_L_mid",
+      "lie_down_max_pct": 7.41,
+      "worst_lie_sensor": "RC2_R_pillar",
       "sensor_coords": {
         "F_C_front": [
           0.435,
@@ -2134,27 +2134,27 @@
           0.0
         ],
         "FC1_L_pillar": [
-          0.42,
-          0.14,
-          -0.06,
-          58.0
+          0.4,
+          0.081,
+          0.078,
+          52.0
         ],
         "FC2_R_pillar": [
-          0.42,
-          -0.14,
-          -0.06,
-          -58.0
+          0.4,
+          -0.081,
+          0.078,
+          -52.0
         ],
         "W1_L_mid": [
           -0.03,
-          0.16,
-          -0.06,
+          0.158,
+          0.0,
           90.0
         ],
         "W2_R_mid": [
           -0.03,
-          -0.16,
-          -0.06,
+          -0.158,
+          0.0,
           -90.0
         ],
         "RC1_L_pillar": [
@@ -2170,7 +2170,7 @@
           -148.0
         ],
         "RB_C_rear": [
-          -0.435,
+          -0.427,
           0.0,
           -0.06,
           180.0
@@ -2182,8 +2182,8 @@
       "roll_pitch_sway_max_pct": 0.0,
       "all_9_locomotion_max_pct": 0.0,
       "worst_locomotion_sensor": "",
-      "lie_down_max_pct": 92.59,
-      "worst_lie_sensor": "W2_R_mid",
+      "lie_down_max_pct": 3.7,
+      "worst_lie_sensor": "RC2_R_pillar",
       "sensor_coords": {
         "F_C_front": [
           0.435,
@@ -2192,27 +2192,27 @@
           0.0
         ],
         "FC1_L_pillar": [
-          0.42,
-          0.14,
-          -0.06,
-          58.0
+          0.4,
+          0.081,
+          0.078,
+          52.0
         ],
         "FC2_R_pillar": [
-          0.42,
-          -0.14,
-          -0.06,
-          -58.0
+          0.4,
+          -0.081,
+          0.078,
+          -52.0
         ],
         "W1_L_mid": [
           -0.03,
-          0.16,
-          -0.06,
+          0.158,
+          0.0,
           90.0
         ],
         "W2_R_mid": [
           -0.03,
-          -0.16,
-          -0.06,
+          -0.158,
+          0.0,
           -90.0
         ],
         "RC1_L_pillar": [
@@ -2228,7 +2228,7 @@
           -148.0
         ],
         "RB_C_rear": [
-          -0.435,
+          -0.427,
           0.0,
           -0.06,
           180.0

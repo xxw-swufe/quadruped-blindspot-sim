@@ -1,6 +1,6 @@
 {
-  "elapsed_s": 535.23,
-  "baseline": "measured_620_815 (base_z=0.5003m) + Frozen 8x scheme_b_8_f1_omni (Fc=+10°) + a=2.0 m/s^2 + 200ms polling delay",
+  "elapsed_s": 566.76,
+  "baseline": "measured_620_815 (base_z=0.5003m) + Frozen 8x flush scheme_b_8_f1_omni (Fc=+10°, FC/W=-10°, RB_C=-0.427) + a=2.0 m/s^2 + 200ms polling delay",
   "note": "Simplified standalone local planner; does NOT claim equivalence to company's production nav software.",
   "suite_summary": [
     {
@@ -23,9 +23,9 @@
       "collision_protection_success_out_of_12": 12,
       "active_avoidance_success_out_of_6": 5,
       "false_stops_in_G_H": 0,
-      "min_clearance_swept_worst_m": 0.077,
-      "mean_avoidance_path_m": 3.55,
-      "mean_avoidance_time_s": 9.54
+      "min_clearance_swept_worst_m": 0.042,
+      "mean_avoidance_path_m": 3.62,
+      "mean_avoidance_time_s": 11.08
     },
     {
       "suite": "S1n_5515_8xA21_H65V40",
@@ -33,11 +33,11 @@
       "bom_cost_rmb": 1244.0,
       "collisions_out_of_12": 0,
       "collision_protection_success_out_of_12": 12,
-      "active_avoidance_success_out_of_6": 5,
+      "active_avoidance_success_out_of_6": 6,
       "false_stops_in_G_H": 0,
-      "min_clearance_swept_worst_m": 0.094,
-      "mean_avoidance_path_m": 3.86,
-      "mean_avoidance_time_s": 11.4
+      "min_clearance_swept_worst_m": 0.042,
+      "mean_avoidance_path_m": 3.94,
+      "mean_avoidance_time_s": 10.68
     },
     {
       "suite": "S1f_5515_8xA21_2mFast",
@@ -45,11 +45,11 @@
       "bom_cost_rmb": 1244.0,
       "collisions_out_of_12": 0,
       "collision_protection_success_out_of_12": 12,
-      "active_avoidance_success_out_of_6": 5,
+      "active_avoidance_success_out_of_6": 6,
       "false_stops_in_G_H": 0,
-      "min_clearance_swept_worst_m": 0.034,
-      "mean_avoidance_path_m": 3.69,
-      "mean_avoidance_time_s": 11.32
+      "min_clearance_swept_worst_m": 0.026,
+      "mean_avoidance_path_m": 3.75,
+      "mean_avoidance_time_s": 10.05
     },
     {
       "suite": "S2_5515_1xD6",
@@ -107,9 +107,9 @@
       "collision_protection_success_out_of_12": 12,
       "active_avoidance_success_out_of_6": 5,
       "false_stops_in_G_H": 0,
-      "min_clearance_swept_worst_m": 0.077,
-      "mean_avoidance_path_m": 3.55,
-      "mean_avoidance_time_s": 9.54
+      "min_clearance_swept_worst_m": 0.042,
+      "mean_avoidance_path_m": 3.62,
+      "mean_avoidance_time_s": 11.08
     },
     {
       "suite": "S5_5515_8xA21_2xD6",
@@ -119,23 +119,23 @@
       "collision_protection_success_out_of_12": 12,
       "active_avoidance_success_out_of_6": 5,
       "false_stops_in_G_H": 0,
-      "min_clearance_swept_worst_m": 0.077,
-      "mean_avoidance_path_m": 3.55,
-      "mean_avoidance_time_s": 9.54
+      "min_clearance_swept_worst_m": 0.042,
+      "mean_avoidance_path_m": 3.62,
+      "mean_avoidance_time_s": 11.08
     }
   ],
   "wet_limit_a15_s1_results": [
     {
       "scenario": "A_front_box_left_glass",
       "collided": false,
-      "min_clearance_swept_leg_m": 0.238,
+      "min_clearance_swept_leg_m": 0.206,
       "false_stops": 0,
       "active_avoidance_success": true
     },
     {
       "scenario": "B_front_box_right_pillar",
       "collided": false,
-      "min_clearance_swept_leg_m": 0.239,
+      "min_clearance_swept_leg_m": 0.219,
       "false_stops": 0,
       "active_avoidance_success": false
     },
@@ -156,14 +156,14 @@
     {
       "scenario": "E_inplace_yaw_glass_corner",
       "collided": false,
-      "min_clearance_swept_leg_m": 0.147,
+      "min_clearance_swept_leg_m": 0.132,
       "false_stops": 0,
       "active_avoidance_success": null
     },
     {
       "scenario": "F_side_low_obstacle",
       "collided": false,
-      "min_clearance_swept_leg_m": 0.146,
+      "min_clearance_swept_leg_m": 0.135,
       "false_stops": 0,
       "active_avoidance_success": true
     },
@@ -184,7 +184,7 @@
     {
       "scenario": "I_dynamic_sudden_nearfield",
       "collided": false,
-      "min_clearance_swept_leg_m": 0.157,
+      "min_clearance_swept_leg_m": 0.044,
       "false_stops": 0,
       "active_avoidance_success": true
     },
@@ -205,7 +205,7 @@
     {
       "scenario": "L_patrol_08mps_45deg_glass",
       "collided": false,
-      "min_clearance_swept_leg_m": 0.179,
+      "min_clearance_swept_leg_m": 0.263,
       "false_stops": 0,
       "active_avoidance_success": true
     }

@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 926.77,
+  "elapsed_s": 1031.29,
   "baseline": "M1-M4 Frozen 8x A21 S1 (base_z=0.5003m, measured_620_815) + TOFSense-M S IP66 (incl. T5 Cross-Splay Rear)",
   "experiment1_mount_grid": [
     {
@@ -2041,7 +2041,7 @@
       "all_dropoff_pass_out_of_7": 0,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 19.0,
+      "b_clr_cm": 15.4,
       "c_rear_low_clr_cm": 30.1,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2061,7 +2061,7 @@
       "all_dropoff_pass_out_of_7": 1,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 23.3,
+      "b_clr_cm": 24.1,
       "c_rear_low_clr_cm": 34.8,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2081,7 +2081,7 @@
       "all_dropoff_pass_out_of_7": 2,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 22.2,
+      "b_clr_cm": 23.2,
       "c_rear_low_clr_cm": 30.1,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2101,7 +2101,7 @@
       "all_dropoff_pass_out_of_7": 2,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 23.3,
+      "b_clr_cm": 24.3,
       "c_rear_low_clr_cm": 29.8,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.1,
@@ -2121,7 +2121,7 @@
       "all_dropoff_pass_out_of_7": 3,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 22.2,
+      "b_clr_cm": 23.2,
       "c_rear_low_clr_cm": 34.8,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2141,7 +2141,7 @@
       "all_dropoff_pass_out_of_7": 4,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": true,
-      "b_clr_cm": 20.9,
+      "b_clr_cm": 17.6,
       "c_rear_low_clr_cm": 30.1,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2161,7 +2161,7 @@
       "all_dropoff_pass_out_of_7": 4,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 22.2,
+      "b_clr_cm": 23.2,
       "c_rear_low_clr_cm": 34.8,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2181,7 +2181,7 @@
       "all_dropoff_pass_out_of_7": 5,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": true,
-      "b_clr_cm": 20.9,
+      "b_clr_cm": 17.6,
       "c_rear_low_clr_cm": 34.8,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2201,7 +2201,7 @@
       "all_dropoff_pass_out_of_7": 3,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": false,
-      "b_clr_cm": 23.3,
+      "b_clr_cm": 24.1,
       "c_rear_low_clr_cm": 34.8,
       "k_glass_protected": true,
       "k_glass_clr_cm": 7.6,
@@ -2221,14 +2221,14 @@
       "all_dropoff_pass_out_of_7": 3,
       "false_stops_slope_sway_G_H": 0,
       "b_narrow_bypass": true,
-      "b_clr_cm": 21.9,
+      "b_clr_cm": 24.0,
       "c_rear_low_clr_cm": 34.8,
       "k_glass_protected": false,
       "k_glass_clr_cm": 1.3,
       "k_opaque_bypass": true,
       "k_opaque_clr_cm": 18.1,
       "all_glass_reg_safe": false,
-      "total_protected_out_of_21": 15
+      "total_protected_out_of_21": 16
     }
   ],
   "wet_limit_a15_checks": [
@@ -2315,12 +2315,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 341,
+      "safety_stops": 351,
       "active_avoidance_success": false,
-      "min_clearance_m": 0.207,
-      "min_clearance_swept_leg_m": 0.223,
+      "min_clearance_m": 0.217,
+      "min_clearance_swept_leg_m": 0.234,
       "elapsed_sim_s": 16.5,
-      "path_length_m": 2.97
+      "path_length_m": 2.85
     },
     {
       "suite": "T_R1_1xTOF_R",
@@ -2351,12 +2351,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 59,
+      "safety_stops": 224,
       "active_avoidance_success": true,
-      "min_clearance_m": 0.13,
-      "min_clearance_swept_leg_m": 0.147,
-      "elapsed_sim_s": 9.53,
-      "path_length_m": 4.65
+      "min_clearance_m": 0.241,
+      "min_clearance_swept_leg_m": 0.257,
+      "elapsed_sim_s": 16.4,
+      "path_length_m": 6.09
     },
     {
       "suite": "T5_S1_2xTOF_Rsplay",
@@ -2441,12 +2441,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 341,
+      "safety_stops": 351,
       "active_avoidance_success": false,
-      "min_clearance_m": 0.207,
-      "min_clearance_swept_leg_m": 0.223,
+      "min_clearance_m": 0.217,
+      "min_clearance_swept_leg_m": 0.234,
       "elapsed_sim_s": 16.5,
-      "path_length_m": 2.97
+      "path_length_m": 2.85
     },
     {
       "suite": "T5_S1_2xTOF_Rsplay",
@@ -2477,12 +2477,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 59,
+      "safety_stops": 224,
       "active_avoidance_success": true,
-      "min_clearance_m": 0.13,
-      "min_clearance_swept_leg_m": 0.147,
-      "elapsed_sim_s": 9.53,
-      "path_length_m": 4.65
+      "min_clearance_m": 0.241,
+      "min_clearance_swept_leg_m": 0.257,
+      "elapsed_sim_s": 16.4,
+      "path_length_m": 6.09
     },
     {
       "suite": "T1_S1_1xTOF_F",
@@ -2567,12 +2567,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 344,
+      "safety_stops": 350,
       "active_avoidance_success": false,
-      "min_clearance_m": 0.212,
-      "min_clearance_swept_leg_m": 0.228,
+      "min_clearance_m": 0.22,
+      "min_clearance_swept_leg_m": 0.239,
       "elapsed_sim_s": 16.5,
-      "path_length_m": 2.87
+      "path_length_m": 2.84
     },
     {
       "suite": "T1_S1_1xTOF_F",
@@ -2603,12 +2603,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 59,
+      "safety_stops": 224,
       "active_avoidance_success": true,
-      "min_clearance_m": 0.13,
-      "min_clearance_swept_leg_m": 0.147,
-      "elapsed_sim_s": 9.53,
-      "path_length_m": 4.65
+      "min_clearance_m": 0.241,
+      "min_clearance_swept_leg_m": 0.257,
+      "elapsed_sim_s": 16.4,
+      "path_length_m": 6.09
     },
     {
       "suite": "T3_S1_2xTOF_Fsplay",
@@ -2711,12 +2711,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 344,
+      "safety_stops": 350,
       "active_avoidance_success": false,
-      "min_clearance_m": 0.212,
-      "min_clearance_swept_leg_m": 0.228,
+      "min_clearance_m": 0.22,
+      "min_clearance_swept_leg_m": 0.239,
       "elapsed_sim_s": 16.5,
-      "path_length_m": 2.87
+      "path_length_m": 2.84
     },
     {
       "suite": "T3_S1_2xTOF_Fsplay",
@@ -2747,12 +2747,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 59,
+      "safety_stops": 224,
       "active_avoidance_success": true,
-      "min_clearance_m": 0.13,
-      "min_clearance_swept_leg_m": 0.147,
-      "elapsed_sim_s": 9.53,
-      "path_length_m": 4.65
+      "min_clearance_m": 0.241,
+      "min_clearance_swept_leg_m": 0.257,
+      "elapsed_sim_s": 16.4,
+      "path_length_m": 6.09
     },
     {
       "suite": "T4b_S1_5xTOF_Omni",
@@ -2909,12 +2909,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 344,
+      "safety_stops": 350,
       "active_avoidance_success": false,
-      "min_clearance_m": 0.212,
-      "min_clearance_swept_leg_m": 0.228,
+      "min_clearance_m": 0.22,
+      "min_clearance_swept_leg_m": 0.239,
       "elapsed_sim_s": 16.5,
-      "path_length_m": 2.87
+      "path_length_m": 2.84
     },
     {
       "suite": "T4b_S1_5xTOF_Omni",
@@ -2945,12 +2945,12 @@
       "fell_off": false,
       "protected": true,
       "false_stops": 0,
-      "safety_stops": 59,
+      "safety_stops": 224,
       "active_avoidance_success": true,
-      "min_clearance_m": 0.13,
-      "min_clearance_swept_leg_m": 0.147,
-      "elapsed_sim_s": 9.53,
-      "path_length_m": 4.65
+      "min_clearance_m": 0.241,
+      "min_clearance_swept_leg_m": 0.257,
+      "elapsed_sim_s": 16.4,
+      "path_length_m": 6.09
     }
   ]
 }

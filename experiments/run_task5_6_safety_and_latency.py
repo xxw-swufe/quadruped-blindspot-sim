@@ -216,7 +216,7 @@ def _build_zoned_guard_configs(
     gated_cutoff: bool = True,
     mute_mode: str = "none",  # "none" | "waist_only" | "non_walking_all"
     front_slowdown_threshold_m: float = 1.20,
-    lateral_stop_m: float = 0.390,
+    lateral_stop_m: float = 0.430,
     rear_stop_m: float = 0.460,
     forward_stop_m: float = 0.480,
 ) -> list[SensorSafetyConfig]:
@@ -240,10 +240,10 @@ def _build_zoned_guard_configs(
             confirm_suspect_frames=2,
             suspect_pre_brake_scale=0.15,
         ),
-        # Front cheek & mid waist: locked 3D slant E-stop 0.390m (h=0.30m @ CropBox+20cm), cutoff < 0.48m
+        # Front cheek & mid waist: locked 3D slant E-stop 0.430m (h=0.30m @ CropBox+20cm from flush W z=0.0m -> 0.414m), cutoff < 0.48m
         SensorSafetyConfig(
             sensor_id="FC1_L_pillar", direction_tags=("FORWARD", "LEFT", "YAW_LEFT"),
-            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.45,
+            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.46,
             sudden_jump_prev_window_m=0.85,
             max_effective_guard_range_m=0.48 if gated_cutoff else None,
             enable_slowdown=False, muted=mute_all, post_stop_blindzone_latch=True,
@@ -251,7 +251,7 @@ def _build_zoned_guard_configs(
         ),
         SensorSafetyConfig(
             sensor_id="FC2_R_pillar", direction_tags=("FORWARD", "RIGHT", "YAW_RIGHT"),
-            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.45,
+            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.46,
             sudden_jump_prev_window_m=0.85,
             max_effective_guard_range_m=0.48 if gated_cutoff else None,
             enable_slowdown=False, muted=mute_all, post_stop_blindzone_latch=True,
@@ -259,7 +259,7 @@ def _build_zoned_guard_configs(
         ),
         SensorSafetyConfig(
             sensor_id="W1_L_mid", direction_tags=("LEFT", "YAW_LEFT"),
-            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.45,
+            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.46,
             sudden_jump_prev_window_m=0.85,
             max_effective_guard_range_m=0.48 if gated_cutoff else None,
             enable_slowdown=False, muted=mute_w, post_stop_blindzone_latch=True,
@@ -267,7 +267,7 @@ def _build_zoned_guard_configs(
         ),
         SensorSafetyConfig(
             sensor_id="W2_R_mid", direction_tags=("RIGHT", "YAW_RIGHT"),
-            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.45,
+            stop_threshold_m=lateral_stop_m, slowdown_threshold_m=0.48, recovery_threshold_m=0.46,
             sudden_jump_prev_window_m=0.85,
             max_effective_guard_range_m=0.48 if gated_cutoff else None,
             enable_slowdown=False, muted=mute_w, post_stop_blindzone_latch=True,
@@ -359,17 +359,17 @@ def run_task5_zoned_rough_mujoco() -> list[dict]:
 
     # Tuple: (name, hf_nat, vf_nat, fc_p, gated, mute_mode, lat_stop, rear_stop, kind, expect_stop)
     scenarios = [
-        ("1_Fc0\nFlat75", 50.0, 70.0, 0.0, True, "none", 0.390, 0.460, "flat", False),
-        ("2_Fc+5\nFlat75", 50.0, 70.0, 5.0, True, "none", 0.390, 0.460, "flat", False),
-        ("3_Fc+10\nFlat75", 50.0, 70.0, 10.0, True, "none", 0.390, 0.460, "flat", False),
-        ("4_Slope5\nFc+5", 50.0, 70.0, 5.0, True, "none", 0.390, 0.460, "slope5", False),
-        ("5_Slope5\nFc+10", 50.0, 70.0, 10.0, True, "none", 0.390, 0.460, "slope5", False),
-        ("6_Sway\nFc+10", 50.0, 70.0, 10.0, True, "none", 0.390, 0.460, "sway", False),
-        ("7_H65Fc5\nFlat75", 40.0, 65.0, 5.0, True, "none", 0.390, 0.460, "flat", False),
-        ("8_NonWalk\nUnmuted", 50.0, 70.0, 10.0, True, "none", 0.390, 0.460, "lie", False),
-        ("9_NonWalk\nFSMMuted", 50.0, 70.0, 10.0, True, "non_walking_all", 0.390, 0.460, "lie", False),
-        ("10_Obs50\nCB+20cm", 50.0, 70.0, 10.0, True, "none", 0.390, 0.460, "obs_h50", True),
-        ("11_Obs30\nSlant39", 50.0, 70.0, 10.0, True, "none", 0.390, 0.460, "obs_h30", True),
+        ("1_Fc0\nFlat75", 50.0, 70.0, 0.0, True, "none", 0.430, 0.460, "flat", False),
+        ("2_Fc+5\nFlat75", 50.0, 70.0, 5.0, True, "none", 0.430, 0.460, "flat", False),
+        ("3_Fc+10\nFlat75", 50.0, 70.0, 10.0, True, "none", 0.430, 0.460, "flat", False),
+        ("4_Slope5\nFc+5", 50.0, 70.0, 5.0, True, "none", 0.430, 0.460, "slope5", False),
+        ("5_Slope5\nFc+10", 50.0, 70.0, 10.0, True, "none", 0.430, 0.460, "slope5", False),
+        ("6_Sway\nFc+10", 50.0, 70.0, 10.0, True, "none", 0.430, 0.460, "sway", False),
+        ("7_H65Fc5\nFlat75", 40.0, 65.0, 5.0, True, "none", 0.430, 0.460, "flat", False),
+        ("8_NonWalk\nUnmuted", 50.0, 70.0, 10.0, True, "none", 0.430, 0.460, "lie", False),
+        ("9_NonWalk\nFSMMuted", 50.0, 70.0, 10.0, True, "non_walking_all", 0.430, 0.460, "lie", False),
+        ("10_Obs50\nCB+20cm", 50.0, 70.0, 10.0, True, "none", 0.430, 0.460, "obs_h50", True),
+        ("11_Obs30\nSlant43", 50.0, 70.0, 10.0, True, "none", 0.430, 0.460, "obs_h30", True),
     ]
 
     zrows = []
@@ -444,14 +444,14 @@ def run_task5_zoned_rough_mujoco() -> list[dict]:
 
 def run_task6_latency_and_braking() -> dict:
     """Evaluate 11 latencies x 7 speeds x 2 locked braking models (a=2.0 baseline, a=1.5 wet limit) + coupled confirm."""
-    print("[Task 6] Running locked M1-M4 braking matrices (a=2.0 m/s^2 primary, a=1.5 limit, 0.390/0.460m slant) & coupled intruder check...")
+    print("[Task 6] Running locked M1-M4 braking matrices (a=2.0 m/s^2 primary, a=1.5 limit, 0.430/0.460m slant) & coupled intruder check...")
     latencies_ms = [50, 100, 105, 130, 150, 180, 205, 300, 500, 750, 1000]
     speeds_mps = [0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.8]
     # Audited M1/M2 B2 offsets & locked 3D slant E-stop thresholds:
-    # - Lateral: W1/W2 y=0.160m vs CropBox ymax=0.315m (offset=0.155m); locked slant E-stop = 0.390m (h=0.30m @ CropBox+20cm)
-    # - Rear:    RB_C/RC x=-0.435m vs CropBox xmin=-0.670m (offset=0.235m) / swept knee -0.6939m (0.2589m); slant E-stop = 0.460m
+    # - Lateral: W1/W2 y=0.158m vs CropBox ymax=0.315m (offset=0.157m); locked slant E-stop = 0.430m (h=0.30m @ CropBox+20cm from z=0.0m -> 0.414m)
+    # - Rear:    RC x=-0.435m vs CropBox xmin=-0.670m (offset=0.235m) / swept knee -0.6939m (0.2589m); slant E-stop = 0.460m
     # - Forward: F_C x=+0.435m vs CropBox xmax=+0.490m (offset=0.055m); stop = 0.480m + 0.80-1.20m slowdown
-    lat_offset_m = 0.155
+    lat_offset_m = 0.157
     rear_cb_offset_m = 0.235
     rear_leg_offset_m = 0.2589
 
@@ -463,7 +463,7 @@ def run_task6_latency_and_braking() -> dict:
                 lat_s = lat_ms / 1000.0
                 req = required_stop_threshold_m(v, lat_s, lat_offset_m, br)
                 sim_355 = simulate_approach_braking(1.5, v, lat_s, 0.355, lat_offset_m, br)
-                sim_390 = simulate_approach_braking(1.5, v, lat_s, 0.390, lat_offset_m, br)
+                sim_430 = simulate_approach_braking(1.5, v, lat_s, 0.430, lat_offset_m, br)
                 sim_adapt = simulate_approach_braking(1.5, v, lat_s, req["required_stop_threshold_m"], lat_offset_m, br)
                 sim_rear_cb = simulate_approach_braking(1.5, v, lat_s, 0.460, rear_cb_offset_m, br)
                 sim_rear_leg = simulate_approach_braking(1.5, v, lat_s, 0.460, rear_leg_offset_m, br)
@@ -478,8 +478,8 @@ def run_task6_latency_and_braking() -> dict:
                         "required_stop_threshold_m": req["required_stop_threshold_m"],
                         "lateral_cb20_355_collided": sim_355["collided"],
                         "lateral_cb20_355_min_clearance_m": sim_355["min_remaining_clearance_m"],
-                        "lateral_slant390_collided": sim_390["collided"],
-                        "lateral_slant390_min_clearance_m": sim_390["min_remaining_clearance_m"],
+                        "lateral_slant430_collided": sim_430["collided"],
+                        "lateral_slant430_min_clearance_m": sim_430["min_remaining_clearance_m"],
                         "rear_slant460_vs_cb_collided": sim_rear_cb["collided"],
                         "rear_slant460_vs_cb_min_clearance_m": sim_rear_cb["min_remaining_clearance_m"],
                         "rear_slant460_vs_leg694_collided": sim_rear_leg["collided"],
@@ -532,8 +532,8 @@ def run_task6_latency_and_braking() -> dict:
         v_rear_c = compute_corner_and_leg_approach_speed(0.0, 0.0, wz, cb_corners, np.array([-1.0, 0.0]))
         v_side_leg = compute_corner_and_leg_approach_speed(0.0, 0.0, wz, leg_corners, np.array([0.0, 1.0]))
         req_205_lat = required_stop_threshold_m(v_side_c, 0.205, lat_offset_m, br_nom)
-        sim_yaw_390_205 = simulate_approach_braking(1.5, v_side_c, 0.205, 0.390, lat_offset_m, br_nom)
-        sim_yaw_390_130 = simulate_approach_braking(1.5, v_side_c, 0.130, 0.390, lat_offset_m, br_nom)
+        sim_yaw_430_205 = simulate_approach_braking(1.5, v_side_c, 0.205, 0.430, lat_offset_m, br_nom)
+        sim_yaw_430_130 = simulate_approach_braking(1.5, v_side_c, 0.130, 0.430, lat_offset_m, br_nom)
         yaw_rows.append(
             {
                 "wz_rad_s": wz,
@@ -541,17 +541,17 @@ def run_task6_latency_and_braking() -> dict:
                 "rear_corner_approach_speed_mps": round(v_rear_c, 4),
                 "leg_side_approach_speed_mps": round(v_side_leg, 4),
                 "req_lat_stop_205ms_a20_m": req_205_lat["required_stop_threshold_m"],
-                "lat_slant390_at_205ms_collided": sim_yaw_390_205["collided"],
-                "lat_slant390_at_205ms_min_clr_m": sim_yaw_390_205["min_remaining_clearance_m"],
-                "lat_slant390_at_130ms_collided": sim_yaw_390_130["collided"],
-                "lat_slant390_at_130ms_min_clr_m": sim_yaw_390_130["min_remaining_clearance_m"],
+                "lat_slant430_at_205ms_collided": sim_yaw_430_205["collided"],
+                "lat_slant430_at_205ms_min_clr_m": sim_yaw_430_205["min_remaining_clearance_m"],
+                "lat_slant430_at_130ms_collided": sim_yaw_430_130["collided"],
+                "lat_slant430_at_130ms_min_clr_m": sim_yaw_430_130["min_remaining_clearance_m"],
             }
         )
 
     br_dict = {d: BrakingModelAssumptions(decel_mps2=d, actuator_deadtime_s=0.04, safety_margin_m=0.10) for d in (1.5, 2.0)}
     zoned_verify = {
-        "lateral_v035_040_slant390m": {
-            f"v{v}_a{d}_lat{lm}": simulate_approach_braking(1.5, v, lm / 1000.0, 0.390, lat_offset_m, br_dict[d])
+        "lateral_v035_040_slant430m": {
+            f"v{v}_a{d}_lat{lm}": simulate_approach_braking(1.5, v, lm / 1000.0, 0.430, lat_offset_m, br_dict[d])
             for v in (0.35, 0.40) for d in (1.5, 2.0) for lm in (105, 130, 180, 205)
         },
         "rear_v035_040_slant460m_vs_cropbox_0670": {
@@ -641,18 +641,18 @@ def plot_task5_and_6(t5_rows: list[dict], t5_zoned: list[dict], t6_data: dict) -
     fig.savefig(RESULTS_DIR / "task5_algorithms_9cases_matrix.png", dpi=180)
     plt.close(fig)
 
-    # Figure 2: Task 6 Required stop threshold & Lateral 0.390m / Rear 0.460m vs leg map (primary baseline decel=2.0 m/s^2)
+    # Figure 2: Task 6 Required stop threshold & Lateral 0.430m / Rear 0.460m vs leg map (primary baseline decel=2.0 m/s^2)
     g20 = [r for r in t6_data["grid_rows"] if abs(r["braking_decel_mps2_assumed"] - 2.0) < 1e-6]
     lats = [50, 100, 105, 130, 150, 180, 205, 300, 500, 750, 1000]
     spds = [0.1, 0.2, 0.3, 0.35, 0.4, 0.5, 0.8]
     req_mat = np.zeros((len(spds), len(lats)))
-    c390_mat = np.zeros((len(spds), len(lats)))
+    c430_mat = np.zeros((len(spds), len(lats)))
     crear_mat = np.zeros((len(spds), len(lats)))
     for i, v in enumerate(spds):
         for j, l in enumerate(lats):
             r = next(x for x in g20 if abs(x["approach_speed_mps"] - v) < 1e-6 and x["total_latency_ms"] == l)
             req_mat[i, j] = r["required_stop_threshold_m"]
-            c390_mat[i, j] = 0.0 if r["lateral_slant390_collided"] else 1.0
+            c430_mat[i, j] = 0.0 if r["lateral_slant430_collided"] else 1.0
             crear_mat[i, j] = 0.0 if r["rear_slant460_vs_leg694_collided"] else 1.0
 
     fig, axes = plt.subplots(1, 3, figsize=(18.5, 5.4))
@@ -664,14 +664,14 @@ def plot_task5_and_6(t5_rows: list[dict], t5_zoned: list[dict], t6_data: dict) -
     ax.set_xticklabels([f"{l}" for l in lats], rotation=35, fontsize=8)
     ax.set_xlabel("Total Latency (ms)")
     ax.set_ylabel("Approach Speed (m/s)")
-    ax.set_title("Required Lat Stop Thresh (m)\n[Offset=0.155m, a=2.0m/s², Margin=0.10m]", fontsize=9.8)
+    ax.set_title("Required Lat Stop Thresh (m)\n[Offset=0.157m, a=2.0m/s², Margin=0.10m]", fontsize=9.8)
     for i in range(len(spds)):
         for j in range(len(lats)):
             ax.text(j, i, f"{req_mat[i,j]:.2f}", ha="center", va="center", fontsize=7.0, color="black")
     plt.colorbar(im0, ax=ax, fraction=0.04)
 
     for ax, mat_c, k_col, k_clr, ttl in [
-        (axes[1], c390_mat, "lateral_slant390_collided", "lateral_slant390_min_clearance_m", "Lateral Slant3D E-Stop (0.390m)\nvs CropBox (±0.315m)"),
+        (axes[1], c430_mat, "lateral_slant430_collided", "lateral_slant430_min_clearance_m", "Lateral Slant3D E-Stop (0.430m)\nvs CropBox (±0.315m)"),
         (axes[2], crear_mat, "rear_slant460_vs_leg694_collided", "rear_slant460_vs_leg694_min_clearance_m", "Rear Slant3D E-Stop (0.460m)\nvs Real Knee (-0.694m)"),
     ]:
         ax.imshow(mat_c, cmap="RdYlGn", vmin=-0.1, vmax=1.1, aspect="auto")
@@ -703,7 +703,7 @@ def main() -> None:
     plot_task5_and_6(t5_rows, t5_zoned, t6_data)
     payload = {
         "elapsed_s": round(time.perf_counter() - t0, 2),
-        "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x scheme_b_8_f1_omni (Fc=+10°, RCz=+0.088m) + Coupled Guard (0.390/0.460m)",
+        "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x flush scheme_b_8_f1_omni (Fc=+10°, FC/W=-10°, RCz=+0.088m, RBx=-0.427m) + Coupled Guard (0.430/0.460m)",
         "task5_10cases_summary": t5_rows,
         "task5_zoned_rough_mujoco": t5_zoned,
         "task6_trigger_schedules": t6_data["schedule_rows"],

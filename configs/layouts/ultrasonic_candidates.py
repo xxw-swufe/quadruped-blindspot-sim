@@ -30,6 +30,8 @@ def build_layout_sensors(
     layered_z_mode: str = "auto",
     front_center_pitch_deg: Optional[float] = None,
     rear_center_pitch_deg: Optional[float] = None,
+    front_cheek_pitch_deg: Optional[float] = None,
+    waist_pitch_deg: Optional[float] = None,
 ) -> List[UltrasonicSensor]:
     """Build candidate ultrasonic layout on audited B2 side/rear panels (NEVER belly).
 
@@ -130,24 +132,42 @@ def build_layout_sensors(
         fc_pit = (10.0 if layout_type == "scheme_b_8_f1_omni" else pitch_up_deg) if front_center_pitch_deg is None else float(front_center_pitch_deg)
         rb_pit = (0.0 if layout_type == "scheme_b_8_f1_omni" else pitch_up_deg) if rear_center_pitch_deg is None else float(rear_center_pitch_deg)
 
-        if layout_type in ("scheme_b_8_f1_omni", "scheme_b2_9_sym"):
+        if layout_type == "scheme_b_8_f1_omni" and layered_z_mode == "auto":
+            # Verified flush body-hugging hardware mounts on audited B2 shell:
+            #   - F_C:     front chin [+0.435, 0.000, -0.060], yaw=0°, pitch=+10° (gap 1.12 cm)
+            #   - FC1/FC2: upper head side bezel below Helios tray [+0.400, ±0.081, +0.078], yaw=±52°, pitch=-10° (gap 1.26 cm)
+            #   - W1/W2:   flat vertical mid-waist [-0.030, ±0.158, 0.000], yaw=±90°, pitch=-10° (gap 1.06 cm, leg clearance 4.4 cm)
+            #   - RC1/RC2: rear upper tail bracket [-0.435, ±0.055, +0.088], yaw=±148°, pitch=-5° (+23 mm above T5 ToF)
+            #   - RB_C:    lower rear tail chin [-0.427, 0.000, -0.060], yaw=180°, pitch=0° (gap 1.16 cm)
+            fc_side_pit = -10.0 if front_cheek_pitch_deg is None else float(front_cheek_pitch_deg)
+            w_pit = -10.0 if waist_pitch_deg is None else float(waist_pitch_deg)
             specs.append(("F_C_front", [0.435, 0.0, z_front], 0.0, fc_pit))
+            specs.append(("FC1_L_pillar", [0.400, 0.081, 0.078], 52.0, fc_side_pit))
+            specs.append(("FC2_R_pillar", [0.400, -0.081, 0.078], -52.0, fc_side_pit))
+            specs.append(("W1_L_mid", [-0.030, 0.158, 0.000], 90.0, w_pit))
+            specs.append(("W2_R_mid", [-0.030, -0.158, 0.000], -90.0, w_pit))
+            specs.append(("RC1_L_pillar", [x_rear, 0.055, z_rc], 148.0, pitch_up_deg))
+            specs.append(("RC2_R_pillar", [x_rear, -0.055, z_rc], -148.0, pitch_up_deg))
+            specs.append(("RB_C_rear", [-0.427, 0.0, z_rb_ctr], 180.0, rb_pit))
         else:
-            specs.append(("F1_L_front", [0.435, 0.045, z_front], 15.0, fc_pit))
-            specs.append(("F2_R_front", [0.435, -0.045, z_front], -15.0, fc_pit))
+            if layout_type in ("scheme_b_8_f1_omni", "scheme_b2_9_sym"):
+                specs.append(("F_C_front", [0.435, 0.0, z_front], 0.0, fc_pit))
+            else:
+                specs.append(("F1_L_front", [0.435, 0.045, z_front], 15.0, fc_pit))
+                specs.append(("F2_R_front", [0.435, -0.045, z_front], -15.0, fc_pit))
 
-        specs.append(("FC1_L_pillar", [0.420, 0.140, z_fc], 58.0, pitch_up_deg))
-        specs.append(("FC2_R_pillar", [0.420, -0.140, z_fc], -58.0, pitch_up_deg))
-        specs.append(("W1_L_mid", [-0.030, y_side, z_waist], 90.0, pitch_up_deg))
-        specs.append(("W2_R_mid", [-0.030, -y_side, z_waist], -90.0, pitch_up_deg))
-        specs.append(("RC1_L_pillar", [x_rear, 0.055, z_rc], 148.0, pitch_up_deg))
-        specs.append(("RC2_R_pillar", [x_rear, -0.055, z_rc], -148.0, pitch_up_deg))
+            specs.append(("FC1_L_pillar", [0.420, 0.140, z_fc], 58.0, pitch_up_deg))
+            specs.append(("FC2_R_pillar", [0.420, -0.140, z_fc], -58.0, pitch_up_deg))
+            specs.append(("W1_L_mid", [-0.030, y_side, z_waist], 90.0, pitch_up_deg))
+            specs.append(("W2_R_mid", [-0.030, -y_side, z_waist], -90.0, pitch_up_deg))
+            specs.append(("RC1_L_pillar", [x_rear, 0.055, z_rc], 148.0, pitch_up_deg))
+            specs.append(("RC2_R_pillar", [x_rear, -0.055, z_rc], -148.0, pitch_up_deg))
 
-        if layout_type in ("scheme_b_8_f1_omni", "scheme_b_9_omni"):
-            specs.append(("RB_C_rear", [x_rear, 0.0, z_rb_ctr], 180.0, rb_pit))
-        elif layout_type in ("scheme_b2_9_sym", "scheme_c_10_omni"):
-            specs.append(("RB1_L_rear", [x_rear, 0.025, z_rb_pair], 180.0, rb_pit))
-            specs.append(("RB2_R_rear", [x_rear, -0.025, z_rb_pair], 180.0, rb_pit))
+            if layout_type in ("scheme_b_8_f1_omni", "scheme_b_9_omni"):
+                specs.append(("RB_C_rear", [x_rear, 0.0, z_rb_ctr], 180.0, rb_pit))
+            elif layout_type in ("scheme_b2_9_sym", "scheme_c_10_omni"):
+                specs.append(("RB1_L_rear", [x_rear, 0.025, z_rb_pair], 180.0, rb_pit))
+                specs.append(("RB2_R_rear", [x_rear, -0.025, z_rb_pair], 180.0, rb_pit))
 
     else:
         raise ValueError(f"Unknown layout_type: {layout_type}")

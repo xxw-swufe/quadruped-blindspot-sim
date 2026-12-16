@@ -30,9 +30,9 @@
     "rear_rb_c_low22cm_hit": true,
     "rear_rb_c_low22cm_dist_m": 0.7992,
     "w1_h030_cropbox20cm_slant_hit": true,
-    "w1_h030_cropbox20cm_slant_dist_m": 0.3817,
+    "w1_h030_cropbox20cm_slant_dist_m": 0.4094,
     "rc1_z0088_rear_clear_no_selfhit": true
   },
   "exported_usd": "results/b2_nearfield_stage2.usd",
-  "elapsed_s": 9.05
+  "elapsed_s": 15.51
 }

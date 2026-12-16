@@ -222,12 +222,16 @@ def build_m2_viewer_context(
     eff_p = def_p if pitch_up_deg is None else pitch_up_deg
     eff_layer = def_layer if layered_mode is None else layered_mode
     fc_p, rb_p = LAYOUT_CENTER_PITCH_OVERRIDES.get(layout_key, (None, None)) if pitch_up_deg is None else (None, None)
+    fc_side_p = (-5.0 if layout_key == "scheme_b_8_f1_h70v50_p-5" else None) if pitch_up_deg is None else pitch_up_deg
+    w_side_p = (-5.0 if layout_key == "scheme_b_8_f1_h70v50_p-5" else None) if pitch_up_deg is None else pitch_up_deg
     sensors = build_layout_sensors(
         ltype, bname, hf, vf, roll_deg=roll_deg, mount_z_m=eff_z, pitch_up_deg=eff_p,
         min_range_m=rmin, max_range_m=rmax, use_waist_cleared_x=waist_cl, num_rays=81,
         layered_z_mode=eff_layer,
         front_center_pitch_deg=fc_p,
         rear_center_pitch_deg=rb_p,
+        front_cheek_pitch_deg=fc_side_p,
+        waist_pitch_deg=w_side_p,
     )
 
     if glass_only:

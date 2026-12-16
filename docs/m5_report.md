@@ -1,6 +1,6 @@
 # M5 扩展预研交付报告：TOFSense-M S (IP66) 选位、颗数 ROI、后向 T5 收敛与防跌落/近场绕障联合仿真
 
-**结论先行**：在严格冻结 M1–M4 底座（`measured_620_815` 护架、`0.7058 m` 光心 Helios 5515、8 颗横装 A21 `S1` 方案 `¥93/颗` 实购单价、`0.8 m/s` 巡逻 / `0.4 m/s` 绕障、主制动 `2.0 m/s²` 与湿滑极限复核 `1.5 m/s²`）下：
+**结论先行**：在严格冻结 M1–M4 底座（`measured_620_815` 护架、`0.7058 m` 光心 Helios 5515、8 颗贴壳横装 A21 `S1` 方案 `¥93/颗` 实购单价、`0.8 m/s` 巡逻 / `0.4 m/s` 绕障、主制动 `2.0 m/s²` 与湿滑极限复核 `1.5 m/s²`）下：
 1. **单颗选位与俯角冻结**：前向/单颗 `TOFSense-M S` 的唯一工程甜点高度为躯壳上沿 **`z = +0.08 m`（离地 `0.5803 m`）**、下俯 **`-40°`**（`z = +0.18 m` 会遮挡 Helios 前向近场射线 **`12.25% / 200 线`**，`z = +0.08 m @ -30°` 在 `±8°` 晃动下 `100 klx` 判据 B 归零至 **`0/8` 行**）。
 2. **本轮方案收敛与结构最终定型（`T5_S1_2xTOF_Rsplay` @ `z = +0.065 m` 下错 `RC1/RC2 -23 mm`）**：
    - 在实车错层干涉复核中发现：Helios 5515 的 `-10.0°` 通道激光在尾端 `x = -0.435 m` 处高度恰为 **`z = +0.0746 m`**（仅错 `-15 mm` 到 `z = +0.073 m` 会撞入 `-10°` 光束造成 `0.28% / 6` 线遮挡，而上错 `+15 mm` 到 `+0.103 m` 会使强光晃动判据 B 跌回 `1/8` 不达标）。
@@ -20,7 +20,7 @@
 - 实验一 b（`T5` 后向 4 装位 × 4 外八角 × 3 俯角）热力图 & 原始表：[`m5_t5_rear_mount_sweep.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_mount_sweep.png)、[`m5_t5_rear_mount_sweep.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_mount_sweep.csv)
 - **实验一 c（`T5` 同场共存与机械加工公差带扫描）图 & 原始表**：[`m5_t5_tolerance_band.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_tolerance_band.png)、[`m5_t5_tolerance_sweep.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_tolerance_sweep.csv)
 - 实验二/三 ROI 矩阵图（`10` 方案 × `21` 场景）& 原始表：[`m5_tofsense_roi_matrix.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_roi_matrix.png)、[`m5_tofsense_roi_matrix.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_roi_matrix.csv)
-- 全量结构化摘要 JSON（`926.77 s` 全跑生成）：[`m5_tofsense_summary.json`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_summary.json)
+- 全量结构化摘要 JSON（`1031.29 s` 全跑生成）：[`m5_tofsense_summary.json`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_summary.json)
 - 三维视场与盲区填补叠加图（[`m5_tofsense_viewer.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/visualization/m5_tofsense_viewer.py)）：[`m5_sensor_fov_3d_overlay.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_sensor_fov_3d_overlay.png)、[`m5_t5_rear_fov_3d_overlay.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_fov_3d_overlay.png)
 - MuJoCo 实时交互查看器：[`m5_interactive_viewer.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/visualization/m5_interactive_viewer.py)
 - 配置与基线：[`env_and_params.md`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/docs/env_and_params.md)、[`tofsense_ms.yaml`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/configs/sensors/tofsense_ms.yaml)、[`costs.yaml`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/configs/sensors/costs.yaml)
@@ -77,18 +77,18 @@
 
 依据 [`m5_tofsense_roi_matrix.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_roi_matrix.csv)、[`m5_tofsense_roi_matrix.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_roi_matrix.png) 与 [`m5_tofsense_summary.json`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_summary.json)（`10` 组方案 × `21` 场景 = `210` 组 `a = 2.0 m/s²` 主实验）：
 
-| 方案代号 | 硬件配置（基于 `Helios + 8×A21 S1`） | 增量 BOM vs S1 (`PLACEHOLDER_ESTIMATE`) | 正前跌落 (`D1–D3`) | 后向跌落 (`D4 / D4b / D4c`) | 全向跌落 (`x/7`) | 坡道/晃动误急停 (`D6/G/H`) | 窄缝 `B` (`1.26 m`) | 后矮障 `C` 腿余量 | `K_glass / K_opaque` | 透明玻璃回归 (`A/D/E/K_g/L`) | 总通过 (`x/21`) |
+| 方案代号 | 硬件配置（基于 `Helios + 8×贴壳A21 S1`） | 增量 BOM vs S1 (`PLACEHOLDER_ESTIMATE`) | 正前跌落 (`D1–D3`) | 后向跌落 (`D4 / D4b / D4c`) | 全向跌落 (`x/7`) | 坡道/晃动误急停 (`D6/G/H`) | 窄缝 `B` (`1.26 m`) | 后矮障 `C` 腿余量 | `K_glass / K_opaque` | 透明玻璃回归 (`A/D/E/K_g/L`) | 总通过 (`x/21`) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `T0_S1_only` | `8×A21 + 0×ToF` | `+¥0`（总 `¥1,244`） | `0/3` | `0/3` (`全跌`) | `0/7` | `0` | `STOP_OK` (`19.0 cm`) | `30.1 cm` | `7.6 / 18.1 cm` | **100% 安全** | `14/21` |
-| `T_R1_1xTOF_R` | `S1 + 后中 1 颗 (-35°)` | `+¥353`（总 `¥1,597`） | `0/3` | **`1/3`** (`D4 PASS`, **`D4b/D4c 坠落`**) | `1/7` | `0` | `STOP_OK` (`23.3 cm`) | **`34.8 cm`** | `7.6 / 18.1 cm` | **100% 安全** | `15/21` |
-| **`T5_S1_2xTOF_Rsplay`** | **`S1 + 后交叉 2 颗 (-23mm, 180±18°, -40°)`** | **`+¥561`（总 `¥1,805`）** | `0/3` | **`3/3`（`D4/D4b/D4c` 全防）** | **`3/7`** | **`0`** | **`STOP_OK` (`23.3 cm`)** | **`34.8 cm`** | **`7.6 / 18.1 cm`** | **100% 安全** | **`17/21`** |
-| `T1_S1_1xTOF_F` | `S1 + 前中 1 颗 (-40°)` | `+¥353`（总 `¥1,597`） | `2/3` (`D3` 坠落) | `0/3` | `2/7` | `0` | `STOP_OK` (`22.2 cm`) | `30.1 cm` | `7.6 / 18.1 cm` | **100% 安全** | `16/21` |
-| `T1_4x4_60Hz` | `S1 + 前中 1 颗 4×4@60Hz` | `+¥353`（总 `¥1,597`） | `2/3` (`D3` 坠落) | `0/3` | `2/7` | `0` | `STOP_OK` (`23.3 cm`) | `29.8 cm` | `7.1 / 18.1 cm` | **100% 安全**（`L=13.0cm`） | `16/21` |
-| `T2_S1_2xTOF_FR` | `S1 + 前 1 + 后中 1` | `+¥561`（总 `¥1,805`） | `2/3` (`D3` 坠落) | `1/3` (`D4b/D4c` 坠落) | `3/7` | `0` | `STOP_OK` (`22.2 cm`) | `34.8 cm` | `7.6 / 18.1 cm` | **100% 安全** | `17/21` |
-| `T3_S1_2xTOF_Fsplay` | `S1 + 前外八 2 颗 (±20°, -40°)` | `+¥561`（总 `¥1,805`） | **`3/3`** | `0/3` | `4/7` (`+D5`) | `0` | **`BYPASS` (`20.9 cm`)** | `30.1 cm` | `7.6 / 17.1 cm` | **100% 安全** | `18/21` |
-| `T4a_S1_4xTOF_Omni` | `S1 + 前 1 + 后中 1 + 侧 2` | `+¥977`（总 `¥2,221`） | `2/3` (`D3` 坠落) | `1/3` (`D4b/D4c` 坠落) | `4/7` | `0` | `STOP_OK` (`22.2 cm`) | `34.8 cm` | `7.6 / 18.1 cm` | **100% 安全** | `18/21` |
-| `T4b_S1_5xTOF_Omni` | `S1 + 前外八 2 + 后中 1 + 侧 2` | `+¥1,185`（总 `¥2,429`） | **`3/3`** | `1/3` (`D4b/D4c` 坠落) | `5/7` | `0` | **`BYPASS` (`20.9 cm`)** | `34.8 cm` | `7.6 / 17.1 cm` | **100% 安全** | `19/21` |
-| `T_rep_6xUS_2xTOF` | `6×A21 (撤 F_C/RB_C) + 前后 2 ToF` | `+¥295`（总 `¥1,539`） | `2/3` | `1/3` | `3/7` | `0` | `BYPASS` (`21.9 cm`) | `34.8 cm` | **`COLLIDE (1.3cm)` / `18.1 cm`** | **失败（`L=1.7 cm` 撞）** | `15/21` |
+| `T0_S1_only` | `8×A21 + 0×ToF` | `+¥0`（总 `¥1,244`） | `0/3` | `0/3` (`全跌`) | `0/7` | `0` | `STOP_OK` (`15.4 cm`) | `30.1 cm` | `7.6 / 18.1 cm` | **100% 安全** | `14/21` |
+| `T_R1_1xTOF_R` | `S1 + 后中 1 颗 (-35°)` | `+¥353`（总 `¥1,597`） | `0/3` | **`1/3`** (`D4 PASS`, **`D4b/D4c 坠落`**) | `1/7` | `0` | `STOP_OK` (`24.1 cm`) | **`34.8 cm`** | `7.6 / 18.1 cm` | **100% 安全** | `15/21` |
+| **`T5_S1_2xTOF_Rsplay`** | **`S1 + 后交叉 2 颗 (-23mm, 180±18°, -40°)`** | **`+¥561`（总 `¥1,805`）** | `0/3` | **`3/3`（`D4/D4b/D4c` 全防）** | **`3/7`** | **`0`** | **`STOP_OK` (`24.1 cm`)** | **`34.8 cm`** | **`7.6 / 18.1 cm`** | **100% 安全** | **`17/21`** |
+| `T1_S1_1xTOF_F` | `S1 + 前中 1 颗 (-40°)` | `+¥353`（总 `¥1,597`） | `2/3` (`D3` 坠落) | `0/3` | `2/7` | `0` | `STOP_OK` (`23.2 cm`) | `30.1 cm` | `7.6 / 18.1 cm` | **100% 安全** | `16/21` |
+| `T1_4x4_60Hz` | `S1 + 前中 1 颗 4×4@60Hz` | `+¥353`（总 `¥1,597`） | `2/3` (`D3` 坠落) | `0/3` | `2/7` | `0` | `STOP_OK` (`24.3 cm`) | `29.8 cm` | `7.1 / 18.1 cm` | **100% 安全** | `16/21` |
+| `T2_S1_2xTOF_FR` | `S1 + 前 1 + 后中 1` | `+¥561`（总 `¥1,805`） | `2/3` (`D3` 坠落) | `1/3` (`D4b/D4c` 坠落) | `3/7` | `0` | `STOP_OK` (`23.2 cm`) | `34.8 cm` | `7.6 / 18.1 cm` | **100% 安全** | `17/21` |
+| `T3_S1_2xTOF_Fsplay` | `S1 + 前外八 2 颗 (±20°, -40°)` | `+¥561`（总 `¥1,805`） | **`3/3`** | `0/3` | `4/7` (`+D5`) | `0` | **`BYPASS` (`17.6 cm`)** | `30.1 cm` | `7.6 / 17.1 cm` | **100% 安全** | `18/21` |
+| `T4a_S1_4xTOF_Omni` | `S1 + 前 1 + 后中 1 + 侧 2` | `+¥977`（总 `¥2,221`） | `2/3` (`D3` 坠落) | `1/3` (`D4b/D4c` 坠落) | `4/7` | `0` | `STOP_OK` (`23.2 cm`) | `34.8 cm` | `7.6 / 18.1 cm` | **100% 安全** | `18/21` |
+| `T4b_S1_5xTOF_Omni` | `S1 + 前外八 2 + 后中 1 + 侧 2` | `+¥1,185`（总 `¥2,429`） | **`3/3`** | `1/3` (`D4b/D4c` 坠落) | `5/7` | `0` | **`BYPASS` (`17.6 cm`)** | `34.8 cm` | `7.6 / 17.1 cm` | **100% 安全** | `19/21` |
+| `T_rep_6xUS_2xTOF` | `6×A21 (撤 F_C/RB_C) + 前后 2 ToF` | `+¥295`（总 `¥1,539`） | `2/3` | `1/3` | `3/7` | `0` | `BYPASS` (`24.0 cm`) | `34.8 cm` | **`COLLIDE (1.3cm)` / `18.1 cm`** | **失败（`K_glass 1.3 cm` 撞）** | `16/21` |
 
 > **BOM 计价口径说明**：`DYP-A21BYY4W-V1.0` 按用户实购含税价 **`¥93/颗`**（`USER_PURCHASED_HARDWARE`）+ 防水线束支架 `¥40/颗` 核算；`TOFSense-M S (IP66)`（`¥168/颗`）、`5V` 稳压模块（`¥25`）、工业隔离 `USB-to-CAN` 适配器（`¥120`）均属 **`PLACEHOLDER_ESTIMATE`**（淘宝无防水壳 `M` 裸版参考价 `¥126/颗`）。
 
@@ -98,13 +98,13 @@
    - **`M5_D4_rear_dock30_100klx`**：`T_R1`（`1.50 s`）与 `T5`（`1.37 s`）均安全停稳；
    - **`M5_D4b_rear_angled30_corner`（倒车 `-0.4 m/s` 遇 `30°` 斜角月台）**：`T_R1` 视场内侧窄于斜角并于 `1.30 s` 踩空坠落；`T5` 装于右尾 `RC2` 下方的 **`TOF_RL_cross`（`139.5°–184.5°` 跨中线向左后扫描）** 于 **`0.30 s`** 即提前锁停零踩空；
    - **`M5_D4c_inplace_yaw_rear_cliff`（贴崖 `0.6 rad/s` 原地转向）**：`T_R1` 漏覆左后立柱盲楔（`141.4°–154.8°`）于 `0.20 s` 坠落；`T5` **`0.23 s`** 刹停转向，且在 `C` 场景将后方矮障净距从 `30.1 cm` 提升至 **`34.8 cm`**。
-2. **场景 `B`（`1.26 m` 窄缝）在 `T5` 下的如实结论**：在无前向 ToF、仅靠 `Helios 5515 + 8×A21` 时，场景 `B` 维持安全保守停机 **`STOP_OK`（`23.3 cm`，`0` 碰撞）**。
-3. **湿滑地面 `a = 1.5 m/s²` 灵敏度复核**（`wet_limit_a15_checks` 共 `37` 组）：`T5` 在 `M5_D4` (`1.43 s`)、`M5_D4b` (`0.37 s`)、`M5_D4c` (`0.23 s`)、`M5_D6` (`3.53 s`, `0` 误急停)、`K_opaque` (`18.8 cm`) 与 `L` (`14.7 cm`) 全部通过，`B` 维持 `STOP_OK` (`22.3 cm`)；`T_R1` 与同配单后 ToF 的 `T4b` 仍在 `D4b / D4c` 坠落。
+2. **场景 `B`（`1.26 m` 窄缝）在 `T5` 下的如实结论**：在无前向 ToF、仅靠 `Helios 5515 + 8×贴壳 A21` 时，场景 `B` 维持安全保守停机 **`STOP_OK`（`24.1 cm`，`0` 碰撞）**。
+3. **湿滑地面 `a = 1.5 m/s²` 灵敏度复核**（`wet_limit_a15_checks` 共 `40` 组）：`T5` 在 `M5_D4` (`1.43 s`)、`M5_D4b` (`0.37 s`)、`M5_D4c` (`0.23 s`)、`M5_D6` (`3.53 s`, `0` 误急停)、`K_opaque` (`18.8 cm`) 与 `L` (`25.7 cm`) 全部通过，`B` 维持 `STOP_OK` (`23.4 cm`)；`T_R1` 与同配单后 ToF 的 `T4b` 仍在 `D4b / D4c` 坠落。
 
 ---
 
 ## 5. 全仓库 `pytest` 回归验证
 
-在完成全部代码修改与 `926.77 s` 全量仿真及出图后，执行全仓库回归测试（[`test_m1_core.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m1_core.py) 至 [`test_m5_tofsense.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m5_tofsense.py)）：
+在完成全部代码修改与 `1031.29 s` 全量仿真及出图后，执行全仓库回归测试（[`test_m1_core.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m1_core.py) 至 [`test_m5_tofsense.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m5_tofsense.py)）：
 - 命令：`PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -p no:cacheprovider tests/ -v`
 - 结果：**`32 passed`**（`0` 跳过、`0` 失败）。

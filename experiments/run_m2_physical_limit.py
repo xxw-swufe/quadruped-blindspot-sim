@@ -359,6 +359,8 @@ def main() -> None:
             min_range_m=0.03, max_range_m=5.0, sample_period_s=0.055, output_delay_s=0.015,
             use_waist_cleared_x=True, num_rays=169, layered_z_mode=lmode,
             front_center_pitch_deg=fc_p, rear_center_pitch_deg=rc_p,
+            front_cheek_pitch_deg=(-5.0 if "Allp-5" in key else None),
+            waist_pitch_deg=(-5.0 if "Allp-5" in key else None),
         )
         for s in ss:
             s.cfg.ground_max_incidence_deg = gmax_inc
@@ -464,6 +466,8 @@ def main() -> None:
             ltype, name, hf_n, vf_n, roll_deg=90.0, mount_z_m=z_m, pitch_up_deg=p_d,
             min_range_m=0.03, max_range_m=5.0, num_rays=81, layered_z_mode=lmode,
             front_center_pitch_deg=fc_p, rear_center_pitch_deg=rc_p,
+            front_cheek_pitch_deg=(-5.0 if "Allp-5" in name else None),
+            waist_pitch_deg=(-5.0 if "Allp-5" in name else None),
         )
         walk_max = sway_max = gait9_max = lie_max = 0.0
         gait9_worst = lie_worst = ""

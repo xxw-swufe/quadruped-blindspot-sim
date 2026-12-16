@@ -3,7 +3,7 @@
 Strictly locks M1-M4 calibrated baseline:
   - Unitree B2 measured_620_815 (base_z = 0.5003 m, q_leg = [0, 0.838, -1.676], mj_ray)
   - Helios 5515 optical center 0.7058 m + Frozen 8x horizontal A21 (`scheme_b_8_f1_omni`)
-  - Coupled M3/M4 guard (`0.390/0.460/0.480 m`, `0.15` pre-brake + confirm=2)
+  - Coupled M3/M4 guard (`0.430/0.460/0.480 m`, `0.15` pre-brake + confirm=2)
   - Primary deceleration a = 2.0 m/s^2 (wet limit sensitivity a = 1.5 m/s^2)
 """
 
@@ -1038,9 +1038,9 @@ def run_m5_trial(
         if sid == "F_C_front":
             tags, stop_th, slow_th, rec_th, max_g, en_s, cf, imax = ("FORWARD",), 0.480, 1.20, 1.30, None, True, None, 1.25
         elif sid.startswith("FC"):
-            tags, stop_th, slow_th, rec_th, max_g, en_s, cf, imax = (("FORWARD", "LEFT", "YAW_LEFT") if "L" in sid else ("FORWARD", "RIGHT", "YAW_RIGHT")), 0.390, 0.48, 0.45, 0.48, False, 0.50, 1.50
+            tags, stop_th, slow_th, rec_th, max_g, en_s, cf, imax = (("FORWARD", "LEFT", "YAW_LEFT") if "L" in sid else ("FORWARD", "RIGHT", "YAW_RIGHT")), 0.430, 0.48, 0.46, 0.48, False, 0.50, 1.50
         elif sid.startswith("W"):
-            tags, stop_th, slow_th, rec_th, max_g, en_s, cf, imax = (("LEFT", "YAW_LEFT") if "L" in sid else ("RIGHT", "YAW_RIGHT")), 0.390, 0.48, 0.45, 0.48, False, 0.50, 1.50
+            tags, stop_th, slow_th, rec_th, max_g, en_s, cf, imax = (("LEFT", "YAW_LEFT") if "L" in sid else ("RIGHT", "YAW_RIGHT")), 0.430, 0.48, 0.46, 0.48, False, 0.50, 1.50
         elif sid.startswith("RC"):
             tags, stop_th, slow_th, rec_th, max_g, en_s, cf, imax = (("REAR", "LEFT", "YAW_LEFT") if "L" in sid else ("REAR", "RIGHT", "YAW_RIGHT")), 0.460, 0.50, 0.46, 0.50, False, 0.50, 1.50
         else:

@@ -1,6 +1,6 @@
 {
-  "elapsed_s": 41.75,
-  "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x scheme_b_8_f1_omni",
+  "elapsed_s": 43.83,
+  "baseline": "M1 620-815mm (base_z=0.5003m) + M2 Frozen 8x flush scheme_b_8_f1_omni (FC=[0.400,±0.081,+0.078]/±52°/-10°, W=[-0.030,±0.158,0.0]/-10°, RB_C=-0.427)",
   "total_trials": 1080,
   "total_forward_array_trials": 720,
   "summary_by_sensor_model": {
@@ -47,10 +47,10 @@
       "rear_wall_penetration_pct": 12.0
     },
     "US_frame_edge_only_20deg": {
-      "overall_glass_or_frame_det_pct": 88.0,
+      "overall_glass_or_frame_det_pct": 87.0,
       "frameless_door_det_pct": 80.6,
-      "framed_partition_det_pct": 100.0,
-      "rear_wall_penetration_pct": 12.0
+      "framed_partition_det_pct": 97.2,
+      "rear_wall_penetration_pct": 13.0
     },
     "US_leg_occluding_glass": {
       "overall_glass_or_frame_det_pct": 97.2,
@@ -67,9 +67,9 @@
   },
   "summary_forward_b8_array": {
     "B8_F1_H70xV50_Fc5_Spec25": {
-      "overall_fwd_glass_det_pct": 95.1,
-      "fwd_glass_wall_det_pct": 98.6,
-      "fwd_frameless_door_det_pct": 91.7,
+      "overall_fwd_glass_det_pct": 97.2,
+      "fwd_glass_wall_det_pct": 100.0,
+      "fwd_frameless_door_det_pct": 94.4,
       "frameless_door_by_angle_pct": {
         "0deg": 100.0,
         "5deg": 100.0,
@@ -82,13 +82,13 @@
         "40deg": 100.0,
         "45deg": 100.0,
         "50deg": 83.3,
-        "60deg": 16.7
+        "60deg": 50.0
       }
     },
     "B8_F1_H70xV50_Fc0_Spec25": {
-      "overall_fwd_glass_det_pct": 95.1,
-      "fwd_glass_wall_det_pct": 98.6,
-      "fwd_frameless_door_det_pct": 91.7,
+      "overall_fwd_glass_det_pct": 97.2,
+      "fwd_glass_wall_det_pct": 100.0,
+      "fwd_frameless_door_det_pct": 94.4,
       "frameless_door_by_angle_pct": {
         "0deg": 100.0,
         "5deg": 100.0,
@@ -101,13 +101,13 @@
         "40deg": 100.0,
         "45deg": 100.0,
         "50deg": 83.3,
-        "60deg": 16.7
+        "60deg": 50.0
       }
     },
     "B8_F1_H70xV50_Fc5_Spec15": {
-      "overall_fwd_glass_det_pct": 90.3,
-      "fwd_glass_wall_det_pct": 97.2,
-      "fwd_frameless_door_det_pct": 83.3,
+      "overall_fwd_glass_det_pct": 93.1,
+      "fwd_glass_wall_det_pct": 100.0,
+      "fwd_frameless_door_det_pct": 86.1,
       "frameless_door_by_angle_pct": {
         "0deg": 100.0,
         "5deg": 100.0,
@@ -119,14 +119,14 @@
         "35deg": 100.0,
         "40deg": 83.3,
         "45deg": 66.7,
-        "50deg": 33.3,
-        "60deg": 16.7
+        "50deg": 50.0,
+        "60deg": 33.3
       }
     },
     "B8_F1_H65xV40_Fc5_Spec25": {
-      "overall_fwd_glass_det_pct": 95.1,
-      "fwd_glass_wall_det_pct": 98.6,
-      "fwd_frameless_door_det_pct": 91.7,
+      "overall_fwd_glass_det_pct": 97.2,
+      "fwd_glass_wall_det_pct": 100.0,
+      "fwd_frameless_door_det_pct": 94.4,
       "frameless_door_by_angle_pct": {
         "0deg": 100.0,
         "5deg": 100.0,
@@ -139,7 +139,7 @@
         "40deg": 100.0,
         "45deg": 100.0,
         "50deg": 83.3,
-        "60deg": 16.7
+        "60deg": 50.0
       }
     },
     "F_C_SingleOnly_Fc5_Spec25": {
