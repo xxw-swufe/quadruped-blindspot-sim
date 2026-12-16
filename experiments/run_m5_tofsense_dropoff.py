@@ -744,12 +744,80 @@ def run_experiment1c_t5_tolerance_and_coexistence(
             }
         )
 
+    # 3. Full physical double-layer rear stepped bracket + front/side adapters audit (0.2 deg Helios + 169-ray A21 + T5)
+    h_fine = Helios5515Sensor(Helios5515Config.from_yaml_dict(helios_cfg, "measured_b2_real_cage", azimuth_step_deg=0.2))
+    set_b2_pose(m_clean, d_clean, bp, bq, q_stand)
+    _, dh_base_fine = h_fine.scan(rc_clean, bp, bq, cutoff_m=5.0)
+    self_base_fine = (dh_base_fine["hit_types"] == HitEntityType.ROBOT_TRUNK.value) | (dh_base_fine["hit_types"] == HitEntityType.ROBOT_LEG.value)
+    az_fine = np.rad2deg(dh_base_fine["azimuths_rad"]) % 360.0
+    usable_rear_fine = int(np.sum((~self_base_fine) & (az_fine >= 135.0) & (az_fine <= 225.0)))
+
+    m_brk = builder.build_model(
+        obstacles=(),
+        remove_stock_unitree_lidar=True,
+        cage_variant="measured_620_815",
+        sensor_bracket_mode="frozen_b8_t5",
+    )
+    d_brk = mujoco.MjData(m_brk)
+    set_b2_pose(m_brk, d_brk, bp, bq, q_stand)
+    rc_brk = SceneRaycaster(m_brk, d_brk, mesh_mode="visual", include_glass=False)
+    orig_fine, dirs_fine, _ = h_fine.get_world_rays(bp, bq)
+    raw_brk = rc_brk.cast_rays_grouped_origins(orig_fine, dirs_fine, group_size=32, cutoff_m=5.0)
+    self_brk_fine = (raw_brk["hit_types"] == HitEntityType.ROBOT_TRUNK.value) | (raw_brk["hit_types"] == HitEntityType.ROBOT_LEG.value)
+    new_brk_occ = (~self_base_fine) & self_brk_fine
+    hit_geoms = sorted(
+        set(mujoco.mj_id2name(m_brk, mujoco.mjtObj.mjOBJ_GEOM, int(raw_brk["geom_ids"][idx])) for idx in np.where(new_brk_occ)[0])
+    )
+    hit_channels = sorted(set(float(round(np.rad2deg(h_fine.elevations_flat[idx]), 2)) for idx in np.where(new_brk_occ)[0]))
+
+    us_fine = build_layout_sensors(
+        "scheme_b_8_f1_omni", "A21_Frozen_8x", 50.0, 70.0, roll_deg=90.0, mount_z_m=-0.06, pitch_up_deg=-5.0,
+        min_range_m=0.03, max_range_m=5.0, echo_mode=EchoMode.NEAREST_VALID,
+        ground_echo_model=GroundEchoModel.SPECULAR_ANGLE_GATED, use_waist_cleared_x=True, num_rays=169,
+        layered_z_mode="auto", front_center_pitch_deg=10.0, rear_center_pitch_deg=0.0,
+    )
+    us_loco_max = 0.0
+    us_lie_max = 0.0
+    for mk, frames in walk_frames_dict.items():
+        for fr in frames:
+            set_b2_pose(m_brk, d_brk, fr.base_pos_world, fr.base_quat_wxyz, fr.leg_joints_12)
+            for u in us_fine:
+                _, udiag = u.measure(rc_brk, fr.base_pos_world, fr.base_quat_wxyz)
+                pct = float(udiag.self_hit_ratio) * 100.0
+                if mk == "lie_down_and_stand_up":
+                    us_lie_max = max(us_lie_max, pct)
+                else:
+                    us_loco_max = max(us_loco_max, pct)
+
+    set_b2_pose(m_brk, d_brk, bp, bq, q_stand)
+    t5_static_brk_hits = sum(
+        int(np.sum(np.isin(ts.measure(rc_brk, bp, bq, add_noise=False)[1]["subray_hit_types"], [HitEntityType.ROBOT_TRUNK.value, HitEntityType.ROBOT_LEG.value])))
+        for ts in (t5_rl, t5_rr)
+    )
+    ev_brk = _eval_rear_tof_pair(m_brk, d_brk, rc_brk, walk_frames_dict, locomotion_keys, standing_z, -0.435, -0.055, 0.055, 0.065, 18.0, -40.0)
+
+    full_bracket_audit = {
+        "bracket_mode": "frozen_b8_t5",
+        "helios_02deg_new_blocked_rays_all360": int(np.sum(new_brk_occ)),
+        "helios_02deg_usable_rear_rays": usable_rear_fine,
+        "helios_02deg_rear_occ_pct": round(100.0 * float(np.sum(new_brk_occ)) / max(1, usable_rear_fine), 4),
+        "helios_blocked_geoms": hit_geoms,
+        "helios_blocked_channels_deg": hit_channels,
+        "a21_169ray_9motion_max_self_hit_pct": round(us_loco_max, 2),
+        "a21_169ray_lie_down_max_self_hit_pct": round(us_lie_max, 2),
+        "t5_static_bracket_self_hits": t5_static_brk_hits,
+        "t5_9motion_raw_leg_occ_pct": ev_brk["max_leg_occ"],
+        "t5_9motion_postfilter_false_cliff_frames": ev_brk["filt_false_cliff"],
+        "t5_9motion_postfilter_false_obs_frames": ev_brk["filt_false_obs"],
+    }
+
     coexist_meta = {
         "nominal_xyz_rl_on_right_rc2_minus23mm": [-0.435, -0.055, 0.065],
         "nominal_xyz_rr_on_left_rc1_minus23mm": [-0.435,  0.055, 0.065],
         "tof_mutual_hits_on_rc_or_opposite_tof": tof_mutual_hits,
         "rc_ultrasonic_hits_on_tof": us_hits_on_tof,
         "helios_rear_occ_pct_at_065": helios_occ_cache[0.065],
+        "full_bracket_audit": full_bracket_audit,
         "pass_bands": {
             "z_opt_all_pass_m": [r["value"] for r in tol_rows if r["axis"] == "z_height_m" and r["tol_pass"]],
             "z_physical_non_overlapping_below_rc_m": [r["value"] for r in tol_rows if r["axis"] == "z_height_m" and r["tol_pass"] and r["physically_clear_below_rc"]],
@@ -1632,7 +1700,12 @@ def main() -> None:
     exp1c_rows, exp1c_meta = run_experiment1c_t5_tolerance_and_coexistence(b2_cfg, helios_cfg, motions, builder)
     coex = exp1c_meta["coexistence_rc_vs_t5"]
     bands = exp1c_meta["tolerance_summary"]
-    print(f"  Exp 1c T5 Coexistence: tof_hits={coex['tof_mutual_hits_on_rc_or_opposite_tof']}, rc_us_hits={coex['rc_ultrasonic_hits_on_tof']}, Z={bands['z_opt_all_pass_m']}, Pitch={bands['pitch_pass_deg']}, Splay={bands['splay_pass_deg']}")
+    print(
+        f"  Exp 1c T5 Coexistence: tof_hits={coex['tof_mutual_hits_on_rc_or_opposite_tof']}, rc_us_hits={coex['rc_ultrasonic_hits_on_tof']}, "
+        f"Z={bands['z_opt_all_pass_m']}, Pitch={bands['pitch_pass_deg']}, Splay={bands['splay_pass_deg']} | "
+        f"FullBracket Helios={coex['full_bracket_audit']['helios_02deg_new_blocked_rays_all360']} ({coex['full_bracket_audit']['helios_02deg_rear_occ_pct']:.3f}%), "
+        f"A21_9mot={coex['full_bracket_audit']['a21_169ray_9motion_max_self_hit_pct']:.2f}%, T5_filt={coex['full_bracket_audit']['t5_9motion_postfilter_false_cliff_frames']}/{coex['full_bracket_audit']['t5_9motion_postfilter_false_obs_frames']}"
+    )
     exp1c_csv = RESULTS_DIR / "m5_t5_tolerance_sweep.csv"
     with exp1c_csv.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(exp1c_rows[0].keys()))

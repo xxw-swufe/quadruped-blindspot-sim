@@ -1,6 +1,6 @@
 # Quadruped Blind-Spot Compensation Simulation (`Unitree B2` -> `Xun25-D` / General Quadruped)
 
-面向工业四足机器人近场防撞、透明玻璃感知、局部主动绕障与低成本补盲/防跌落传感器选型评估的完整可复现仿真工程（**M1–M5 全闭环已完成并冻结，全仓 `32/32 pytest` 通过**）。
+面向工业四足机器人近场防撞、透明玻璃感知、局部主动绕障与低成本补盲/防跌落传感器选型评估的完整可复现仿真工程（**M1–M5 全闭环已完成并冻结，含车尾双层台阶支架与全车实体适配座建模，全仓 `33/33 pytest` 通过**）。
 
 > **换新机器狗复刻入口**：完整的方法论、资产分层、6 处代码耦合清单与 10 条实战避坑红线已固化于 [`docs/reusable_sop.md`](docs/reusable_sop.md)（项目外层主文件夹亦同步存有 [`四足盲区与防跌落仿真复用手册_SOP.md`](../四足盲区与防跌落仿真复用手册_SOP.md)），新机器人配置模板见 [`configs/robots/generic_quadruped_template.yaml`](configs/robots/generic_quadruped_template.yaml)。
 
@@ -24,7 +24,7 @@ cd quadruped-blindspot-sim
 ```bash
 cd quadruped_blindspot_sim
 
-# 1. 全仓库 M1-M5 自动化回归测试 (32 项全部通过)
+# 1. 全仓库 M1-M5 自动化回归测试 (33 项全部通过)
 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -p no:cacheprovider tests/ -v
 
 # 2. 按里程碑依次运行核心研究实验 (Stage-1 MuJoCo 4.1.0 逐射线 mj_ray)

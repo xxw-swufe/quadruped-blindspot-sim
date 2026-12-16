@@ -127,6 +127,147 @@ def ensure_measured_620_815_meshes(orig_obj: Path, out_dir: Path) -> Tuple[Path,
     return body_obj, lid_obj
 
 
+FROZEN_BRACKET_MODES = ("none", "frozen_b8_us", "frozen_b8_t5")
+
+
+def _append_base_box(
+    base_body: etree._Element,
+    name: str,
+    pos: Tuple[float, float, float] | np.ndarray,
+    half_size: Tuple[float, float, float],
+    euler_xyz_deg: Tuple[float, float, float] = (0.0, 0.0, 0.0),
+    rgba: str = "0.26 0.28 0.32 1",
+    add_collision: bool = True,
+) -> None:
+    """Attach a rigid box geom (visual group=1 and optional collision group=3) to base_link."""
+    rot = Rotation.from_euler("xyz", euler_xyz_deg, degrees=True)
+    q = rot.as_quat()
+    q_str = f"{q[3]:.7f} {q[0]:.7f} {q[1]:.7f} {q[2]:.7f}"
+    p_str = f"{float(pos[0]):.5f} {float(pos[1]):.5f} {float(pos[2]):.5f}"
+    s_str = f"{float(half_size[0]):.5f} {float(half_size[1]):.5f} {float(half_size[2]):.5f}"
+    etree.SubElement(
+        base_body,
+        "geom",
+        name=name,
+        type="box",
+        pos=p_str,
+        quat=q_str,
+        size=s_str,
+        contype="0",
+        conaffinity="0",
+        group="1",
+        density="0",
+        rgba=rgba,
+    )
+    if add_collision:
+        etree.SubElement(
+            base_body,
+            "geom",
+            name=f"{name}_col",
+            type="box",
+            pos=p_str,
+            quat=q_str,
+            size=s_str,
+            rgba=rgba,
+            **{"class": "collision"},
+        )
+
+
+def _append_sensor_backing_pod(
+    base_body: etree._Element,
+    name: str,
+    origin_xyz: Tuple[float, float, float],
+    yaw_deg: float,
+    pitch_up_deg: float,
+    offset_back_m: float,
+    half_size: Tuple[float, float, float],
+    rgba: str = "0.24 0.26 0.30 1",
+    add_collision: bool = True,
+) -> None:
+    """Place a mounting pod strictly behind (-X_s) a sensor optical/acoustic origin so 0 rays self-hit."""
+    rot = Rotation.from_euler("ZYX", [yaw_deg, -pitch_up_deg, 0.0], degrees=True)
+    rmat = rot.as_matrix()
+    center = np.asarray(origin_xyz, dtype=np.float64) - float(offset_back_m) * rmat[:, 0]
+    q = rot.as_quat()
+    q_str = f"{q[3]:.7f} {q[0]:.7f} {q[1]:.7f} {q[2]:.7f}"
+    p_str = f"{center[0]:.5f} {center[1]:.5f} {center[2]:.5f}"
+    s_str = f"{float(half_size[0]):.5f} {float(half_size[1]):.5f} {float(half_size[2]):.5f}"
+    etree.SubElement(
+        base_body,
+        "geom",
+        name=name,
+        type="box",
+        pos=p_str,
+        quat=q_str,
+        size=s_str,
+        contype="0",
+        conaffinity="0",
+        group="1",
+        density="0",
+        rgba=rgba,
+    )
+    if add_collision:
+        etree.SubElement(
+            base_body,
+            "geom",
+            name=f"{name}_col",
+            type="box",
+            pos=p_str,
+            quat=q_str,
+            size=s_str,
+            rgba=rgba,
+            **{"class": "collision"},
+        )
+
+
+def attach_sensor_brackets(base_body: etree._Element, mode: str) -> None:
+    """Attach verified physical mounting brackets/shrouds for frozen B8-F1 A21 + T5 rear ToF."""
+    if mode == "none":
+        return
+    if mode not in FROZEN_BRACKET_MODES:
+        raise ValueError(f"Unsupported sensor_bracket_mode: {mode}")
+
+    # 1. Rear double-layer stepped bracket anchored onto B2 rear upper ridge (x=[-0.428,-0.386], z=[0.0685,0.0725])
+    #    Baseplate top z=+0.0725m stays below Helios -10 deg beam (+0.0746m at x=-0.435m) -> 0 blocked rays.
+    _append_base_box(base_body, "rear_bk_deck_plate", (-0.407, 0.0, 0.0705), (0.021, 0.062, 0.0020), rgba="0.34 0.36 0.40 1")
+    # Twin 3.6mm radial riser blades aligned along Helios rays (only ~1 ray/side on -10 deg channel = 0.032% rear)
+    for sgn, tag in ((1.0, "L"), (-1.0, "R")):
+        _append_base_box(
+            base_body,
+            f"rear_bk_riser_{tag}",
+            (-0.412, sgn * 0.048, 0.077),
+            (0.012, 0.0018, 0.0055),
+            (0.0, 0.0, -sgn * 3.8),
+            rgba="0.36 0.38 0.42 1",
+        )
+    # Upper RC1/RC2 cross-shelf tucked cleanly between Helios -10 deg (+0.075m) and -8 deg (+0.101m)
+    _append_base_box(base_body, "rear_bk_upper_shelf", (-0.414, 0.0, 0.0825), (0.012, 0.060, 0.0020), rgba="0.36 0.38 0.42 1")
+    _append_sensor_backing_pod(base_body, "rear_rc1_pod", (-0.435, 0.055, 0.088), 148.0, -5.0, 0.010, (0.007, 0.011, 0.008))
+    _append_sensor_backing_pod(base_body, "rear_rc2_pod", (-0.435, -0.055, 0.088), -148.0, -5.0, 0.010, (0.007, 0.011, 0.008))
+
+    # 2. Front / side / lower-rear flush angle wedges & bumper guards (eliminate unaligned adhesive risk)
+    #    - F_C: +10 deg chin wedge bridging -33.5 deg lower front bevel
+    _append_sensor_backing_pod(base_body, "fc_chin_wedge", (0.435, 0.0, -0.060), 0.0, 10.0, 0.008, (0.006, 0.013, 0.009))
+    #    - FC1/FC2: hung vertically from Helios 620mm pedestal underside overhang (z=0.111m -> 0.078m)
+    for sgn, tag in ((1.0, "L"), (-1.0, "R")):
+        _append_base_box(base_body, f"fc_{tag}_hang_arm", (0.391, sgn * 0.070, 0.095), (0.006, 0.004, 0.017), rgba="0.30 0.32 0.36 1")
+        _append_sensor_backing_pod(base_body, f"fc_{tag}_pod", (0.400, sgn * 0.081, 0.078), sgn * 52.0, -10.0, 0.009, (0.006, 0.011, 0.008))
+    #    - W1/W2: -10 deg flat-waist wedges + fore/aft low-profile wall-scrape bumper ribs
+    for sgn, tag in ((1.0, "L"), (-1.0, "R")):
+        _append_sensor_backing_pod(base_body, f"w_{tag}_wedge", (-0.030, sgn * 0.158, 0.000), sgn * 90.0, -10.0, 0.008, (0.005, 0.013, 0.009))
+        _append_base_box(base_body, f"w_{tag}_guard_fwd", (-0.005, sgn * 0.155, 0.000), (0.004, 0.008, 0.012), rgba="0.18 0.20 0.24 1")
+        _append_base_box(base_body, f"w_{tag}_guard_aft", (-0.055, sgn * 0.155, 0.000), (0.004, 0.008, 0.012), rgba="0.18 0.20 0.24 1")
+    #    - RB_C: flat rear flush bezel on vertical tail panel
+    _append_sensor_backing_pod(base_body, "rbc_flat_bezel", (-0.427, 0.0, -0.060), 180.0, 0.0, 0.007, (0.005, 0.013, 0.009))
+
+    # 3. Lower T5 TOFSense-M S angled pockets suspended below rear_bk_deck_plate (z_max <= +0.0725m -> 0 Helios hits)
+    if mode == "frozen_b8_t5":
+        _append_base_box(base_body, "rear_bk_tof_tie_L", (-0.422, 0.055, 0.068), (0.009, 0.009, 0.0025), rgba="0.34 0.36 0.40 1")
+        _append_base_box(base_body, "rear_bk_tof_tie_R", (-0.422, -0.055, 0.068), (0.009, 0.009, 0.0025), rgba="0.34 0.36 0.40 1")
+        _append_sensor_backing_pod(base_body, "rear_tof_rl_pod", (-0.435, -0.055, 0.065), 162.0, -40.0, 0.005, (0.0035, 0.016, 0.0032), rgba="0.28 0.30 0.34 1")
+        _append_sensor_backing_pod(base_body, "rear_tof_rr_pod", (-0.435, 0.055, 0.065), 198.0, -40.0, 0.005, (0.0035, 0.016, 0.0032), rgba="0.28 0.30 0.34 1")
+
+
 @dataclass
 class ObstacleSpec:
     name: str
@@ -154,6 +295,7 @@ class B2SceneBuilder:
         floor_slope_deg: Tuple[float, float] = (0.0, 0.0),  # (roll_deg, pitch_deg)
         save_xml_path: Optional[Path] = None,
         floor_segments: Optional[Iterable[ObstacleSpec]] = None,
+        sensor_bracket_mode: str = "none",  # "none", "frozen_b8_us", "frozen_b8_t5"
     ) -> mujoco.MjModel:
         parser = etree.XMLParser(remove_blank_text=True)
         b2_tree = etree.parse(str(self.b2_mjcf_path), parser)
@@ -312,6 +454,9 @@ class B2SceneBuilder:
                 )
         elif cage_variant != "stock":
             raise ValueError(f"Unsupported cage_variant: {cage_variant}")
+
+        if base_body is not None and sensor_bracket_mode != "none":
+            attach_sensor_brackets(base_body, sensor_bracket_mode)
 
         # Ensure asset block exists for floor texture/material (reuses `asset` from above)
         etree.SubElement(

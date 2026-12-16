@@ -67,7 +67,12 @@ def render_m5_sensor_fov_overlay(out_path: Path) -> None:
     base_quat = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
 
     builder = B2SceneBuilder(ROOT / b2_cfg["assets"]["mjcf_path"])
-    m = builder.build_model(obstacles=(), remove_stock_unitree_lidar=True, cage_variant="measured_620_815")
+    m = builder.build_model(
+        obstacles=(),
+        remove_stock_unitree_lidar=True,
+        cage_variant="measured_620_815",
+        sensor_bracket_mode="frozen_b8_t5",
+    )
     d = mujoco.MjData(m)
     set_b2_pose(m, d, base_pos, base_quat, q_stand)
     rc = SceneRaycaster(m, d, mesh_mode="visual", include_glass=False)
@@ -254,7 +259,12 @@ def render_m5_t5_rear_fov_overlay(out_path: Path) -> None:
     base_quat = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
 
     builder = B2SceneBuilder(ROOT / b2_cfg["assets"]["mjcf_path"])
-    m = builder.build_model(obstacles=(), remove_stock_unitree_lidar=True, cage_variant="measured_620_815")
+    m = builder.build_model(
+        obstacles=(),
+        remove_stock_unitree_lidar=True,
+        cage_variant="measured_620_815",
+        sensor_bracket_mode="frozen_b8_t5",
+    )
     d = mujoco.MjData(m)
     set_b2_pose(m, d, base_pos, base_quat, q_stand)
     rc = SceneRaycaster(m, d, mesh_mode="visual", include_glass=False)

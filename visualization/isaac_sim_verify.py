@@ -108,12 +108,18 @@ def main() -> None:
                         drv.GetDampingAttr().Set(500.0)
                         joints_configured += 1
 
-        # Add measured_620_815 extended 4-pillar cage pillars in World coords for optical occlusion verification
+        # Add measured_620_815 extended 4-pillar cage pillars + rear double-layer stepped bracket in World coords
         cage_specs = [
             ("/World/B2Cage_FL", (0.34218 + 0.044, 0.080, standing_z + 0.210), (0.016, 0.016, 0.14)),
             ("/World/B2Cage_FR", (0.34218 + 0.044, -0.080, standing_z + 0.210), (0.016, 0.016, 0.14)),
             ("/World/B2Cage_RL", (0.34218 - 0.068, 0.042, standing_z + 0.210), (0.016, 0.016, 0.14)),
             ("/World/B2Cage_RR", (0.34218 - 0.068, -0.042, standing_z + 0.210), (0.016, 0.016, 0.14)),
+            ("/World/RearBracket_DeckPlate", (-0.407, 0.0, standing_z + 0.0705), (0.042, 0.124, 0.004)),
+            ("/World/RearBracket_RiserL", (-0.412, 0.048, standing_z + 0.077), (0.024, 0.0036, 0.011)),
+            ("/World/RearBracket_RiserR", (-0.412, -0.048, standing_z + 0.077), (0.024, 0.0036, 0.011)),
+            ("/World/RearBracket_UpperShelf", (-0.414, 0.0, standing_z + 0.0825), (0.024, 0.120, 0.004)),
+            ("/World/RearBracket_TofTieL", (-0.422, 0.055, standing_z + 0.068), (0.018, 0.018, 0.005)),
+            ("/World/RearBracket_TofTieR", (-0.422, -0.055, standing_z + 0.068), (0.018, 0.018, 0.005)),
         ]
         for cpath, cpos, csize in cage_specs:
             cc = UsdGeom.Cube.Define(stage, cpath)
@@ -171,7 +177,7 @@ def main() -> None:
         v_w1 = np.array([0.0, 0.357, -0.2003], dtype=np.float64)
         v_w1 /= np.linalg.norm(v_w1)
         hit_w1_cb20_30 = sq.raycast_closest(w1_origin, carb.Float3(float(v_w1[0]), float(v_w1[1]), float(v_w1[2])), 5.0)
-        #    - RC1 (z=+0.088 m, yaw=+148 deg, p=-5 deg) rear-cheek clearance (no body self-hit!)
+        #    - RC1 (z=+0.088 m, yaw=+148 deg, p=-5 deg) rear-cheek clearance above stepped upper shelf
         rc1_origin = carb.Float3(-0.435, 0.055, standing_z + 0.088)
         yaw_rc = np.deg2rad(148.0)
         pit_rc = np.deg2rad(-5.0)
@@ -179,6 +185,23 @@ def main() -> None:
             rc1_origin,
             carb.Float3(float(np.cos(pit_rc) * np.cos(yaw_rc)), float(np.cos(pit_rc) * np.sin(yaw_rc)), float(np.sin(pit_rc))),
             5.0,
+        )
+        #    - Helios -10 deg rear center channel (passes between deck z=+0.0725 and upper shelf z=+0.0805)
+        h_rear_emit = carb.Float3(0.3072, 0.0, standing_z + 0.2055)
+        ang_m10 = np.deg2rad(-10.0)
+        hit_helios_m10_rear_bracket = sq.raycast_closest(
+            h_rear_emit,
+            carb.Float3(-float(np.cos(ang_m10)), 0.0, float(np.sin(ang_m10))),
+            5.0,
+        )
+        #    - T5 TOF_RL_cross ([-0.435, -0.055, +0.065], yaw=162 deg, pitch=-40 deg) clears stepped bracket & legs
+        t5_rl_origin = carb.Float3(-0.435, -0.055, standing_z + 0.065)
+        yaw_t5 = np.deg2rad(162.0)
+        pit_t5 = np.deg2rad(-40.0)
+        hit_t5_rl_ground = sq.raycast_closest(
+            t5_rl_origin,
+            carb.Float3(float(np.cos(pit_t5) * np.cos(yaw_t5)), float(np.cos(pit_t5) * np.sin(yaw_t5)), float(np.sin(pit_t5))),
+            3.0,
         )
 
         usd_out = RESULTS_DIR / "b2_nearfield_stage2.usd"
@@ -208,6 +231,9 @@ def main() -> None:
                 "w1_h030_cropbox20cm_slant_hit": bool(hit_w1_cb20_30["hit"]),
                 "w1_h030_cropbox20cm_slant_dist_m": round(float(hit_w1_cb20_30["distance"]), 4) if hit_w1_cb20_30["hit"] else None,
                 "rc1_z0088_rear_clear_no_selfhit": bool(not hit_rc1_clear["hit"] or hit_rc1_clear["distance"] > 1.5),
+                "helios5515_rear_minus10deg_stepped_bracket_clear": bool(not hit_helios_m10_rear_bracket["hit"] or hit_helios_m10_rear_bracket["distance"] > 2.5),
+                "t5_rl_rear_ground_hit": bool(hit_t5_rl_ground["hit"]),
+                "t5_rl_rear_ground_dist_m": round(float(hit_t5_rl_ground["distance"]), 4) if hit_t5_rl_ground["hit"] else None,
             },
             "exported_usd": str(usd_out.relative_to(ROOT)) if args.save_usd else None,
             "elapsed_s": round(time.perf_counter() - t0, 2),

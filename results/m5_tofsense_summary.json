@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 1031.29,
+  "elapsed_s": 1056.4,
   "baseline": "M1-M4 Frozen 8x A21 S1 (base_z=0.5003m, measured_620_815) + TOFSense-M S IP66 (incl. T5 Cross-Splay Rear)",
   "experiment1_mount_grid": [
     {
@@ -1971,6 +1971,25 @@
       "tof_mutual_hits_on_rc_or_opposite_tof": 0,
       "rc_ultrasonic_hits_on_tof": 0,
       "helios_rear_occ_pct_at_065": 0.0,
+      "full_bracket_audit": {
+        "bracket_mode": "frozen_b8_t5",
+        "helios_02deg_new_blocked_rays_all360": 2,
+        "helios_02deg_usable_rear_rays": 6257,
+        "helios_02deg_rear_occ_pct": 0.032,
+        "helios_blocked_geoms": [
+          "rear_bk_riser_L",
+          "rear_bk_riser_R"
+        ],
+        "helios_blocked_channels_deg": [
+          -10.0
+        ],
+        "a21_169ray_9motion_max_self_hit_pct": 0.0,
+        "a21_169ray_lie_down_max_self_hit_pct": 5.92,
+        "t5_static_bracket_self_hits": 0,
+        "t5_9motion_raw_leg_occ_pct": 6.25,
+        "t5_9motion_postfilter_false_cliff_frames": 0,
+        "t5_9motion_postfilter_false_obs_frames": 0
+      },
       "pass_bands": {
         "z_opt_all_pass_m": [
           0.055,

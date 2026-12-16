@@ -94,12 +94,12 @@ frozen_scheme_b8_f1_mounts_base_link:
   perspective: "standing_behind_robot_looking_forward"
   roll_deg: 90.0  # 全部横装: 水平 70 deg × 竖直 50 deg
   transducers:
-    F_C_front:    { xyz_m: [ 0.435,  0.000, -0.060], yaw_deg:   0.0, pitch_up_deg:  10.0, shell_gap_cm: 1.12, note: "正前下巴，微抬头+10°防75°粗糙地" }
-    FC1_L_pillar: { xyz_m: [ 0.400,  0.081,  0.078], yaw_deg:  52.0, pitch_up_deg: -10.0, shell_gap_cm: 1.26, note: "左狗头上颊(Helios盘裙边正下方，脱离旋转前髋)" }
-    FC2_R_pillar: { xyz_m: [ 0.400, -0.081,  0.078], yaw_deg: -52.0, pitch_up_deg: -10.0, shell_gap_cm: 1.25, note: "右狗头上颊(Helios盘裙边正下方，脱离旋转前髋)" }
-    W1_L_mid:     { xyz_m: [-0.030,  0.158,  0.000], yaw_deg:  90.0, pitch_up_deg: -10.0, shell_gap_cm: 1.06, note: "左侧平直腰板，运动腿净距 4.4 cm" }
-    W2_R_mid:     { xyz_m: [-0.030, -0.158,  0.000], yaw_deg: -90.0, pitch_up_deg: -10.0, shell_gap_cm: 1.06, note: "右侧平直腰板，运动腿净距 4.4 cm" }
-    RC1_L_pillar: { xyz_m: [-0.435,  0.055,  0.088], yaw_deg: 148.0, pitch_up_deg:  -5.0, shell_gap_cm: 3.80, note: "车尾左后支架上层(位于T5 TOF_RR_cross正上方+23mm)" }
-    RC2_R_pillar: { xyz_m: [-0.435, -0.055,  0.088], yaw_deg:-148.0, pitch_up_deg:  -5.0, shell_gap_cm: 3.80, note: "车尾右后支架上层(位于T5 TOF_RL_cross正上方+23mm)" }
-    RB_C_rear:    { xyz_m: [-0.427,  0.000, -0.060], yaw_deg: 180.0, pitch_up_deg:   0.0, shell_gap_cm: 1.16, note: "正尾下巴，水平180°专防正退透明玻璃" }
+    F_C_front:    { xyz_m: [ 0.435,  0.000, -0.060], yaw_deg:   0.0, pitch_up_deg:  10.0, shell_gap_cm: 1.12, bracket: "鼻下+10°调角斜楔座(法线夹角43.4°,避开-33.5°下倒角)", note: "正前下巴，微抬头+10°防75°粗糙地" }
+    FC1_L_pillar: { xyz_m: [ 0.400,  0.081,  0.078], yaw_deg:  52.0, pitch_up_deg: -10.0, shell_gap_cm: 1.26, bracket: "620mm Helios托盘外沿下挂竖耳(33mm)+52°/-10°双角座", note: "左狗头上颊(Helios盘裙边正下方，脱离旋转前髋)" }
+    FC2_R_pillar: { xyz_m: [ 0.400, -0.081,  0.078], yaw_deg: -52.0, pitch_up_deg: -10.0, shell_gap_cm: 1.25, bracket: "620mm Helios托盘外沿下挂竖耳(33mm)-52°/-10°双角座", note: "右狗头上颊(Helios盘裙边正下方，脱离旋转前髋)" }
+    W1_L_mid:     { xyz_m: [-0.030,  0.158,  0.000], yaw_deg:  90.0, pitch_up_deg: -10.0, shell_gap_cm: 1.06, bracket: "贴壁-10°斜楔底座+前后低矮防磕碰护耳", note: "左侧平直腰板，运动腿净距 4.4 cm" }
+    W2_R_mid:     { xyz_m: [-0.030, -0.158,  0.000], yaw_deg: -90.0, pitch_up_deg: -10.0, shell_gap_cm: 1.06, bracket: "贴壁-10°斜楔底座+前后低矮防磕碰护耳", note: "右侧平直腰板，运动腿净距 4.4 cm" }
+    RC1_L_pillar: { xyz_m: [-0.435,  0.055,  0.088], yaw_deg: 148.0, pitch_up_deg:  -5.0, shell_gap_cm: 3.80, bracket: "车尾双层台阶支架上层(3.6mm顺光线立柱+上横板z=+0.0825)", note: "车尾左后支架上层(位于T5 TOF_RR_cross正上方+23mm)" }
+    RC2_R_pillar: { xyz_m: [-0.435, -0.055,  0.088], yaw_deg:-148.0, pitch_up_deg:  -5.0, shell_gap_cm: 3.80, bracket: "车尾双层台阶支架上层(3.6mm顺光线立柱+上横板z=+0.0825)", note: "车尾右后支架上层(位于T5 TOF_RL_cross正上方+23mm)" }
+    RB_C_rear:    { xyz_m: [-0.427,  0.000, -0.060], yaw_deg: 180.0, pitch_up_deg:   0.0, shell_gap_cm: 1.16, bracket: "0°平面薄法兰压圈(全车唯一纯平直正贴面)", note: "正尾下巴，水平180°专防正退透明玻璃" }
 

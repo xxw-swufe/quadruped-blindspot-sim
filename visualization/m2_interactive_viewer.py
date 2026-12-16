@@ -199,6 +199,7 @@ def build_m2_viewer_context(
     eval_height: float = 0.30,
     glass_only: bool = False,
     layered_mode: Optional[str] = None,
+    show_brackets: bool = True,
 ) -> dict:
     """Build MuJoCo model, calibrated 620-815mm B2 + Helios 5515, ultrasonic layout, and optional motion frames."""
     b2_cfg = yaml.safe_load((ROOT / "configs/robots/unitree_b2.yaml").read_text())
@@ -245,13 +246,24 @@ def build_m2_viewer_context(
             ObstacleSpec("obs_rear_low_030", "box", (-1.05, 0.0, eval_height * 0.5), (0.075, 0.30, eval_height * 0.5), rgba=(0.90, 0.30, 0.30, 0.95)),
         ]
 
+    bracket_mode = "frozen_b8_us" if (show_brackets and layout_key.startswith("scheme_b_8_f1")) else "none"
     builder = B2SceneBuilder(ROOT / b2_cfg["assets"]["mjcf_path"])
-    model = builder.build_model(obstacles=obstacles, remove_stock_unitree_lidar=True, cage_variant="measured_620_815")
+    model = builder.build_model(
+        obstacles=obstacles,
+        remove_stock_unitree_lidar=True,
+        cage_variant="measured_620_815",
+        sensor_bracket_mode=bracket_mode,
+    )
     data = mujoco.MjData(model)
     rc = SceneRaycaster(model, data, mesh_mode="visual", include_glass=True)
 
     # Empty floor model for accurate M1+M2 coverage tile overlay
-    m_floor = builder.build_model(obstacles=(), remove_stock_unitree_lidar=True, cage_variant="measured_620_815")
+    m_floor = builder.build_model(
+        obstacles=(),
+        remove_stock_unitree_lidar=True,
+        cage_variant="measured_620_815",
+        sensor_bracket_mode=bracket_mode,
+    )
     d_floor = mujoco.MjData(m_floor)
     base_pos = np.array([0.0, 0.0, standing_z], dtype=np.float64)
     base_quat = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
@@ -379,6 +391,7 @@ def main() -> None:
     )
     parser.add_argument("--no-rays", action="store_true")
     parser.add_argument("--no-tiles", action="store_true")
+    parser.add_argument("--no-brackets", action="store_true")
     parser.add_argument("--screenshot", type=str, default="")
     parser.add_argument("--azimuth", type=float, default=-90.0)
     parser.add_argument("--elevation", type=float, default=-88.0)
@@ -392,6 +405,7 @@ def main() -> None:
         pitch_up_deg=args.pitch_up,
         eval_height=args.eval_height,
         glass_only=args.glass_only,
+        show_brackets=not args.no_brackets,
     )
     eff_z = float(ctx["sensors"][0].cfg.mount_xyz_m[2])
     eff_p = float(ctx["sensors"][0].cfg.pitch_up_deg)

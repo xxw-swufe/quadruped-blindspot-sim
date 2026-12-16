@@ -153,6 +153,7 @@ def build_m5_viewer_context(
     ambient_lux: int = 100000,
     tof_mode: str = "8x8",
     robot_offset_xyz_yaw: Tuple[float, float, float] = (0.0, 0.0, 0.0),
+    show_brackets: bool = True,
 ) -> dict:
     """Build MuJoCo model, calibrated sensors, motion frames, and DropOffDetector for M5 GUI."""
     suite_name = _resolve_suite_name(suite_arg)
@@ -165,12 +166,16 @@ def build_m5_viewer_context(
     box_cons = AxisAlignedBox("CropBox", **b2_cfg["envelopes_base_link"]["self_filter_box_conservative_legs"])
 
     obstacles, floor_segments = _build_scene_geometry(scene_key)
+    bracket_mode = "none"
+    if show_brackets and "T_rep" not in suite_name:
+        bracket_mode = "frozen_b8_t5" if "T5" in suite_name else "frozen_b8_us"
     builder = B2SceneBuilder(ROOT / b2_cfg["assets"]["mjcf_path"])
     model = builder.build_model(
         obstacles=obstacles,
         floor_segments=floor_segments,
         remove_stock_unitree_lidar=True,
         cage_variant="measured_620_815",
+        sensor_bracket_mode=bracket_mode,
     )
     data = mujoco.MjData(model)
     rc = SceneRaycaster(model, data, mesh_mode="visual", include_glass=True)
@@ -257,6 +262,7 @@ def populate_m5_user_scene(
     show_tof_frustum: bool = True,
     show_tof_rays: bool = True,
     show_us: bool = True,
+    show_us_rays: bool = True,
     show_lidar: bool = True,
     base_ngeom: int = 0,
 ) -> dict:
@@ -280,7 +286,7 @@ def populate_m5_user_scene(
     for ts in ctx["tof_sensors"]:
         orig_w = base_pos + R_wb @ ts.t_base_sensor
         bore_w = R_wb @ ts.R_base_sensor[:, 0]
-        _add_sphere(scn, orig_w, 0.017, (1.0, 0.45, 0.05, 1.0))
+        _add_sphere(scn, orig_w, 0.011, (1.0, 0.45, 0.05, 1.0))
         _add_segment(scn, orig_w, orig_w + 0.07 * bore_w, 0.0045, (1.0, 0.92, 0.80, 1.0))
 
         if show_tof_frustum:
@@ -344,15 +350,16 @@ def populate_m5_user_scene(
             _add_sphere(scn, orig_w, 0.014, (0.10, 0.75, 0.95, 0.95))
             _add_segment(scn, orig_w, orig_w + 0.05 * bore_w, 0.005, (0.90, 0.95, 1.0, 0.95))
             _, udiag = us.measure(rc, base_pos, base_quat, timestamp_s=fr.t_s)
-            dirs_w = (R_wb @ us.dirs_base.T).T
-            step = max(1, len(dirs_w) // 20)
-            for idx in range(0, len(dirs_w), step):
-                ht = udiag.ray_hit_types[idx]
-                dist = float(udiag.ray_distances_m[idx])
-                if ht in (HitEntityType.OBSTACLE.value, HitEntityType.GLASS.value, HitEntityType.GLASS_FRAME.value):
-                    _add_segment(scn, orig_w, orig_w + dist * dirs_w[idx], 0.0018, (0.15, 0.92, 0.55, 0.65))
-                elif ht in (HitEntityType.ROBOT_LEG.value, HitEntityType.ROBOT_TRUNK.value):
-                    _add_segment(scn, orig_w, orig_w + dist * dirs_w[idx], 0.0018, (1.0, 0.15, 0.15, 0.85))
+            if show_us_rays:
+                dirs_w = (R_wb @ us.dirs_base.T).T
+                step = max(1, len(dirs_w) // 20)
+                for idx in range(0, len(dirs_w), step):
+                    ht = udiag.ray_hit_types[idx]
+                    dist = float(udiag.ray_distances_m[idx])
+                    if ht in (HitEntityType.OBSTACLE.value, HitEntityType.GLASS.value, HitEntityType.GLASS_FRAME.value):
+                        _add_segment(scn, orig_w, orig_w + dist * dirs_w[idx], 0.0018, (0.15, 0.92, 0.55, 0.65))
+                    elif ht in (HitEntityType.ROBOT_LEG.value, HitEntityType.ROBOT_TRUNK.value):
+                        _add_segment(scn, orig_w, orig_w + dist * dirs_w[idx], 0.0018, (1.0, 0.15, 0.15, 0.85))
                 else:
                     _add_segment(scn, orig_w, orig_w + 1.15 * dirs_w[idx], 0.0013, (0.20, 0.85, 1.0, 0.18))
 
@@ -412,9 +419,11 @@ def main() -> None:
     parser.add_argument("--robot-yaw", type=float, default=0.0, help="Robot world yaw offset (deg).")
     parser.add_argument("--no-lidar", action="store_true", help="Hide Helios 5515 housing and point cloud.")
     parser.add_argument("--no-us", action="store_true", help="Hide frozen 8x A21 ultrasonic probes and cones.")
+    parser.add_argument("--no-us-rays", action="store_true", help="Hide ultrasonic beam rays while keeping A21 spheres/mounts visible.")
     parser.add_argument("--no-tof-frustum", action="store_true", help="Hide TOFSense-M S 45x45 deg frustum wireframes.")
     parser.add_argument("--no-tof-rays", action="store_true", help="Hide TOFSense-M S live 8x8/4x4 hit rays & dots.")
     parser.add_argument("--no-cropbox", action="store_true", help="Hide orange CropBox wireframe.")
+    parser.add_argument("--no-brackets", action="store_true", help="Hide physical rear stepped bracket & flush sensor adapters.")
     parser.add_argument("--screenshot", type=str, default="", help="Optional offscreen PNG render path instead of opening GUI.")
     parser.add_argument("--azimuth", type=float, default=-55.0)
     parser.add_argument("--elevation", type=float, default=-26.0)
@@ -428,6 +437,7 @@ def main() -> None:
         ambient_lux=args.lux,
         tof_mode=args.tof_mode,
         robot_offset_xyz_yaw=(args.robot_x, args.robot_y, args.robot_yaw),
+        show_brackets=not args.no_brackets,
     )
     m, d = ctx["model"], ctx["data"]
     print(
@@ -461,6 +471,7 @@ def main() -> None:
             show_tof_frustum=not args.no_tof_frustum,
             show_tof_rays=not args.no_tof_rays,
             show_us=not args.no_us,
+            show_us_rays=not args.no_us_rays,
             show_lidar=not args.no_lidar,
             base_ngeom=renderer._scene.ngeom,
         )
@@ -503,6 +514,7 @@ def main() -> None:
                     show_tof_frustum=not args.no_tof_frustum,
                     show_tof_rays=not args.no_tof_rays,
                     show_us=not args.no_us,
+                    show_us_rays=not args.no_us_rays,
                     show_lidar=not args.no_lidar,
                     base_ngeom=0,
                 )

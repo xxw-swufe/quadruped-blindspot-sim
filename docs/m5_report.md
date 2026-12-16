@@ -20,7 +20,7 @@
 - 实验一 b（`T5` 后向 4 装位 × 4 外八角 × 3 俯角）热力图 & 原始表：[`m5_t5_rear_mount_sweep.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_mount_sweep.png)、[`m5_t5_rear_mount_sweep.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_mount_sweep.csv)
 - **实验一 c（`T5` 同场共存与机械加工公差带扫描）图 & 原始表**：[`m5_t5_tolerance_band.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_tolerance_band.png)、[`m5_t5_tolerance_sweep.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_tolerance_sweep.csv)
 - 实验二/三 ROI 矩阵图（`10` 方案 × `21` 场景）& 原始表：[`m5_tofsense_roi_matrix.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_roi_matrix.png)、[`m5_tofsense_roi_matrix.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_roi_matrix.csv)
-- 全量结构化摘要 JSON（`1031.29 s` 全跑生成）：[`m5_tofsense_summary.json`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_summary.json)
+- 全量结构化摘要 JSON（`1056.4 s` 全跑生成）：[`m5_tofsense_summary.json`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_tofsense_summary.json)
 - 三维视场与盲区填补叠加图（[`m5_tofsense_viewer.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/visualization/m5_tofsense_viewer.py)）：[`m5_sensor_fov_3d_overlay.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_sensor_fov_3d_overlay.png)、[`m5_t5_rear_fov_3d_overlay.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_fov_3d_overlay.png)
 - MuJoCo 实时交互查看器：[`m5_interactive_viewer.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/visualization/m5_interactive_viewer.py)
 - 配置与基线：[`env_and_params.md`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/docs/env_and_params.md)、[`tofsense_ms.yaml`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/configs/sensors/tofsense_ms.yaml)、[`costs.yaml`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/configs/sensors/costs.yaml)
@@ -63,9 +63,16 @@
 | `cross_y055_z065`（下错 `-23 mm` 交叉） | `180±22° / -40°` | `0.0%` | `9.38%` (`strafe_left`) | `0 / 0` | `3/8` / `2/8` | `7.2 cm` | 是（`+1.0°`） | 备选边界（中心重叠仅 `1°`） |
 | `T_R1` 车尾单颗对照 (`[-0.435, 0, +0.080]`) | `180° / -35°` | `0.0%` | `0.0%` | `0 / 0` | `2/8` / `1/8` | `15.1 cm` | **否**（`[157.5°, 202.5°]`） | 对照基线（漏后立柱楔） |
 
-### B. `RC1/RC2 + T5` 同场共存校验与机械支架加工公差带（Exp 1c）
+### B. 车尾双层台阶支架与全车 10 颗安装支架实体审计 + 公差带（Exp 1c）
 
-- **MuJoCo 同场共存实测**：在同一模型同时放入 `RC1/RC2` 超声探头体（`[-0.432, ±0.055, +0.088]`，含前端突出至 `-0.442 m`）与 `T5` 含支架包围盒（`[-0.4265, ∓0.055, +0.065]`，`14 mm` 厚），实测 **`TOF_RL/RR` 互挡射线 = `0`、`RC1/RC2` 超声挡光 = `0`、Helios 后向遮挡 = `0.00%`**，视场与自滤波包络关系见 [`m5_t5_rear_fov_3d_overlay.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_fov_3d_overlay.png)（最近 Row 7 地面中心落点 **`x = -0.766 m`**，位于 `-0.72 m` 自滤波盒外侧 **`4.6 cm`**，不误删真实悬崖）。
+- **为何仅车尾 `RC1/RC2` 显式加高（以及全车其余 6 颗贴壳探头需要什么支架）**：
+  - 实测 [`base_link.obj`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/assets/unitree_mujoco/unitree_robots/b2/assets/base_link.obj) 车尾壳面最尖端仅到 `x = -0.4234 m`、顶部最高仅到 **`z = +0.0745 m`**（向上且向前内缩）；而 `RC1/RC2` 为同时避开 `roll_pitch_sway` 后小腿、让开下方 `T5 (+0.065 m)` 并穿行 Helios `-10° (+0.0746 m)` 与 `-8° (+0.1012 m)` 两束激光之间，必须通过**车尾双层台阶支架**悬托在 `[-0.435, ±0.055, +0.088]`（距壳 `3.80 cm`）。
+  - 其余 6 颗贴壳 `A21`（实测壳隙 `1.06–1.26 cm`）按局部法线核对：仅 `RB_C` 为 `0.0°` 平面正贴（配**平面薄法兰压圈**）；`F_C` 需配**鼻下 `+10°` 调角斜楔座**（跨接 `-33.5°` 下斜倒角）；`FC1/FC2` 经 **`620 mm` Helios 托盘外沿下挂 `33 mm` 竖耳配 `±52°/-10°` 双角座**；`W1/W2` 需配 **`-10°` 贴壁斜楔座 + 前后低矮防磕碰护耳**。
+- **MuJoCo 全实体支架共存实测（`sensor_bracket_mode="frozen_b8_t5"`, [`scene_builder.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/geometry/scene_builder.py) `full_bracket_audit`）**：
+  - 在 MuJoCo 车尾与车身刚体上完整建入主底座板（`[-0.428..-0.386, ±0.062, +0.0685..+0.0725]` 锚固尾盖顶脊）、下层 `T5` `-40°` 斜槽、双片 `3.6 mm` 顺光线竖筋、上层 `RC1/RC2` 横板（`z = +0.0825 m`）与全车前/侧/后斜楔护耳后实测：
+    - `Helios 5515` 全向 `0.2°` 扫描：**仅双片竖筋在 `-10.0°` 单通道擦挡 `2 / 6257` 线（`0.032%` 后向 / 每侧各 `1` 线，`rear_bk_riser_L / rear_bk_riser_R`）**，主底座板、上横板、`T5`/`RC1/2` 夹座与全车前/侧适配座均 **`0` 线遮挡**；
+    - 全车 `8× A21`（`169` 射线）9 类步态自命中 **`0.00%`**（趴下最坏 `5.92%`）、`T5` 静态支架碰撞 **`0` 线**、全动作自滤波后 **`0 / 0` 误悬崖/误障碍**（同场包围盒 `TOF_RL/RR` 与 `RC1/RC2` 互挡均为 **`0`**）。
+  - 视场与自滤波包络关系见 [`m5_t5_rear_fov_3d_overlay.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_rear_fov_3d_overlay.png)（最近 Row 7 地面中心落点 **`x = -0.766 m`**，位于 `-0.72 m` 自滤波盒外侧 **`4.6 cm`**，不误删真实悬崖）。
 - **实车支架加工三轴全合格公差带**（见 [`m5_t5_tolerance_band.png`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_tolerance_band.png) 与 [`m5_t5_tolerance_sweep.csv`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/results/m5_t5_tolerance_sweep.csv)）：
   - **垂直安装高度 `Z`**：允许窗口 **`[+0.055, +0.065] m`**（即 **`z = +0.065 m (+0 / -10 mm)`**，紧邻 `RC1/RC2` 下方 `23–33 mm`；若加工在 `+0.067..+0.073 m` 之间会撞上 Helios `-10°` 通道遮挡 `0.28%`，若上错到 `+0.103 m` 则判据 B 跌至 `1/8` 直接失效）；
   - **下俯角度 `pitch`**：允许窗口 **`[-43.0°, -39.0°]`**（即 **`-40° +1° / -3°`** 或名义按 `-41° ± 2°` 加工；注意一旦偏平到 **`-38°`** 即出现 `1` 帧误障碍，**`-37°`** 强光晃动判据 B 跌回 `1/8`）；
@@ -105,6 +112,6 @@
 
 ## 5. 全仓库 `pytest` 回归验证
 
-在完成全部代码修改与 `1031.29 s` 全量仿真及出图后，执行全仓库回归测试（[`test_m1_core.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m1_core.py) 至 [`test_m5_tofsense.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m5_tofsense.py)）：
+在完成全部代码修改与 `1056.4 s` 全量仿真及出图后，执行全仓库回归测试（[`test_m1_core.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m1_core.py) 至 [`test_m5_tofsense.py`](file:///home/w/桌面/调研盲区与防跌落/quadruped_blindspot_sim/tests/test_m5_tofsense.py)）：
 - 命令：`PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -p no:cacheprovider tests/ -v`
-- 结果：**`32 passed`**（`0` 跳过、`0` 失败）。
+- 结果：**`33 passed`**（`0` 跳过、`0` 失败，含全车实体安装支架零干扰专项回归）。

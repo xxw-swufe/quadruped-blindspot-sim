@@ -31,8 +31,11 @@
     "rear_rb_c_low22cm_dist_m": 0.7992,
     "w1_h030_cropbox20cm_slant_hit": true,
     "w1_h030_cropbox20cm_slant_dist_m": 0.4094,
-    "rc1_z0088_rear_clear_no_selfhit": true
+    "rc1_z0088_rear_clear_no_selfhit": true,
+    "helios5515_rear_minus10deg_stepped_bracket_clear": true,
+    "t5_rl_rear_ground_hit": true,
+    "t5_rl_rear_ground_dist_m": 0.8167
   },
   "exported_usd": "results/b2_nearfield_stage2.usd",
-  "elapsed_s": 15.51
+  "elapsed_s": 10.25
 }

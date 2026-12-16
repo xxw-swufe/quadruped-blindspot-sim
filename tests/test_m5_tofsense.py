@@ -7,8 +7,11 @@ from pathlib import Path
 import mujoco
 import numpy as np
 import pytest
+import yaml
 from scipy.spatial.transform import Rotation
 
+from configs.layouts.ultrasonic_candidates import build_layout_sensors
+from controllers.motion_library import generate_motion_library
 from geometry.raycaster import SceneRaycaster
 from geometry.scene_builder import B2SceneBuilder, ObstacleSpec, set_b2_pose
 from navigation.local_costmap import LayeredLocalCostmap, UltrasonicLayerMeta
@@ -18,7 +21,9 @@ from safety.dropoff_detector import (
     count_criterion_b_effective_rows,
 )
 from sensors.datatypes import HitEntityType, TofZoneStatus, UltrasonicObservation, UltrasonicStatus
+from sensors.helios_5515 import Helios5515Config, Helios5515Sensor
 from sensors.tofsense_ms import TofSenseMSConfig, TofSenseMSSensor
+from sensors.ultrasonic import EchoMode, GroundEchoModel
 
 ROOT = Path(__file__).resolve().parent.parent
 B2_MJCF = ROOT / "assets/unitree_mujoco/unitree_robots/b2/b2.xml"
@@ -357,3 +362,74 @@ def test_t5_rear_cross_splay_coverage_leg_filter_and_d4b_d4c_protection():
         r_tr1 = run_m5_trial("T_R1_1xTOF_R", sc_key, sc, m, d, rc, -1, 0.0, b2_cfg, helios_cfg, costs_cfg, motions["walk_forward"], best_mount, 2.0, motions)
         assert r_t5["protected"] and not r_t5["fell_off"]
         assert r_tr1["fell_off"]
+
+
+def test_frozen_physical_brackets_helios_a21_tof_zero_interference():
+    """Verify rear double-layer stepped bracket & all flush adapters cause <=2 Helios rays (-10° riser only),
+    0% A21 9-motion self-hit, and 0 T5 static bracket self-hits or post-filter false alarms.
+    """
+    b2_cfg = yaml.safe_load((ROOT / "configs/robots/unitree_b2.yaml").read_text())
+    helios_cfg = yaml.safe_load((ROOT / "configs/sensors/helios_5515.yaml").read_text())
+    real_pose = b2_cfg["audited_geometry_m"]["measured_real_b2_pose"]
+    standing_z = float(real_pose["base_z_above_ground_m"])
+    q_stand = [float(v) for v in real_pose["q_leg_rad"]] * 4
+    bp = np.array([0.0, 0.0, standing_z], dtype=np.float64)
+    bq = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
+    builder = B2SceneBuilder(ROOT / b2_cfg["assets"]["mjcf_path"])
+
+    m_clean = builder.build_model(remove_stock_unitree_lidar=True, cage_variant="measured_620_815", sensor_bracket_mode="none")
+    d_clean = mujoco.MjData(m_clean)
+    set_b2_pose(m_clean, d_clean, bp, bq, q_stand)
+    rc_clean = SceneRaycaster(m_clean, d_clean, mesh_mode="visual", include_glass=False)
+
+    m_brk = builder.build_model(remove_stock_unitree_lidar=True, cage_variant="measured_620_815", sensor_bracket_mode="frozen_b8_t5")
+    d_brk = mujoco.MjData(m_brk)
+    set_b2_pose(m_brk, d_brk, bp, bq, q_stand)
+    rc_brk = SceneRaycaster(m_brk, d_brk, mesh_mode="visual", include_glass=False)
+
+    hs = Helios5515Sensor(Helios5515Config.from_yaml_dict(helios_cfg, "measured_b2_real_cage", azimuth_step_deg=0.2))
+    _, dh0 = hs.scan(rc_clean, bp, bq, cutoff_m=5.0)
+    self0 = (dh0["hit_types"] == HitEntityType.ROBOT_TRUNK.value) | (dh0["hit_types"] == HitEntityType.ROBOT_LEG.value)
+    orig, dirs, _ = hs.get_world_rays(bp, bq)
+    raw1 = rc_brk.cast_rays_grouped_origins(orig, dirs, group_size=32, cutoff_m=5.0)
+    self1 = (raw1["hit_types"] == HitEntityType.ROBOT_TRUNK.value) | (raw1["hit_types"] == HitEntityType.ROBOT_LEG.value)
+    new_occ = np.where((~self0) & self1)[0]
+    assert len(new_occ) <= 2
+    for idx in new_occ:
+        gname = mujoco.mj_id2name(m_brk, mujoco.mjtObj.mjOBJ_GEOM, int(raw1["geom_ids"][idx]))
+        assert gname in ("rear_bk_riser_L", "rear_bk_riser_R")
+        assert abs(np.rad2deg(hs.elevations_flat[idx]) + 10.0) < 0.05
+
+    us_list = build_layout_sensors(
+        "scheme_b_8_f1_omni", "A21_Frozen_8x", 50.0, 70.0, roll_deg=90.0, mount_z_m=-0.06, pitch_up_deg=-5.0,
+        min_range_m=0.03, max_range_m=5.0, echo_mode=EchoMode.NEAREST_VALID,
+        ground_echo_model=GroundEchoModel.SPECULAR_ANGLE_GATED, use_waist_cleared_x=True, num_rays=81,
+        layered_z_mode="auto", front_center_pitch_deg=10.0, rear_center_pitch_deg=0.0,
+    )
+    motions = generate_motion_library(12, 0.60, standing_z, tuple(float(v) for v in real_pose["q_leg_rad"]))
+    for mk in ("normal_standing", "roll_pitch_sway", "turn_in_place"):
+        for fr in motions[mk]:
+            set_b2_pose(m_brk, d_brk, fr.base_pos_world, fr.base_quat_wxyz, fr.leg_joints_12)
+            for u in us_list:
+                _, ud = u.measure(rc_brk, fr.base_pos_world, fr.base_quat_wxyz)
+                assert ud.self_hit_ratio == 0.0, f"{u.cfg.sensor_id} hit bracket in {mk}"
+
+    t5_l = TofSenseMSSensor(TofSenseMSConfig("TOF_RL_cross", np.array([-0.435, -0.055, 0.065]), yaw_deg=162.0, pitch_up_deg=-40.0, ambient_lux=100000))
+    t5_r = TofSenseMSSensor(TofSenseMSConfig("TOF_RR_cross", np.array([-0.435,  0.055, 0.065]), yaw_deg=198.0, pitch_up_deg=-40.0, ambient_lux=100000))
+    set_b2_pose(m_brk, d_brk, bp, bq, q_stand)
+    for ts in (t5_l, t5_r):
+        _, dm = ts.measure(rc_brk, bp, bq, add_noise=False)
+        assert int(np.sum(np.isin(dm["subray_hit_types"], [HitEntityType.ROBOT_TRUNK.value, HitEntityType.ROBOT_LEG.value]))) == 0
+
+    det = DropOffDetector(DropOffDetectorConfig(standing_base_z_m=standing_z, confirm_frames=1))
+    for mk in ("turn_in_place", "roll_pitch_sway"):
+        det.reset()
+        for fr in motions[mk]:
+            set_b2_pose(m_brk, d_brk, fr.base_pos_world, fr.base_quat_wxyz, fr.leg_joints_12)
+            ol, _ = t5_l.measure(rc_brk, fr.base_pos_world, fr.base_quat_wxyz, timestamp_s=fr.t_s, add_noise=False)
+            or_, _ = t5_r.measure(rc_brk, fr.base_pos_world, fr.base_quat_wxyz, timestamp_s=fr.t_s, add_noise=False)
+            roll_d, pitch_d_imu, _ = Rotation.from_quat(
+                [fr.base_quat_wxyz[1], fr.base_quat_wxyz[2], fr.base_quat_wxyz[3], fr.base_quat_wxyz[0]]
+            ).as_euler("xyz", degrees=True)
+            res = det.update(fr.t_s, [ol, or_], imu_roll_deg=float(roll_d), imu_pitch_deg=float(pitch_d_imu), base_z_m=float(fr.base_pos_world[2]))
+            assert not res.cliff_detected_raw and len(res.obstacle_points_base) == 0

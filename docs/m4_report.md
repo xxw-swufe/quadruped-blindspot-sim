@@ -75,7 +75,8 @@
    - Helios 5515 `-35°` 向后俯视射线被机身背部拦截于 `0.2275 m`（复现 M1 后盲阴影机理）；
    - 后中探头 `RB_C` 对准后方 `h = 0.22 m` 低矮障碍准确命中 **`0.7992 m`**；
    - 贴壳侧腰探头 `W1 ([-0.030, +0.158, 0.000], pitch=-10°)` 对准 `CropBox + 20 cm` 处 `h = 0.30 m` 矮障，PhysX 3D 斜距测得 **`0.4094 m`**（与 MuJoCo 实测 `0.414 m` 偏差 `< 5 mm`，严格 **`< 0.430 m`** 对齐急停线）；
-   - 后颊抬高探头 `RC1 (z = +0.088 m, yaw = +148°)` 对后向全束扫掠 **`rc1_z0088_rear_clear_no_selfhit = true`**（零自碰）。
+   - 后颊抬高探头 `RC1 (z = +0.088 m, yaw = +148°)` 对后向全束扫掠 **`rc1_z0088_rear_clear_no_selfhit = true`**（零自碰）；
+   - 加入车尾双层台阶支架（`/World/RearBracket_*`）后实测：`Helios -10°` 穿行下层 `T5 (+0.0725 m)` 与上层 `RC (+0.0805 m)` 之间 **`helios5515_rear_minus10deg_stepped_bracket_clear = true`**，且 `T5 TOF_RL_cross (-40°)` 精准命中后向场景 **`0.8167 m`**（`t5_rl_rear_ground_hit = true`，无支架或后腿自挡）。
 
 ---
 

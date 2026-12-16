@@ -77,6 +77,11 @@ experiment1_rear_splay_grid:
     rr_cross_yaw_deg: 198.0
     pitch_up_deg: -40.0
     stagger_vs_rc_m: -0.023
+    stepped_double_bracket_base_link:
+      deck_plate: "[-0.428..-0.386, ±0.062, +0.0685..+0.0725] (锚固尾盖顶脊+0.0745m, 低于Helios -10°射线+0.0746m)"
+      lower_tof_tier: "TOF_RL/RR_cross 斜槽压在 z<=+0.0725m 以下 (Helios遮挡 0 线)"
+      riser_blades: "twin 3.6mm 顺光线竖筋 [-0.412, ±0.048, +0.077] (Helios -10° 仅 2/6257 = 0.032%)"
+      upper_rc_shelf: "[-0.426..-0.402, ±0.060, +0.0805..+0.0845] 托起 RC1/RC2 z=+0.088m (穿行-10°与-8°激光缝, 0 遮挡)"
     tolerance_bands:
       z_pass_with_14mm_bracket_m: [0.055, 0.065]   # RC 下错 [-33mm, -23mm]；+0.067..+0.073 撞进 Helios -10° 线 (0.28% 遮挡)，+0.103 强光 CritB 跌至 1/8
       pitch_pass_deg: [-42.0, -39.0]               # -40 +1/-2 deg；-38° 出现 1 帧低姿误障，-37° CritB 跌至 1/8

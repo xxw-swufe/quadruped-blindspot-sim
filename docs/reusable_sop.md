@@ -18,7 +18,7 @@ flowchart LR
     M3["M3: 距离滤波算法A-D + 延迟/轮询/湿滑制动矩阵 + 玻璃压测"]
     M4["M4: 分层代价地图(禁清玻璃+同距归因) + 闭环避障 + Isaac Sim复核"]
     M5["M5: 固态面阵ToF共存避挡 + 交叉外八扫盲 + 100klx晃动 + 公差带 + D4b/D4c"]
-    S6["Stage 6: 全仓pytest(32项) + MuJoCo人眼核验 + 精简终审包 + 防呆装机表"]
+    S6["Stage 6: 全仓pytest(33项) + MuJoCo人眼核验 + 精简终审包 + 防呆装机表"]
 
     S0 -->|"站高/外壳/护架冻结"| M1
     M1 -->|"4立柱盲楔+脚下盲梯形"| M2
@@ -41,7 +41,7 @@ flowchart LR
 | [`navigation/`](../navigation/local_costmap.py) | Section 18 禁清玻璃双层代价地图、同距归因、简化 DWA | **100% 直接复用**（传入新 `footprint` 即可） |
 | [`experiments/`](../experiments/run_m5_tofsense_dropoff.py) | M1–M5 全部可复现科研脚本 | 按新布局与新机器人 YAML 重跑出图 |
 | [`visualization/`](../visualization/m5_interactive_viewer.py) | M1/M2/M5 MuJoCo 交互查看器、3D 叠加图与 Isaac Sim 验证 | 直接支持新场景与交互验收 |
-| [`tests/`](../tests/test_m5_tofsense.py) | 32 项自动化回归与物理不变量单元测试 | 全量回归并补充新机器狗边界用例 |
+| [`tests/`](../tests/test_m5_tofsense.py) | 33 项自动化回归与物理不变量单元测试 | 全量回归并补充新机器狗边界用例 |
 
 ---
 
@@ -209,7 +209,7 @@ flowchart LR
   PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest -p no:cacheprovider tests/ -v
   ```
 - **硬通过闸门**：
-  - 全部单元测试 **100% 通过**（当前 B2 基线为 **`32 passed`**，0 跳过、0 失败）；
+  - 全部单元测试 **100% 通过**（当前 B2 基线为 **`33 passed`**，0 跳过、0 失败）；
   - 交互查看器逐一检查极限场景与 `a = 1.5 m/s²` 停距；
   - 所有报告（`docs/m*_report.md`、`docs/env_and_params.md`）更新完毕，且输出 **站在机器狗身后视角** 的防呆装机表。
 
